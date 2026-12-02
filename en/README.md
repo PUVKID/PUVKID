@@ -385,6 +385,8 @@ In the [ICT-IndoorAD](https://github.com/ICT-IndoorAD) collaborative project, I 
 
 ## GitHub activity
 
+[Daily project status](docs/daily.md) · [Automation](docs/daily-automation.md)
+
 <p>
   <a href="https://github.com/PUVKID"><picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com?user=PUVKID&amp;hide_longest_streak=true&amp;theme=github-dark-blue" />

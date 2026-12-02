@@ -385,6 +385,8 @@
 
 ## GitHub 활동
 
+[매일 프로젝트 현황](docs/daily.md) · [자동 게시](docs/자동게시.md)
+
 <p>
   <a href="https://github.com/PUVKID"><picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com?user=PUVKID&amp;hide_longest_streak=true&amp;theme=github-dark-blue" />
