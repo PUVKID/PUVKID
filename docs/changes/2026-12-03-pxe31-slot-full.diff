@@ -1,0 +1,91 @@
+diff --git a/.github/publication-calendar.json b/.github/publication-calendar.json
+index 3a7c2ef..72cdd27 100644
+--- a/.github/publication-calendar.json
++++ b/.github/publication-calendar.json
+@@ -1,31 +1,37 @@
+-{
+-  "schema_version": 1,
+-  "daily_limit": 138,
+-  "target_basis": {
+-    "method": "minimum observed FOURTH_QUARTILE contribution count",
+-    "observed_on": "2026-12-03",
+-    "observed_darkest_counts": [
+-      138,
+-      170
+-    ],
+-    "fixed_threshold_or_color_guarantee": false,
+-    "note": "Count real reviewed changes; no empty commits, backdating, or artificial file splitting."
+-  },
+-  "timezone": "Asia/Seoul",
+-  "publication_time": "09:00",
+-  "retry_time": "10:00",
+-  "entries": [
+-    {
+-      "id": "etf8-resume-boundary",
+-      "date": "2026-12-03",
+-      "slot": 1,
+-      "repository": "PUVKID/ETF-Project"
+-    },
+-    {
+-      "id": "balance13-readable-commands",
+-      "date": "2026-12-03",
+-      "slot": 2,
+-      "repository": "PUVKID/Balance-Compass-Project"
+-    }
+-  ]
++{
++  "schema_version": 1,
++  "daily_limit": 138,
++  "target_basis": {
++    "method": "minimum observed FOURTH_QUARTILE contribution count",
++    "observed_on": "2026-12-03",
++    "observed_darkest_counts": [
++      138,
++      170
++    ],
++    "fixed_threshold_or_color_guarantee": false,
++    "note": "Count real reviewed changes; no empty commits, backdating, or artificial file splitting."
++  },
++  "timezone": "Asia/Seoul",
++  "publication_time": "09:00",
++  "retry_time": "10:00",
++  "entries": [
++    {
++      "id": "etf8-resume-boundary",
++      "date": "2026-12-03",
++      "slot": 1,
++      "repository": "PUVKID/ETF-Project"
++    },
++    {
++      "id": "balance13-readable-commands",
++      "date": "2026-12-03",
++      "slot": 2,
++      "repository": "PUVKID/Balance-Compass-Project"
++    },
++    {
++      "id": "pxe31-small-text",
++      "date": "2026-12-03",
++      "slot": 3,
++      "repository": "PUVKID/PXE-Touch-Macro-Project"
++    }
++  ]
+ }
+\ No newline at end of file
+diff --git a/docs/changes/2026-12-03-pxe31-slot.md b/docs/changes/2026-12-03-pxe31-slot.md
+new file mode 100644
+index 0000000..7953d89
+--- /dev/null
++++ b/docs/changes/2026-12-03-pxe31-slot.md
+@@ -0,0 +1,12 @@
++# PXE 31차 게시 슬롯 추가
++
++| 변경 | 이전 | 현재 |
++|---|---|---|
++| 배정 | ETF·Balance의 기존 두 항목 | 기존 항목 보존, PXE 31차 한 묶음을 오늘 3번 슬롯에 추가 |
++| 예정 | PXE 예약 미등록 | 2026-12-03 09:00 Asia/Seoul·실패 시10:00 재시도 |
++| 단위 | 파일 수와 구분 | 실제 검토한 한 변경 묶음, 인위적 커밋 분할 없음 |
++| 상태 | 앱 검토 브랜치만 반영 | 예약 등록과 실제 예정일 게시 성공은 별도 |
++
++기존 일일 배정 한도와 다른 저장소의 항목을 바꾸지 않습니다. 가장 진한 색 최소 관측138건은 고정 임계값이나 색상 보장이 아닙니다. 실제 계정 기여 수와 반영 지연을 구분합니다.
++
++[설정 전체 비교](2026-12-03-pxe31-slot-full.diff)
