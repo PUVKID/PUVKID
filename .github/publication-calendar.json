@@ -32,6 +32,12 @@
       "date": "2026-12-03",
       "slot": 3,
       "repository": "PUVKID/PXE-Touch-Macro-Project"
+    },
+    {
+      "id": "upbit13-operations",
+      "date": "2026-12-03",
+      "slot": 4,
+      "repository": "PUVKID/Upbit-Paper-Trading-Project"
     }
   ]
 }
