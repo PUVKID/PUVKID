@@ -418,3 +418,18 @@
 </tr>
 </tbody>
 </table>
+
+
+---
+
+<h2 align="center">연락처</h2>
+<p align="center">연구·프로젝트 문의는 명함의 이메일로 연락해 주세요.</p>
+<p align="center">
+  <a href="assets/readme/business-card-ko.svg"><img src="assets/readme/business-card-ko.svg" alt="한국어 명함" width="571" /></a>
+</p>
+<details>
+<summary>English business card</summary>
+<p align="center">
+  <a href="assets/readme/business-card-en.svg"><img src="assets/readme/business-card-en.svg" alt="English business card" width="571" /></a>
+</p>
+</details>

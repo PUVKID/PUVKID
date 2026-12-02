@@ -418,3 +418,18 @@ In the [ICT-IndoorAD](https://github.com/ICT-IndoorAD) collaborative project, I 
 </tr>
 </tbody>
 </table>
+
+
+---
+
+<h2 align="center">Contact</h2>
+<p align="center">For research and project enquiries, please use the email on my business card.</p>
+<p align="center">
+  <a href="../assets/readme/business-card-en.svg"><img src="../assets/readme/business-card-en.svg" alt="English business card" width="571" /></a>
+</p>
+<details>
+<summary>한국어 명함</summary>
+<p align="center">
+  <a href="../assets/readme/business-card-ko.svg"><img src="../assets/readme/business-card-ko.svg" alt="한국어 명함" width="571" /></a>
+</p>
+</details>
