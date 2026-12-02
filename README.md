@@ -427,3 +427,6 @@
 <p align="center">
   <a href="assets/readme/business-card-ko.svg"><img src="assets/readme/business-card-ko.svg" alt="한국어 명함" width="571" /></a>
 </p>
+
+
+[게시 대기열 · Scheduled publication](docs/queued-publication.md)

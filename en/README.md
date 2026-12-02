@@ -427,3 +427,6 @@ In the [ICT-IndoorAD](https://github.com/ICT-IndoorAD) collaborative project, I 
 <p align="center">
   <a href="../assets/readme/business-card-en.svg"><img src="../assets/readme/business-card-en.svg" alt="English business card" width="571" /></a>
 </p>
+
+
+[게시 대기열 · Scheduled publication](../docs/queued-publication.md)

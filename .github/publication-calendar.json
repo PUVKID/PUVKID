@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "daily_limit": 138,
+  "target_basis": {
+    "method": "minimum observed FOURTH_QUARTILE contribution count",
+    "observed_on": "2026-12-03",
+    "observed_darkest_counts": [
+      138,
+      170
+    ],
+    "fixed_threshold_or_color_guarantee": false,
+    "note": "Count real reviewed changes; no empty commits, backdating, or artificial file splitting."
+  },
+  "timezone": "Asia/Seoul",
+  "publication_time": "09:00",
+  "retry_time": "10:00",
+  "entries": [
+    {
+      "id": "etf8-resume-boundary",
+      "date": "2026-12-03",
+      "slot": 1,
+      "repository": "PUVKID/ETF-Project"
+    },
+    {
+      "id": "balance13-readable-commands",
+      "date": "2026-12-03",
+      "slot": 2,
+      "repository": "PUVKID/Balance-Compass-Project"
+    }
+  ]
+}
