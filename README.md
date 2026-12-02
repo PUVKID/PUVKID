@@ -10,7 +10,7 @@
 
 <!-- readme-header32:start -->
 <a name="kwak-yunsuk--곽윤석"></a>
-<p align="center"><img src="assets/readme/icon.svg" alt="" width="72" height="72" /></p>
+<p align="center"><img src="assets/readme/icon.svg" alt="" width="96" height="96" /></p>
 <h1 align="center" id="project-title">Kwak Yunsuk · 곽윤석</h1>
 <p align="center">컴퓨터 비전 · 딥러닝 · 소프트웨어</p>
 <p align="center">
@@ -427,9 +427,3 @@
 <p align="center">
   <a href="assets/readme/business-card-ko.svg"><img src="assets/readme/business-card-ko.svg" alt="한국어 명함" width="571" /></a>
 </p>
-<details>
-<summary>English business card</summary>
-<p align="center">
-  <a href="assets/readme/business-card-en.svg"><img src="assets/readme/business-card-en.svg" alt="English business card" width="571" /></a>
-</p>
-</details>
