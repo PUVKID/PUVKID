@@ -5,8 +5,8 @@
 | Setting | Value |
 |---|---|
 | Execution | GitHub-hosted Linux runner |
-| Primary schedule | **09:17 Asia/Seoul**, every day |
-| Retry schedule | 21:17 Asia/Seoul; skips days already recorded |
+| Primary schedule | **09:00 Asia/Seoul**, every day |
+| Retry schedule | 10:00 Asia/Seoul; skips days already recorded |
 | AI usage | **No Codex or OpenAI tokens** |
 | Output | [Project status](daily.md), JSON snapshot and dated history |
 | Attribution | Account-linked author and an Actions bot committer; one completed daily record |
@@ -30,8 +30,8 @@ The saved program observes public repositories and writes a dated record. Your P
 | Active owned public repositories | Forks, archived/disabled repositories and the profile repository are excluded |
 | Actual default-branch commit and root README/revision folders | No assertion of code correctness, test success or research performance |
 | Daily observation | No private repositories, local documents, manuscripts or credentials are uploaded |
-| Successful morning observation | Evening retry exits without another commit |
-| API failure | Job fails; evening or manual execution retries |
+| Successful morning observation | 10:00 retry exits without another commit |
+| API failure | Job fails; 10:00 or manual execution retries |
 | Push conflict | No force push; next run starts from current main |
 | Stop | Actions → workflow → Disable workflow |
 

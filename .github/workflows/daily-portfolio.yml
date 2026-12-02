@@ -2,8 +2,8 @@ name: Daily project status
 
 on:
   schedule:
-    # 09:17 KST; 21:17 KST retries only if the day's report is missing.
-    - cron: '17 0,12 * * *'
+    # 09:00 KST; 10:00 KST retries only if the day's report is missing.
+    - cron: '0 0,1 * * *'
   workflow_dispatch:
   push:
     paths:
