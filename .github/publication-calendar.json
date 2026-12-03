@@ -56,6 +56,12 @@
       "date": "2026-12-04",
       "slot": 1,
       "repository": "PUVKID/Balance-Compass-Project"
+    },
+    {
+      "id": "cxr13-14-source-and-viewer",
+      "date": "2026-12-04",
+      "slot": 2,
+      "repository": "PUVKID/CXR-Privacy-Lab"
     }
   ]
 }
