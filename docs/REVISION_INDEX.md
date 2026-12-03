@@ -28,11 +28,11 @@
 
 **차수별 문서:** [전체 차수](https://github.com/PUVKID/Camera-Module-Anomaly-Project/blob/main/docs/REVISION_INDEX.md)
 
-### [Face CT Transfer Project](https://github.com/PUVKID/Face-CT-Transfer-Project)
+### [Face Recognition Benchmark Project](https://github.com/PUVKID/Face-Recognition-Benchmark-Project)
 
-**주요 내용:** 얼굴 벤치마크 평가와 폐 CT 분류 전이 연구
+**주요 내용:** 얼굴 인식 모델 성능 평가 · 폐 CT 전이 준비
 
-**차수별 문서:** [전체 차수](https://github.com/PUVKID/Face-CT-Transfer-Project/blob/main/docs/REVISION_INDEX.md)
+**차수별 문서:** [전체 차수](https://github.com/PUVKID/Face-Recognition-Benchmark-Project/blob/main/docs/REVISION_INDEX.md)
 
 ### [CXR Privacy Lab](https://github.com/PUVKID/CXR-Privacy-Lab)
 

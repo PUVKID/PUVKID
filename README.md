@@ -126,8 +126,8 @@
 <td align="left">영상 분류<br>YOLO·ViT·CNN으로 카메라 모듈 정상·불량 분류</td>
 </tr>
 <tr>
-<td align="left"><a href="https://github.com/PUVKID/Face-CT-Transfer-Project">Face CT Transfer Project</a><a id="face-ct-transfer-project"></a></td>
-<td align="left">얼굴 평가·전이학습<br>얼굴 벤치마크 평가와 폐 CT 분류 전이 연구</td>
+<td align="left"><a href="https://github.com/PUVKID/Face-Recognition-Benchmark-Project">Face Recognition Benchmark Project</a><a id="face-recognition-benchmark-project"></a></td>
+<td align="left">얼굴 평가·전이학습<br>얼굴 인식 모델 성능 평가 · 폐 CT 전이 준비</td>
 </tr>
 <tr>
 <td align="left"><a href="https://github.com/PUVKID/CXR-Privacy-Lab">CXR Privacy Lab</a><a id="cxr-privacy-lab"></a></td>

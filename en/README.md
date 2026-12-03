@@ -126,8 +126,8 @@ Check whether manuscript claims, public code, and actual observations describe t
 <td align="left">Image classification<br>Classify camera modules as normal or defective using YOLO, ViT, and CNN</td>
 </tr>
 <tr>
-<td align="left"><a href="https://github.com/PUVKID/Face-CT-Transfer-Project/blob/main/en/README.md">Face CT Transfer Project</a><a id="face-ct-transfer-project"></a></td>
-<td align="left">Face evaluation and transfer learning<br>Face benchmark evaluation and transfer research for lung CT classification</td>
+<td align="left"><a href="https://github.com/PUVKID/Face-Recognition-Benchmark-Project/blob/main/en/README.md">Face Recognition Benchmark Project</a><a id="face-recognition-benchmark-project"></a></td>
+<td align="left">Face evaluation and transfer learning<br>Face benchmark evaluation and preparation for lung CT classification transfer</td>
 </tr>
 <tr>
 <td align="left"><a href="https://github.com/PUVKID/CXR-Privacy-Lab/blob/main/en/README.md">CXR Privacy Lab</a><a id="cxr-privacy-lab"></a></td>

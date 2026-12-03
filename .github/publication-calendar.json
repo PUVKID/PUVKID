@@ -64,12 +64,6 @@
       "repository": "PUVKID/CXR-Privacy-Lab"
     },
     {
-      "id": "face-stage1-revision3",
-      "date": "2026-12-04",
-      "slot": 3,
-      "repository": "PUVKID/Face-CT-Transfer-Project"
-    },
-    {
       "id": "orbit42-ui-source",
       "date": "2026-12-04",
       "slot": 4,
