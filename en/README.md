@@ -125,10 +125,7 @@ Check whether manuscript claims, public code, and actual observations describe t
 <td align="left"><a name="-camera-module-anomaly-project"></a><a href="https://github.com/PUVKID/Camera-Module-Anomaly-Project/blob/main/en/README.md">Camera Module Anomaly Project</a><a id="camera-module-anomaly-project"></a></td>
 <td align="left">Image classification<br>Classify camera modules as normal or defective using YOLO, ViT, and CNN</td>
 </tr>
-<tr>
-<td align="left"><a href="https://github.com/PUVKID/Face-Recognition-Benchmark-Project/blob/main/en/README.md">Face Recognition Benchmark Project</a><a id="face-recognition-benchmark-project"></a></td>
-<td align="left">Face evaluation and transfer learning<br>Face benchmark evaluation and preparation for lung CT classification transfer</td>
-</tr>
+
 <tr>
 <td align="left"><a href="https://github.com/PUVKID/CXR-Privacy-Lab/blob/main/en/README.md">CXR Privacy Lab</a><a id="cxr-privacy-lab"></a></td>
 <td align="left">Patient re-identification<br>Compare patient re-identification under blur and mosaic transformations of chest X-rays</td>

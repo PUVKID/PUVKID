@@ -125,10 +125,7 @@
 <td align="left"><a name="-camera-module-anomaly-project"></a><a href="https://github.com/PUVKID/Camera-Module-Anomaly-Project">Camera Module Anomaly Project</a><a id="camera-module-anomaly-project"></a></td>
 <td align="left">영상 분류<br>YOLO·ViT·CNN으로 카메라 모듈 정상·불량 분류</td>
 </tr>
-<tr>
-<td align="left"><a href="https://github.com/PUVKID/Face-Recognition-Benchmark-Project">Face Recognition Benchmark Project</a><a id="face-recognition-benchmark-project"></a></td>
-<td align="left">얼굴 평가·전이학습<br>얼굴 인식 모델 성능 평가 · 폐 CT 전이 준비</td>
-</tr>
+
 <tr>
 <td align="left"><a href="https://github.com/PUVKID/CXR-Privacy-Lab">CXR Privacy Lab</a><a id="cxr-privacy-lab"></a></td>
 <td align="left">환자 재식별<br>흉부 X선의 블러·모자이크와 재식별 성능 비교</td>

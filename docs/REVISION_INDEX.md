@@ -28,12 +28,6 @@
 
 **차수별 문서:** [전체 차수](https://github.com/PUVKID/Camera-Module-Anomaly-Project/blob/main/docs/REVISION_INDEX.md)
 
-### [Face Recognition Benchmark Project](https://github.com/PUVKID/Face-Recognition-Benchmark-Project)
-
-**주요 내용:** 얼굴 인식 모델 성능 평가 · 폐 CT 전이 준비
-
-**차수별 문서:** [전체 차수](https://github.com/PUVKID/Face-Recognition-Benchmark-Project/blob/main/docs/REVISION_INDEX.md)
-
 ### [CXR Privacy Lab](https://github.com/PUVKID/CXR-Privacy-Lab)
 
 **주요 내용:** 흉부 X 선의 블러·모자이크와 재식별 성능 비교
