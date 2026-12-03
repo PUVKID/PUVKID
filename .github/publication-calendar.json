@@ -38,6 +38,12 @@
       "date": "2026-12-03",
       "slot": 4,
       "repository": "PUVKID/Upbit-Paper-Trading-Project"
+    },
+    {
+      "id": "upbit13-design-followup",
+      "date": "2026-12-03",
+      "slot": 5,
+      "repository": "PUVKID/Upbit-Paper-Trading-Project"
     }
   ]
 }
