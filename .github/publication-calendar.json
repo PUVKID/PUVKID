@@ -74,6 +74,18 @@
       "date": "2026-12-05",
       "slot": 1,
       "repository": "PUVKID/Consumer-Response-Transfer-Project"
+    },
+    {
+      "id": "lung12-13-16-records",
+      "date": "2026-12-05",
+      "slot": 2,
+      "repository": "PUVKID/Lung-CT-Privacy-Project"
+    },
+    {
+      "id": "orbit47-source",
+      "date": "2026-12-06",
+      "slot": 1,
+      "repository": "PUVKID/Codex-Orbit"
     }
   ]
 }
