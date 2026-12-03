@@ -92,6 +92,17 @@
 <a name="-딥러닝-객체-검출"></a>
 <a name="-객체-검출추적"></a>
 <a name="-기하-정렬영상-처리"></a>
+
+<div align="center">
+
+## 통계학습 · 측정 검증
+
+</div>
+
+| 프로젝트 | 연구 내용 |
+|---|---|
+| [**Consumer Response Transfer Project**](https://github.com/PUVKID/Consumer-Response-Transfer-Project) | 공개 응답 자료의 지역 간 예측·소량 보정·공유 의향·순서형 측정 검증 |
+
 <a name="computer-vision"></a>
 
 <div align="center">

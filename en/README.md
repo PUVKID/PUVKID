@@ -92,6 +92,17 @@ Check whether manuscript claims, public code, and actual observations describe t
 <a name="-딥러닝-객체-검출"></a>
 <a name="-객체-검출추적"></a>
 <a name="-기하-정렬영상-처리"></a>
+
+<div align="center">
+
+## Statistical Learning · Measurement Checks
+
+</div>
+
+| Project | Focus |
+|---|---|
+| [**Consumer Response Transfer Project**](https://github.com/PUVKID/Consumer-Response-Transfer-Project) | Cross-location prediction, calibration, sharing intentions and ordinal measurement checks on public response data. |
+
 <a name="computer-vision"></a>
 
 <div align="center">
