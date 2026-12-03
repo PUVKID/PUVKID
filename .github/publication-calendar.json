@@ -92,6 +92,30 @@
       "date": "2026-12-07",
       "slot": 1,
       "repository": "PUVKID/Balance-Compass-Project"
+    },
+    {
+      "id": "pxe32-33-reviewed-source",
+      "date": "2026-12-08",
+      "slot": 1,
+      "repository": "PUVKID/PXE-Touch-Macro-Project"
+    },
+    {
+      "id": "consumer16-17-closeout",
+      "date": "2026-12-09",
+      "slot": 1,
+      "repository": "PUVKID/Consumer-Response-Transfer-Project"
+    },
+    {
+      "id": "shuckle6-completed-assets",
+      "date": "2026-12-10",
+      "slot": 1,
+      "repository": "PUVKID/PUVKID"
+    },
+    {
+      "id": "cxr15-manager-tools",
+      "date": "2026-12-11",
+      "slot": 1,
+      "repository": "PUVKID/CXR-Privacy-Lab"
     }
   ]
 }

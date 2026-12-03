@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "repository": "PUVKID/PUVKID",
+  "entries": [
+    {
+      "id": "shuckle6-completed-assets",
+      "date": "2026-12-10",
+      "not_before": "2026-12-10T09:00:00+09:00",
+      "payload_commit": "90b06b1082f8993214b989a9a80755c554ddf1a2",
+      "payload_sha256": "11d983e7d0187b98222d4a5490697ae3274890003effb9844411733b52ab14e7"
+    }
+  ]
+}
