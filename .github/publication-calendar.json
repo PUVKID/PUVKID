@@ -44,6 +44,12 @@
       "date": "2026-12-03",
       "slot": 5,
       "repository": "PUVKID/Upbit-Paper-Trading-Project"
+    },
+    {
+      "id": "etf9-dashboard-controls",
+      "date": "2026-12-03",
+      "slot": 6,
+      "repository": "PUVKID/ETF-Project"
     }
   ]
 }
