@@ -74,6 +74,12 @@
       "date": "2026-12-05",
       "slot": 1,
       "repository": "PUVKID/Consumer-Response-Transfer-Project"
+    },
+    {
+      "id": "face-stage1-revision3",
+      "date": "2026-12-04",
+      "slot": 3,
+      "repository": "PUVKID/Face-Recognition-Benchmark-Project"
     }
   ]
 }
