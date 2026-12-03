@@ -1,0 +1,63 @@
+# Round 6 · Slow gaze and coding wallpaper
+
+[한국어](../../assets/wallpaper/6차/docs/차수설명.md)
+
+<a id="reading-level-1"></a>
+
+## LEVEL 1 - Beginner
+
+| Asset | Use |
+|---|---|
+| 640×640 GIF | Slow coding motion in the profile README |
+| 512×512 PNG | Optional manually selected account avatar |
+| 3440×1440 PNG/MP4 | Desktop wallpaper |
+| 1440×3120 PNG/MP4 | Phone wallpaper |
+
+<a id="reading-level-2"></a>
+
+## LEVEL 2 - Explorer
+
+| Time | Pose |
+|---|---|
+| 0–4 s | Look at the laptop |
+| 4–8 s | Look forward |
+| 8–10 s | Return to coding |
+| 10–12 s | Return to the initial pose |
+
+The background and laptop stay fixed. Code and cursor animation are decorative.
+
+<a id="reading-level-3"></a>
+
+## LEVEL 3 - Practitioner
+
+| Destination | Setup |
+|---|---|
+| GitHub | Embed the GIF in README; choose the PNG manually for the account photo |
+| Desktop | Add the desktop MP4 to Lively Wallpaper |
+| Phone | Save PNG/MP4 and choose it in the device wallpaper settings |
+
+This source publication does not change the account avatar. Video wallpaper and looping support depend on the device.
+
+<a id="reading-level-4"></a>
+
+## LEVEL 4 - Advanced
+
+| Format | Original production settings |
+|---|---|
+| MP4 | 12 seconds;30 fps;silent |
+| GIF | 640×640;120 frames;10 fps;infinite loop |
+| Head motion | Approximately ±5 degrees over a 6-second cycle |
+| Static image | Forward-facing scene at 5.5 seconds |
+
+These settings describe the original delivery. No physical phone application or new video rendering was performed during publication preparation.
+
+<a id="reading-level-5"></a>
+
+## LEVEL 5 - Expert
+
+| Boundary | Meaning |
+|---|---|
+| Revision | Add only completed round6 assets;preserve the prior published image |
+| Artwork | Pixel fan art,not an actual Pokémon GO 3D model |
+| Excluded | Unused expressions,working intermediates,inspection contact sheet and private operations |
+| Rights | Shuckle and Pokémon rights remain with their respective owners;the displayed code is decorative |
