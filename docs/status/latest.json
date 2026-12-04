@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "date_kst": "2026-12-02",
-  "observed_at": "2026-12-02T06:42:39+00:00",
+  "date_kst": "2026-12-04",
+  "observed_at": "2026-12-04T00:32:19+00:00",
   "method": "GitHub REST public metadata and immutable root trees",
   "scope": "Active owned public repositories; forks, archived repositories and profile excluded",
   "limits": "Metadata observation only. No code tests, training, local-drive upload, or manuscript review.",
@@ -46,9 +46,9 @@
     {
       "repository": "PUVKID/Balance-Compass-Project",
       "default_branch": "main",
-      "head": "0dd7ba84ed796338920da4d0432aa5887e159b1a",
-      "tree": "5d4e9ebb6209b19d06bd9b3d77b842ee83367ff7",
-      "commit_url": "https://github.com/PUVKID/Balance-Compass-Project/commit/0dd7ba84ed796338920da4d0432aa5887e159b1a",
+      "head": "e5738615a5de13ce9f522f67b0ac1fb24ab537d2",
+      "tree": "6089b93e69481003ee99787e5edfbea4625ab666",
+      "commit_url": "https://github.com/PUVKID/Balance-Compass-Project/commit/e5738615a5de13ce9f522f67b0ac1fb24ab537d2",
       "root_readmes": [
         "README.md"
       ],
@@ -62,7 +62,11 @@
         "8차",
         "9차",
         "10차",
-        "11차"
+        "11차",
+        "12차",
+        "13차",
+        "14차",
+        "15차"
       ]
     },
     {
@@ -103,9 +107,20 @@
     {
       "repository": "PUVKID/Codex-Orbit",
       "default_branch": "main",
-      "head": "707392352d1f63aa0e842cd87b5ab38ab7077e35",
-      "tree": "cd63c8748e9682980061cc377a6b5ded57f21778",
-      "commit_url": "https://github.com/PUVKID/Codex-Orbit/commit/707392352d1f63aa0e842cd87b5ab38ab7077e35",
+      "head": "7f739605f5ee95d9bb0c3413b3ecab777337a119",
+      "tree": "320e4002ad0fcd43409543b0f40552145e6094f4",
+      "commit_url": "https://github.com/PUVKID/Codex-Orbit/commit/7f739605f5ee95d9bb0c3413b3ecab777337a119",
+      "root_readmes": [
+        "README.md"
+      ],
+      "root_round_folders": []
+    },
+    {
+      "repository": "PUVKID/Consumer-Response-Transfer-Project",
+      "default_branch": "main",
+      "head": "cc0aaa4bf0e31005237e2f281db79c16b57a9b7d",
+      "tree": "5e6eef2cb1cf8325f554df2906d6faccd2646dc6",
+      "commit_url": "https://github.com/PUVKID/Consumer-Response-Transfer-Project/commit/cc0aaa4bf0e31005237e2f281db79c16b57a9b7d",
       "root_readmes": [
         "README.md"
       ],
@@ -114,9 +129,9 @@
     {
       "repository": "PUVKID/CXR-Privacy-Lab",
       "default_branch": "main",
-      "head": "982ad676af3a12931a099d0e47287a39b742bef0",
-      "tree": "342be6967d0ec2bd58a6e877daa6d6b7a0bb2057",
-      "commit_url": "https://github.com/PUVKID/CXR-Privacy-Lab/commit/982ad676af3a12931a099d0e47287a39b742bef0",
+      "head": "fbb2323a8f7846196c4bdb673bf79244841f1fd3",
+      "tree": "bd6c827cf4770b25f317d926c1a36f1e1692677d",
+      "commit_url": "https://github.com/PUVKID/CXR-Privacy-Lab/commit/fbb2323a8f7846196c4bdb673bf79244841f1fd3",
       "root_readmes": [
         "README.md"
       ],
@@ -147,9 +162,9 @@
     {
       "repository": "PUVKID/ETF-Project",
       "default_branch": "main",
-      "head": "6c813c59eaf384ad37f393268cf11e9f558aa7f3",
-      "tree": "32a099162151ce91b4f9e789a365e447904a2ff7",
-      "commit_url": "https://github.com/PUVKID/ETF-Project/commit/6c813c59eaf384ad37f393268cf11e9f558aa7f3",
+      "head": "0e12173ca6ce3aecc6594446925d18b7f11841c8",
+      "tree": "71c4a5201d3a2b44fa6b22b8448aa00ed763dcbc",
+      "commit_url": "https://github.com/PUVKID/ETF-Project/commit/0e12173ca6ce3aecc6594446925d18b7f11841c8",
       "root_readmes": [
         "README.md"
       ],
@@ -161,15 +176,17 @@
         "5차",
         "6차",
         "7차",
+        "8차",
+        "9차",
         "최종"
       ]
     },
     {
-      "repository": "PUVKID/Face-CT-Transfer-Project",
+      "repository": "PUVKID/Face-Recognition-Benchmark-Project",
       "default_branch": "main",
-      "head": "e165ab06b1601fb9dbb42f195761d92fc112ac58",
-      "tree": "9970f1d6dc22f8d71f90f4311f925ff88ed2b883",
-      "commit_url": "https://github.com/PUVKID/Face-CT-Transfer-Project/commit/e165ab06b1601fb9dbb42f195761d92fc112ac58",
+      "head": "206c741740a3461c21d482988cdc9a114d2b5ef7",
+      "tree": "4995c7a30ee51917cf63ecbfcb62efeacbad3566",
+      "commit_url": "https://github.com/PUVKID/Face-Recognition-Benchmark-Project/commit/206c741740a3461c21d482988cdc9a114d2b5ef7",
       "root_readmes": [
         "README.md"
       ],
@@ -246,9 +263,9 @@
     {
       "repository": "PUVKID/Lung-CT-Privacy-Project",
       "default_branch": "main",
-      "head": "773dfae7387cd2a0ade2337e53c40c1122ad70ca",
-      "tree": "f679366b38538d80eadee31d2f1e1896bfa7ea78",
-      "commit_url": "https://github.com/PUVKID/Lung-CT-Privacy-Project/commit/773dfae7387cd2a0ade2337e53c40c1122ad70ca",
+      "head": "c24c7f3b69883238719a85a9647a9e578b98e2d8",
+      "tree": "74c32852e841da7435925f8760a1677ed9f8e71f",
+      "commit_url": "https://github.com/PUVKID/Lung-CT-Privacy-Project/commit/c24c7f3b69883238719a85a9647a9e578b98e2d8",
       "root_readmes": [
         "README.md"
       ],
@@ -273,9 +290,9 @@
     {
       "repository": "PUVKID/PXE-Touch-Macro-Project",
       "default_branch": "main",
-      "head": "fd8f7b6ad1d16070210e009143cf1b54a0198c63",
-      "tree": "ccb354d1c37462f4156a86d9ee547a9cbef433ad",
-      "commit_url": "https://github.com/PUVKID/PXE-Touch-Macro-Project/commit/fd8f7b6ad1d16070210e009143cf1b54a0198c63",
+      "head": "f77c9a9e863db9310efaccc97f1359340f18a4d7",
+      "tree": "b0ccb26bce809c1ded9e157cfa82fdcf82b83658",
+      "commit_url": "https://github.com/PUVKID/PXE-Touch-Macro-Project/commit/f77c9a9e863db9310efaccc97f1359340f18a4d7",
       "root_readmes": [
         "README.md"
       ],
@@ -307,6 +324,9 @@
         "26차",
         "27차",
         "28차",
+        "29차",
+        "30차",
+        "31차",
         "최종"
       ]
     },
@@ -335,9 +355,9 @@
     {
       "repository": "PUVKID/Upbit-Paper-Trading-Project",
       "default_branch": "main",
-      "head": "871438f061b6a7a1903543978a07b524e1c378cd",
-      "tree": "3e9816b60c84d9bb9d484826f432de34d1eafeb4",
-      "commit_url": "https://github.com/PUVKID/Upbit-Paper-Trading-Project/commit/871438f061b6a7a1903543978a07b524e1c378cd",
+      "head": "de28d5e252781c766910703d943a4a7f7e282f68",
+      "tree": "3d3b649ef8f62ee1aa8d4979740ff64e4d7a23c6",
+      "commit_url": "https://github.com/PUVKID/Upbit-Paper-Trading-Project/commit/de28d5e252781c766910703d943a4a7f7e282f68",
       "root_readmes": [
         "README.md"
       ],
@@ -350,7 +370,9 @@
         "8차",
         "9차",
         "10차",
-        "11차"
+        "11차",
+        "12차",
+        "13차"
       ]
     }
   ]
