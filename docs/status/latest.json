@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "date_kst": "2026-12-04",
-  "observed_at": "2026-12-04T00:32:19+00:00",
+  "date_kst": "2026-12-05",
+  "observed_at": "2026-12-05T06:53:39+00:00",
   "method": "GitHub REST public metadata and immutable root trees",
   "scope": "Active owned public repositories; forks, archived repositories and profile excluded",
   "limits": "Metadata observation only. No code tests, training, local-drive upload, or manuscript review.",
@@ -107,9 +107,9 @@
     {
       "repository": "PUVKID/Codex-Orbit",
       "default_branch": "main",
-      "head": "7f739605f5ee95d9bb0c3413b3ecab777337a119",
-      "tree": "320e4002ad0fcd43409543b0f40552145e6094f4",
-      "commit_url": "https://github.com/PUVKID/Codex-Orbit/commit/7f739605f5ee95d9bb0c3413b3ecab777337a119",
+      "head": "e5b7a64d6266a2c91a930f7284821c89d5b77d79",
+      "tree": "69eec81e5c8bc84d33ab35fb82f454b95679d74a",
+      "commit_url": "https://github.com/PUVKID/Codex-Orbit/commit/e5b7a64d6266a2c91a930f7284821c89d5b77d79",
       "root_readmes": [
         "README.md"
       ],
@@ -118,20 +118,9 @@
     {
       "repository": "PUVKID/Consumer-Response-Transfer-Project",
       "default_branch": "main",
-      "head": "cc0aaa4bf0e31005237e2f281db79c16b57a9b7d",
-      "tree": "5e6eef2cb1cf8325f554df2906d6faccd2646dc6",
-      "commit_url": "https://github.com/PUVKID/Consumer-Response-Transfer-Project/commit/cc0aaa4bf0e31005237e2f281db79c16b57a9b7d",
-      "root_readmes": [
-        "README.md"
-      ],
-      "root_round_folders": []
-    },
-    {
-      "repository": "PUVKID/CXR-Privacy-Lab",
-      "default_branch": "main",
-      "head": "fbb2323a8f7846196c4bdb673bf79244841f1fd3",
-      "tree": "bd6c827cf4770b25f317d926c1a36f1e1692677d",
-      "commit_url": "https://github.com/PUVKID/CXR-Privacy-Lab/commit/fbb2323a8f7846196c4bdb673bf79244841f1fd3",
+      "head": "22126e6ca051c869c55b2eccad11ecd66e58faa1",
+      "tree": "a4456370500c1f6cb4b582bf14de065a0b14b3ea",
+      "commit_url": "https://github.com/PUVKID/Consumer-Response-Transfer-Project/commit/22126e6ca051c869c55b2eccad11ecd66e58faa1",
       "root_readmes": [
         "README.md"
       ],
@@ -145,7 +134,36 @@
         "7차",
         "8차",
         "9차",
-        "10차"
+        "10차",
+        "11차",
+        "12차",
+        "13차",
+        "14차",
+        "15차"
+      ]
+    },
+    {
+      "repository": "PUVKID/CXR-Privacy-Lab",
+      "default_branch": "main",
+      "head": "a562876844eacb3790990d9904a54afe73c7b6b7",
+      "tree": "ba206581223c9f64d4c0f95d182df9b9b05dee83",
+      "commit_url": "https://github.com/PUVKID/CXR-Privacy-Lab/commit/a562876844eacb3790990d9904a54afe73c7b6b7",
+      "root_readmes": [
+        "README.md"
+      ],
+      "root_round_folders": [
+        "1차",
+        "2차",
+        "3차",
+        "4차",
+        "5차",
+        "6차",
+        "7차",
+        "8차",
+        "9차",
+        "10차",
+        "13차",
+        "14차"
       ]
     },
     {
@@ -263,9 +281,9 @@
     {
       "repository": "PUVKID/Lung-CT-Privacy-Project",
       "default_branch": "main",
-      "head": "c24c7f3b69883238719a85a9647a9e578b98e2d8",
-      "tree": "74c32852e841da7435925f8760a1677ed9f8e71f",
-      "commit_url": "https://github.com/PUVKID/Lung-CT-Privacy-Project/commit/c24c7f3b69883238719a85a9647a9e578b98e2d8",
+      "head": "0c960666ee5ad0e1ad46d6f20b24ed70345bed08",
+      "tree": "98445c24f2af547158ef0bcc330bb1a4f5e0bc95",
+      "commit_url": "https://github.com/PUVKID/Lung-CT-Privacy-Project/commit/0c960666ee5ad0e1ad46d6f20b24ed70345bed08",
       "root_readmes": [
         "README.md"
       ],

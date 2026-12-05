@@ -2,7 +2,7 @@
 
 **한국어** · [English](../en/docs/daily.md)
 
-**확인 날짜: 2026-12-04 (한국 시간)**
+**확인 날짜: 2026-12-05 (한국 시간)**
 
 GitHub Actions에서 공개 저장소의 최신 커밋·루트 README·차수 폴더를 확인합니다.
 
@@ -15,9 +15,9 @@ GitHub Actions에서 공개 저장소의 최신 커밋·루트 README·차수 �
 | [Ball-Defect-Detection-Project](https://github.com/PUVKID/Ball-Defect-Detection-Project) | [304db9b](https://github.com/PUVKID/Ball-Defect-Detection-Project/commit/304db9bc4d162194fcf2586a09b594b2efb48491) | 최종 | 있음 |
 | [Camera-Module-Anomaly-Project](https://github.com/PUVKID/Camera-Module-Anomaly-Project) | [e4f0f86](https://github.com/PUVKID/Camera-Module-Anomaly-Project/commit/e4f0f86dbebb974caa1b5f4b7198cdb435f0bdff) | — | 있음 |
 | [Camera-Module-Gap-Detection-Project](https://github.com/PUVKID/Camera-Module-Gap-Detection-Project) | [ac67cfd](https://github.com/PUVKID/Camera-Module-Gap-Detection-Project/commit/ac67cfd4029680453f162d31b8a158c739c59b3b) | — | 있음 |
-| [Codex-Orbit](https://github.com/PUVKID/Codex-Orbit) | [7f73960](https://github.com/PUVKID/Codex-Orbit/commit/7f739605f5ee95d9bb0c3413b3ecab777337a119) | — | 있음 |
-| [Consumer-Response-Transfer-Project](https://github.com/PUVKID/Consumer-Response-Transfer-Project) | [cc0aaa4](https://github.com/PUVKID/Consumer-Response-Transfer-Project/commit/cc0aaa4bf0e31005237e2f281db79c16b57a9b7d) | — | 있음 |
-| [CXR-Privacy-Lab](https://github.com/PUVKID/CXR-Privacy-Lab) | [fbb2323](https://github.com/PUVKID/CXR-Privacy-Lab/commit/fbb2323a8f7846196c4bdb673bf79244841f1fd3) | 1차, 2차, 3차, 4차, 5차, 6차, 7차, 8차, 9차, 10차 | 있음 |
+| [Codex-Orbit](https://github.com/PUVKID/Codex-Orbit) | [e5b7a64](https://github.com/PUVKID/Codex-Orbit/commit/e5b7a64d6266a2c91a930f7284821c89d5b77d79) | — | 있음 |
+| [Consumer-Response-Transfer-Project](https://github.com/PUVKID/Consumer-Response-Transfer-Project) | [22126e6](https://github.com/PUVKID/Consumer-Response-Transfer-Project/commit/22126e6ca051c869c55b2eccad11ecd66e58faa1) | 1차, 2차, 3차, 4차, 5차, 6차, 7차, 8차, 9차, 10차, 11차, 12차, 13차, 14차, 15차 | 있음 |
+| [CXR-Privacy-Lab](https://github.com/PUVKID/CXR-Privacy-Lab) | [a562876](https://github.com/PUVKID/CXR-Privacy-Lab/commit/a562876844eacb3790990d9904a54afe73c7b6b7) | 1차, 2차, 3차, 4차, 5차, 6차, 7차, 8차, 9차, 10차, 13차, 14차 | 있음 |
 | [Drawing-Analysis-Project](https://github.com/PUVKID/Drawing-Analysis-Project) | [8cbbe1b](https://github.com/PUVKID/Drawing-Analysis-Project/commit/8cbbe1bcb4fff1699bc98f1cdcbbf264b51ba86e) | — | 있음 |
 | [ETF-Project](https://github.com/PUVKID/ETF-Project) | [0e12173](https://github.com/PUVKID/ETF-Project/commit/0e12173ca6ce3aecc6594446925d18b7f11841c8) | 1차, 2차, 3차, 4차, 5차, 6차, 7차, 8차, 9차, 최종 | 있음 |
 | [Face-Recognition-Benchmark-Project](https://github.com/PUVKID/Face-Recognition-Benchmark-Project) | [206c741](https://github.com/PUVKID/Face-Recognition-Benchmark-Project/commit/206c741740a3461c21d482988cdc9a114d2b5ef7) | — | 있음 |
@@ -25,7 +25,7 @@ GitHub Actions에서 공개 저장소의 최신 커밋·루트 README·차수 �
 | [Hole-It-Game-Project](https://github.com/PUVKID/Hole-It-Game-Project) | [0b6151c](https://github.com/PUVKID/Hole-It-Game-Project/commit/0b6151cddd959f18421e22602af4d8cee4fd14a0) | 1차, 2차, 3차, 4차, 5차, 6차, 7차, 8차, 9차 | 있음 |
 | [Illegal-Dumping-Detection-Project](https://github.com/PUVKID/Illegal-Dumping-Detection-Project) | [af8e0de](https://github.com/PUVKID/Illegal-Dumping-Detection-Project/commit/af8e0deaf3a76a2ae6497057bd18b44fdd43dd21) | 1차, 2차, 5차, 6차, 7차, 8차, 9차, 10차, 11차, 12차, 13차, 14차, 최종 | 있음 |
 | [Indoor-Air-Monitor-Project](https://github.com/PUVKID/Indoor-Air-Monitor-Project) | [4e72160](https://github.com/PUVKID/Indoor-Air-Monitor-Project/commit/4e72160af233b0af1200d232a6da072a49d9aec4) | — | 있음 |
-| [Lung-CT-Privacy-Project](https://github.com/PUVKID/Lung-CT-Privacy-Project) | [c24c7f3](https://github.com/PUVKID/Lung-CT-Privacy-Project/commit/c24c7f3b69883238719a85a9647a9e578b98e2d8) | 1차 | 있음 |
+| [Lung-CT-Privacy-Project](https://github.com/PUVKID/Lung-CT-Privacy-Project) | [0c96066](https://github.com/PUVKID/Lung-CT-Privacy-Project/commit/0c960666ee5ad0e1ad46d6f20b24ed70345bed08) | 1차 | 있음 |
 | [Pokemon-Brand-Analysis-Project](https://github.com/PUVKID/Pokemon-Brand-Analysis-Project) | [cecf6a3](https://github.com/PUVKID/Pokemon-Brand-Analysis-Project/commit/cecf6a3c3f770bc97349c734519d211f49cc6ebb) | 1차, 2차 | 있음 |
 | [PXE-Touch-Macro-Project](https://github.com/PUVKID/PXE-Touch-Macro-Project) | [f77c9a9](https://github.com/PUVKID/PXE-Touch-Macro-Project/commit/f77c9a9e863db9310efaccc97f1359340f18a4d7) | 1차, 2차, 3차, 4차, 5차, 6차, 7차, 8차, 9차, 10차, 11차, 12차, 13차, 14차, 15차, 16차, 17차, 18차, 19차, 20차, 21차, 22차, 23차, 24차, 26차, 27차, 28차, 29차, 30차, 31차, 최종 | 있음 |
 | [Rating-Aware-Recommendation-Project](https://github.com/PUVKID/Rating-Aware-Recommendation-Project) | [37073f3](https://github.com/PUVKID/Rating-Aware-Recommendation-Project/commit/37073f30ed30ea1cd4bfbb5ab772d509a62d7e36) | — | 있음 |
