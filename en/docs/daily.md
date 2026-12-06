@@ -2,7 +2,7 @@
 
 [한국어](../../docs/daily.md) · **English**
 
-**Observed date: 2026-12-05 (KST)**
+**Observed date: 2026-12-06 (KST)**
 
 GitHub Actions checks public repository heads, root README files and root revision folders.
 
@@ -15,7 +15,7 @@ GitHub Actions checks public repository heads, root README files and root revisi
 | [Ball-Defect-Detection-Project](https://github.com/PUVKID/Ball-Defect-Detection-Project) | [304db9b](https://github.com/PUVKID/Ball-Defect-Detection-Project/commit/304db9bc4d162194fcf2586a09b594b2efb48491) | 최종 | Present |
 | [Camera-Module-Anomaly-Project](https://github.com/PUVKID/Camera-Module-Anomaly-Project) | [e4f0f86](https://github.com/PUVKID/Camera-Module-Anomaly-Project/commit/e4f0f86dbebb974caa1b5f4b7198cdb435f0bdff) | — | Present |
 | [Camera-Module-Gap-Detection-Project](https://github.com/PUVKID/Camera-Module-Gap-Detection-Project) | [ac67cfd](https://github.com/PUVKID/Camera-Module-Gap-Detection-Project/commit/ac67cfd4029680453f162d31b8a158c739c59b3b) | — | Present |
-| [Codex-Orbit](https://github.com/PUVKID/Codex-Orbit) | [e5b7a64](https://github.com/PUVKID/Codex-Orbit/commit/e5b7a64d6266a2c91a930f7284821c89d5b77d79) | — | Present |
+| [Codex-Orbit](https://github.com/PUVKID/Codex-Orbit) | [f6f05e1](https://github.com/PUVKID/Codex-Orbit/commit/f6f05e1918946ea5bf66d0919b58366ef473e063) | — | Present |
 | [Consumer-Response-Transfer-Project](https://github.com/PUVKID/Consumer-Response-Transfer-Project) | [22126e6](https://github.com/PUVKID/Consumer-Response-Transfer-Project/commit/22126e6ca051c869c55b2eccad11ecd66e58faa1) | 1차, 2차, 3차, 4차, 5차, 6차, 7차, 8차, 9차, 10차, 11차, 12차, 13차, 14차, 15차 | Present |
 | [CXR-Privacy-Lab](https://github.com/PUVKID/CXR-Privacy-Lab) | [a562876](https://github.com/PUVKID/CXR-Privacy-Lab/commit/a562876844eacb3790990d9904a54afe73c7b6b7) | 1차, 2차, 3차, 4차, 5차, 6차, 7차, 8차, 9차, 10차, 13차, 14차 | Present |
 | [Drawing-Analysis-Project](https://github.com/PUVKID/Drawing-Analysis-Project) | [8cbbe1b](https://github.com/PUVKID/Drawing-Analysis-Project/commit/8cbbe1bcb4fff1699bc98f1cdcbbf264b51ba86e) | — | Present |
