@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "date_kst": "2026-12-06",
-  "observed_at": "2026-12-06T06:42:48+00:00",
+  "date_kst": "2026-12-07",
+  "observed_at": "2026-12-07T07:13:26+00:00",
   "method": "GitHub REST public metadata and immutable root trees",
   "scope": "Active owned public repositories; forks, archived repositories and profile excluded",
   "limits": "Metadata observation only. No code tests, training, local-drive upload, or manuscript review.",
@@ -46,9 +46,9 @@
     {
       "repository": "PUVKID/Balance-Compass-Project",
       "default_branch": "main",
-      "head": "e5738615a5de13ce9f522f67b0ac1fb24ab537d2",
-      "tree": "6089b93e69481003ee99787e5edfbea4625ab666",
-      "commit_url": "https://github.com/PUVKID/Balance-Compass-Project/commit/e5738615a5de13ce9f522f67b0ac1fb24ab537d2",
+      "head": "5abd9bdf9dcac5e635d33029398f434df1609b99",
+      "tree": "f2d328444a37d00490befa535983d7f6afe66a91",
+      "commit_url": "https://github.com/PUVKID/Balance-Compass-Project/commit/5abd9bdf9dcac5e635d33029398f434df1609b99",
       "root_readmes": [
         "README.md"
       ],
@@ -66,7 +66,8 @@
         "12차",
         "13차",
         "14차",
-        "15차"
+        "15차",
+        "16차"
       ]
     },
     {

@@ -2,7 +2,7 @@
 
 **한국어** · [English](../en/docs/daily.md)
 
-**확인 날짜: 2026-12-06 (한국 시간)**
+**확인 날짜: 2026-12-07 (한국 시간)**
 
 GitHub Actions에서 공개 저장소의 최신 커밋·루트 README·차수 폴더를 확인합니다.
 
@@ -11,7 +11,7 @@ GitHub Actions에서 공개 저장소의 최신 커밋·루트 README·차수 �
 | [ADHD-Play-Therapy-Project](https://github.com/PUVKID/ADHD-Play-Therapy-Project) | [64a3f81](https://github.com/PUVKID/ADHD-Play-Therapy-Project/commit/64a3f81f37aee996e9e4d9673593c090e9694fdb) | — | 있음 |
 | [Art-Therapy-Dialogue-Project](https://github.com/PUVKID/Art-Therapy-Dialogue-Project) | [b0f553d](https://github.com/PUVKID/Art-Therapy-Dialogue-Project/commit/b0f553dcc2bf0c4e399585c1d53c8490d68be90e) | 4차 | 있음 |
 | [AstryxThemeEngine](https://github.com/PUVKID/AstryxThemeEngine) | [9b39604](https://github.com/PUVKID/AstryxThemeEngine/commit/9b39604f01552db57c5e7ec524f15c5153c50f28) | 1차 | 있음 |
-| [Balance-Compass-Project](https://github.com/PUVKID/Balance-Compass-Project) | [e573861](https://github.com/PUVKID/Balance-Compass-Project/commit/e5738615a5de13ce9f522f67b0ac1fb24ab537d2) | 2차, 3차, 4차, 5차, 6차, 7차, 8차, 9차, 10차, 11차, 12차, 13차, 14차, 15차 | 있음 |
+| [Balance-Compass-Project](https://github.com/PUVKID/Balance-Compass-Project) | [5abd9bd](https://github.com/PUVKID/Balance-Compass-Project/commit/5abd9bdf9dcac5e635d33029398f434df1609b99) | 2차, 3차, 4차, 5차, 6차, 7차, 8차, 9차, 10차, 11차, 12차, 13차, 14차, 15차, 16차 | 있음 |
 | [Ball-Defect-Detection-Project](https://github.com/PUVKID/Ball-Defect-Detection-Project) | [304db9b](https://github.com/PUVKID/Ball-Defect-Detection-Project/commit/304db9bc4d162194fcf2586a09b594b2efb48491) | 최종 | 있음 |
 | [Camera-Module-Anomaly-Project](https://github.com/PUVKID/Camera-Module-Anomaly-Project) | [e4f0f86](https://github.com/PUVKID/Camera-Module-Anomaly-Project/commit/e4f0f86dbebb974caa1b5f4b7198cdb435f0bdff) | — | 있음 |
 | [Camera-Module-Gap-Detection-Project](https://github.com/PUVKID/Camera-Module-Gap-Detection-Project) | [ac67cfd](https://github.com/PUVKID/Camera-Module-Gap-Detection-Project/commit/ac67cfd4029680453f162d31b8a158c739c59b3b) | — | 있음 |
