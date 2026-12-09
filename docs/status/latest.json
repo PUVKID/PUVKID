@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "date_kst": "2026-12-08",
-  "observed_at": "2026-12-08T10:26:40+00:00",
+  "date_kst": "2026-12-09",
+  "observed_at": "2026-12-09T10:32:52+00:00",
   "method": "GitHub REST public metadata and immutable root trees",
   "scope": "Active owned public repositories; forks, archived repositories and profile excluded",
   "limits": "Metadata observation only. No code tests, training, local-drive upload, or manuscript review.",
@@ -119,9 +119,9 @@
     {
       "repository": "PUVKID/Consumer-Response-Transfer-Project",
       "default_branch": "main",
-      "head": "22126e6ca051c869c55b2eccad11ecd66e58faa1",
-      "tree": "a4456370500c1f6cb4b582bf14de065a0b14b3ea",
-      "commit_url": "https://github.com/PUVKID/Consumer-Response-Transfer-Project/commit/22126e6ca051c869c55b2eccad11ecd66e58faa1",
+      "head": "55e188510af57bef1fa14da67c7a4819961f7d35",
+      "tree": "693b4ffb92ed993a24f913a7f8c748943f27aeb9",
+      "commit_url": "https://github.com/PUVKID/Consumer-Response-Transfer-Project/commit/55e188510af57bef1fa14da67c7a4819961f7d35",
       "root_readmes": [
         "README.md"
       ],
@@ -140,7 +140,9 @@
         "12차",
         "13차",
         "14차",
-        "15차"
+        "15차",
+        "16차",
+        "17차"
       ]
     },
     {

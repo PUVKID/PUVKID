@@ -2,7 +2,7 @@
 
 **한국어** · [English](../en/docs/daily.md)
 
-**확인 날짜: 2026-12-08 (한국 시간)**
+**확인 날짜: 2026-12-09 (한국 시간)**
 
 GitHub Actions에서 공개 저장소의 최신 커밋·루트 README·차수 폴더를 확인합니다.
 
@@ -16,7 +16,7 @@ GitHub Actions에서 공개 저장소의 최신 커밋·루트 README·차수 �
 | [Camera-Module-Anomaly-Project](https://github.com/PUVKID/Camera-Module-Anomaly-Project) | [e4f0f86](https://github.com/PUVKID/Camera-Module-Anomaly-Project/commit/e4f0f86dbebb974caa1b5f4b7198cdb435f0bdff) | — | 있음 |
 | [Camera-Module-Gap-Detection-Project](https://github.com/PUVKID/Camera-Module-Gap-Detection-Project) | [ac67cfd](https://github.com/PUVKID/Camera-Module-Gap-Detection-Project/commit/ac67cfd4029680453f162d31b8a158c739c59b3b) | — | 있음 |
 | [Codex-Orbit](https://github.com/PUVKID/Codex-Orbit) | [f6f05e1](https://github.com/PUVKID/Codex-Orbit/commit/f6f05e1918946ea5bf66d0919b58366ef473e063) | — | 있음 |
-| [Consumer-Response-Transfer-Project](https://github.com/PUVKID/Consumer-Response-Transfer-Project) | [22126e6](https://github.com/PUVKID/Consumer-Response-Transfer-Project/commit/22126e6ca051c869c55b2eccad11ecd66e58faa1) | 1차, 2차, 3차, 4차, 5차, 6차, 7차, 8차, 9차, 10차, 11차, 12차, 13차, 14차, 15차 | 있음 |
+| [Consumer-Response-Transfer-Project](https://github.com/PUVKID/Consumer-Response-Transfer-Project) | [55e1885](https://github.com/PUVKID/Consumer-Response-Transfer-Project/commit/55e188510af57bef1fa14da67c7a4819961f7d35) | 1차, 2차, 3차, 4차, 5차, 6차, 7차, 8차, 9차, 10차, 11차, 12차, 13차, 14차, 15차, 16차, 17차 | 있음 |
 | [CXR-Privacy-Lab](https://github.com/PUVKID/CXR-Privacy-Lab) | [a562876](https://github.com/PUVKID/CXR-Privacy-Lab/commit/a562876844eacb3790990d9904a54afe73c7b6b7) | 1차, 2차, 3차, 4차, 5차, 6차, 7차, 8차, 9차, 10차, 13차, 14차 | 있음 |
 | [Drawing-Analysis-Project](https://github.com/PUVKID/Drawing-Analysis-Project) | [8cbbe1b](https://github.com/PUVKID/Drawing-Analysis-Project/commit/8cbbe1bcb4fff1699bc98f1cdcbbf264b51ba86e) | — | 있음 |
 | [ETF-Project](https://github.com/PUVKID/ETF-Project) | [0e12173](https://github.com/PUVKID/ETF-Project/commit/0e12173ca6ce3aecc6594446925d18b7f11841c8) | 1차, 2차, 3차, 4차, 5차, 6차, 7차, 8차, 9차, 최종 | 있음 |

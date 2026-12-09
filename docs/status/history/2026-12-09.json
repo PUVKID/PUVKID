@@ -1,0 +1,402 @@
+{
+  "schema_version": 1,
+  "date_kst": "2026-12-09",
+  "observed_at": "2026-12-09T10:32:52+00:00",
+  "method": "GitHub REST public metadata and immutable root trees",
+  "scope": "Active owned public repositories; forks, archived repositories and profile excluded",
+  "limits": "Metadata observation only. No code tests, training, local-drive upload, or manuscript review.",
+  "projects": [
+    {
+      "repository": "PUVKID/ADHD-Play-Therapy-Project",
+      "default_branch": "main",
+      "head": "64a3f81f37aee996e9e4d9673593c090e9694fdb",
+      "tree": "dd12400262fb4a8ef55c2e60a2c1012f137ff7cf",
+      "commit_url": "https://github.com/PUVKID/ADHD-Play-Therapy-Project/commit/64a3f81f37aee996e9e4d9673593c090e9694fdb",
+      "root_readmes": [
+        "README.md"
+      ],
+      "root_round_folders": []
+    },
+    {
+      "repository": "PUVKID/Art-Therapy-Dialogue-Project",
+      "default_branch": "main",
+      "head": "b0f553dcc2bf0c4e399585c1d53c8490d68be90e",
+      "tree": "666c5d38b812e11971ba86fe9d486ac87c6dbd7d",
+      "commit_url": "https://github.com/PUVKID/Art-Therapy-Dialogue-Project/commit/b0f553dcc2bf0c4e399585c1d53c8490d68be90e",
+      "root_readmes": [
+        "README.md"
+      ],
+      "root_round_folders": [
+        "4차"
+      ]
+    },
+    {
+      "repository": "PUVKID/AstryxThemeEngine",
+      "default_branch": "main",
+      "head": "9b39604f01552db57c5e7ec524f15c5153c50f28",
+      "tree": "87616b9878c1116ab42dd031206999a332ed64c9",
+      "commit_url": "https://github.com/PUVKID/AstryxThemeEngine/commit/9b39604f01552db57c5e7ec524f15c5153c50f28",
+      "root_readmes": [
+        "README.md"
+      ],
+      "root_round_folders": [
+        "1차"
+      ]
+    },
+    {
+      "repository": "PUVKID/Balance-Compass-Project",
+      "default_branch": "main",
+      "head": "5abd9bdf9dcac5e635d33029398f434df1609b99",
+      "tree": "f2d328444a37d00490befa535983d7f6afe66a91",
+      "commit_url": "https://github.com/PUVKID/Balance-Compass-Project/commit/5abd9bdf9dcac5e635d33029398f434df1609b99",
+      "root_readmes": [
+        "README.md"
+      ],
+      "root_round_folders": [
+        "2차",
+        "3차",
+        "4차",
+        "5차",
+        "6차",
+        "7차",
+        "8차",
+        "9차",
+        "10차",
+        "11차",
+        "12차",
+        "13차",
+        "14차",
+        "15차",
+        "16차"
+      ]
+    },
+    {
+      "repository": "PUVKID/Ball-Defect-Detection-Project",
+      "default_branch": "main",
+      "head": "304db9bc4d162194fcf2586a09b594b2efb48491",
+      "tree": "9bccfa364971a621a5fee5e624e3bf1be272ad87",
+      "commit_url": "https://github.com/PUVKID/Ball-Defect-Detection-Project/commit/304db9bc4d162194fcf2586a09b594b2efb48491",
+      "root_readmes": [
+        "README.md"
+      ],
+      "root_round_folders": [
+        "최종"
+      ]
+    },
+    {
+      "repository": "PUVKID/Camera-Module-Anomaly-Project",
+      "default_branch": "main",
+      "head": "e4f0f86dbebb974caa1b5f4b7198cdb435f0bdff",
+      "tree": "bb0d902676b6c02df1eda9860b7c6573faf0b20c",
+      "commit_url": "https://github.com/PUVKID/Camera-Module-Anomaly-Project/commit/e4f0f86dbebb974caa1b5f4b7198cdb435f0bdff",
+      "root_readmes": [
+        "README.md"
+      ],
+      "root_round_folders": []
+    },
+    {
+      "repository": "PUVKID/Camera-Module-Gap-Detection-Project",
+      "default_branch": "main",
+      "head": "ac67cfd4029680453f162d31b8a158c739c59b3b",
+      "tree": "841f2eea2b01f858d9de0b0fb28613d19879a1d6",
+      "commit_url": "https://github.com/PUVKID/Camera-Module-Gap-Detection-Project/commit/ac67cfd4029680453f162d31b8a158c739c59b3b",
+      "root_readmes": [
+        "README.md"
+      ],
+      "root_round_folders": []
+    },
+    {
+      "repository": "PUVKID/Codex-Orbit",
+      "default_branch": "main",
+      "head": "f6f05e1918946ea5bf66d0919b58366ef473e063",
+      "tree": "aa9e2ddca4469d04846ed8238651d03fb6878c84",
+      "commit_url": "https://github.com/PUVKID/Codex-Orbit/commit/f6f05e1918946ea5bf66d0919b58366ef473e063",
+      "root_readmes": [
+        "README.md"
+      ],
+      "root_round_folders": []
+    },
+    {
+      "repository": "PUVKID/Consumer-Response-Transfer-Project",
+      "default_branch": "main",
+      "head": "55e188510af57bef1fa14da67c7a4819961f7d35",
+      "tree": "693b4ffb92ed993a24f913a7f8c748943f27aeb9",
+      "commit_url": "https://github.com/PUVKID/Consumer-Response-Transfer-Project/commit/55e188510af57bef1fa14da67c7a4819961f7d35",
+      "root_readmes": [
+        "README.md"
+      ],
+      "root_round_folders": [
+        "1차",
+        "2차",
+        "3차",
+        "4차",
+        "5차",
+        "6차",
+        "7차",
+        "8차",
+        "9차",
+        "10차",
+        "11차",
+        "12차",
+        "13차",
+        "14차",
+        "15차",
+        "16차",
+        "17차"
+      ]
+    },
+    {
+      "repository": "PUVKID/CXR-Privacy-Lab",
+      "default_branch": "main",
+      "head": "a562876844eacb3790990d9904a54afe73c7b6b7",
+      "tree": "ba206581223c9f64d4c0f95d182df9b9b05dee83",
+      "commit_url": "https://github.com/PUVKID/CXR-Privacy-Lab/commit/a562876844eacb3790990d9904a54afe73c7b6b7",
+      "root_readmes": [
+        "README.md"
+      ],
+      "root_round_folders": [
+        "1차",
+        "2차",
+        "3차",
+        "4차",
+        "5차",
+        "6차",
+        "7차",
+        "8차",
+        "9차",
+        "10차",
+        "13차",
+        "14차"
+      ]
+    },
+    {
+      "repository": "PUVKID/Drawing-Analysis-Project",
+      "default_branch": "main",
+      "head": "8cbbe1bcb4fff1699bc98f1cdcbbf264b51ba86e",
+      "tree": "c200c1cd1a14e90dbdc663b2ac1f080567f0781e",
+      "commit_url": "https://github.com/PUVKID/Drawing-Analysis-Project/commit/8cbbe1bcb4fff1699bc98f1cdcbbf264b51ba86e",
+      "root_readmes": [
+        "README.md"
+      ],
+      "root_round_folders": []
+    },
+    {
+      "repository": "PUVKID/ETF-Project",
+      "default_branch": "main",
+      "head": "0e12173ca6ce3aecc6594446925d18b7f11841c8",
+      "tree": "71c4a5201d3a2b44fa6b22b8448aa00ed763dcbc",
+      "commit_url": "https://github.com/PUVKID/ETF-Project/commit/0e12173ca6ce3aecc6594446925d18b7f11841c8",
+      "root_readmes": [
+        "README.md"
+      ],
+      "root_round_folders": [
+        "1차",
+        "2차",
+        "3차",
+        "4차",
+        "5차",
+        "6차",
+        "7차",
+        "8차",
+        "9차",
+        "최종"
+      ]
+    },
+    {
+      "repository": "PUVKID/Face-Recognition-Benchmark-Project",
+      "default_branch": "main",
+      "head": "206c741740a3461c21d482988cdc9a114d2b5ef7",
+      "tree": "4995c7a30ee51917cf63ecbfcb62efeacbad3566",
+      "commit_url": "https://github.com/PUVKID/Face-Recognition-Benchmark-Project/commit/206c741740a3461c21d482988cdc9a114d2b5ef7",
+      "root_readmes": [
+        "README.md"
+      ],
+      "root_round_folders": []
+    },
+    {
+      "repository": "PUVKID/FlipRing-File-Converter-Project",
+      "default_branch": "main",
+      "head": "78c3c578f6d73491c4cdce262de943cc922167c6",
+      "tree": "7558d2b5bc8d35bcc123e6d61866428f7f4f6719",
+      "commit_url": "https://github.com/PUVKID/FlipRing-File-Converter-Project/commit/78c3c578f6d73491c4cdce262de943cc922167c6",
+      "root_readmes": [
+        "README.md"
+      ],
+      "root_round_folders": []
+    },
+    {
+      "repository": "PUVKID/Hole-It-Game-Project",
+      "default_branch": "main",
+      "head": "0b6151cddd959f18421e22602af4d8cee4fd14a0",
+      "tree": "e9ce3131b2d31611e372dc3439147c267e0de16f",
+      "commit_url": "https://github.com/PUVKID/Hole-It-Game-Project/commit/0b6151cddd959f18421e22602af4d8cee4fd14a0",
+      "root_readmes": [
+        "README.md"
+      ],
+      "root_round_folders": [
+        "1차",
+        "2차",
+        "3차",
+        "4차",
+        "5차",
+        "6차",
+        "7차",
+        "8차",
+        "9차"
+      ]
+    },
+    {
+      "repository": "PUVKID/Illegal-Dumping-Detection-Project",
+      "default_branch": "main",
+      "head": "af8e0deaf3a76a2ae6497057bd18b44fdd43dd21",
+      "tree": "31008df6b4f7a1a8e1807810d63a52272e054819",
+      "commit_url": "https://github.com/PUVKID/Illegal-Dumping-Detection-Project/commit/af8e0deaf3a76a2ae6497057bd18b44fdd43dd21",
+      "root_readmes": [
+        "README.md"
+      ],
+      "root_round_folders": [
+        "1차",
+        "2차",
+        "5차",
+        "6차",
+        "7차",
+        "8차",
+        "9차",
+        "10차",
+        "11차",
+        "12차",
+        "13차",
+        "14차",
+        "최종"
+      ]
+    },
+    {
+      "repository": "PUVKID/Indoor-Air-Monitor-Project",
+      "default_branch": "main",
+      "head": "4e72160af233b0af1200d232a6da072a49d9aec4",
+      "tree": "a308778bd144f4ca21b500db82890bb099eb6c32",
+      "commit_url": "https://github.com/PUVKID/Indoor-Air-Monitor-Project/commit/4e72160af233b0af1200d232a6da072a49d9aec4",
+      "root_readmes": [
+        "README.md"
+      ],
+      "root_round_folders": []
+    },
+    {
+      "repository": "PUVKID/Lung-CT-Privacy-Project",
+      "default_branch": "main",
+      "head": "0c960666ee5ad0e1ad46d6f20b24ed70345bed08",
+      "tree": "98445c24f2af547158ef0bcc330bb1a4f5e0bc95",
+      "commit_url": "https://github.com/PUVKID/Lung-CT-Privacy-Project/commit/0c960666ee5ad0e1ad46d6f20b24ed70345bed08",
+      "root_readmes": [
+        "README.md"
+      ],
+      "root_round_folders": [
+        "1차"
+      ]
+    },
+    {
+      "repository": "PUVKID/Pokemon-Brand-Analysis-Project",
+      "default_branch": "main",
+      "head": "cecf6a3c3f770bc97349c734519d211f49cc6ebb",
+      "tree": "4ae3d19c47678baa7f96f3ab605c8fcf4ebc5c83",
+      "commit_url": "https://github.com/PUVKID/Pokemon-Brand-Analysis-Project/commit/cecf6a3c3f770bc97349c734519d211f49cc6ebb",
+      "root_readmes": [
+        "README.md"
+      ],
+      "root_round_folders": [
+        "1차",
+        "2차"
+      ]
+    },
+    {
+      "repository": "PUVKID/PXE-Touch-Macro-Project",
+      "default_branch": "main",
+      "head": "d7f98610e345b2bdc6ad9b5191eae24329d3961b",
+      "tree": "8e4ae41d932a0c4505d3c5ba3f25eb3b158b3d07",
+      "commit_url": "https://github.com/PUVKID/PXE-Touch-Macro-Project/commit/d7f98610e345b2bdc6ad9b5191eae24329d3961b",
+      "root_readmes": [
+        "README.md"
+      ],
+      "root_round_folders": [
+        "1차",
+        "2차",
+        "3차",
+        "4차",
+        "5차",
+        "6차",
+        "7차",
+        "8차",
+        "9차",
+        "10차",
+        "11차",
+        "12차",
+        "13차",
+        "14차",
+        "15차",
+        "16차",
+        "17차",
+        "18차",
+        "19차",
+        "20차",
+        "21차",
+        "22차",
+        "23차",
+        "24차",
+        "26차",
+        "27차",
+        "28차",
+        "29차",
+        "30차",
+        "31차",
+        "32차",
+        "33차",
+        "최종"
+      ]
+    },
+    {
+      "repository": "PUVKID/Rating-Aware-Recommendation-Project",
+      "default_branch": "main",
+      "head": "37073f30ed30ea1cd4bfbb5ab772d509a62d7e36",
+      "tree": "3037ba427ed7e6b43c2d7037c72568cc977c4fef",
+      "commit_url": "https://github.com/PUVKID/Rating-Aware-Recommendation-Project/commit/37073f30ed30ea1cd4bfbb5ab772d509a62d7e36",
+      "root_readmes": [
+        "README.md"
+      ],
+      "root_round_folders": []
+    },
+    {
+      "repository": "PUVKID/SafeWalk-Object-Detection-Project",
+      "default_branch": "main",
+      "head": "bb8ae395b568cd4c1ddb18ade71449ab9f11a4fe",
+      "tree": "b4a9f3646a2d2b5fd902f3feba82ed9f42db5d57",
+      "commit_url": "https://github.com/PUVKID/SafeWalk-Object-Detection-Project/commit/bb8ae395b568cd4c1ddb18ade71449ab9f11a4fe",
+      "root_readmes": [
+        "README.md"
+      ],
+      "root_round_folders": []
+    },
+    {
+      "repository": "PUVKID/Upbit-Paper-Trading-Project",
+      "default_branch": "main",
+      "head": "de28d5e252781c766910703d943a4a7f7e282f68",
+      "tree": "3d3b649ef8f62ee1aa8d4979740ff64e4d7a23c6",
+      "commit_url": "https://github.com/PUVKID/Upbit-Paper-Trading-Project/commit/de28d5e252781c766910703d943a4a7f7e282f68",
+      "root_readmes": [
+        "README.md"
+      ],
+      "root_round_folders": [
+        "3차",
+        "4차",
+        "5차",
+        "6차",
+        "7차",
+        "8차",
+        "9차",
+        "10차",
+        "11차",
+        "12차",
+        "13차"
+      ]
+    }
+  ]
+}
