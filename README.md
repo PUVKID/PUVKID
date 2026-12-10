@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/wallpaper/6차/깃허브_README_시선과코딩.gif" alt="코딩하는 단단지와 친구들" width="720" />
+  <img src="assets/shuckle-coding-friends.png" alt="코딩하는 단단지와 친구들" width="720" />
 </p>
 
 <!-- language-choice:start -->
