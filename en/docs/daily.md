@@ -2,7 +2,7 @@
 
 [한국어](../../docs/daily.md) · **English**
 
-**Observed date: 2026-12-09 (KST)**
+**Observed date: 2026-12-10 (KST)**
 
 GitHub Actions checks public repository heads, root README files and root revision folders.
 
@@ -15,7 +15,7 @@ GitHub Actions checks public repository heads, root README files and root revisi
 | [Ball-Defect-Detection-Project](https://github.com/PUVKID/Ball-Defect-Detection-Project) | [304db9b](https://github.com/PUVKID/Ball-Defect-Detection-Project/commit/304db9bc4d162194fcf2586a09b594b2efb48491) | 최종 | Present |
 | [Camera-Module-Anomaly-Project](https://github.com/PUVKID/Camera-Module-Anomaly-Project) | [e4f0f86](https://github.com/PUVKID/Camera-Module-Anomaly-Project/commit/e4f0f86dbebb974caa1b5f4b7198cdb435f0bdff) | — | Present |
 | [Camera-Module-Gap-Detection-Project](https://github.com/PUVKID/Camera-Module-Gap-Detection-Project) | [ac67cfd](https://github.com/PUVKID/Camera-Module-Gap-Detection-Project/commit/ac67cfd4029680453f162d31b8a158c739c59b3b) | — | Present |
-| [Codex-Orbit](https://github.com/PUVKID/Codex-Orbit) | [f6f05e1](https://github.com/PUVKID/Codex-Orbit/commit/f6f05e1918946ea5bf66d0919b58366ef473e063) | — | Present |
+| [Codex-Orbit](https://github.com/PUVKID/Codex-Orbit) | [cc95941](https://github.com/PUVKID/Codex-Orbit/commit/cc9594128a57e5003a79bb1a1d92d1c036b8c995) | — | Present |
 | [Consumer-Response-Transfer-Project](https://github.com/PUVKID/Consumer-Response-Transfer-Project) | [55e1885](https://github.com/PUVKID/Consumer-Response-Transfer-Project/commit/55e188510af57bef1fa14da67c7a4819961f7d35) | 1차, 2차, 3차, 4차, 5차, 6차, 7차, 8차, 9차, 10차, 11차, 12차, 13차, 14차, 15차, 16차, 17차 | Present |
 | [CXR-Privacy-Lab](https://github.com/PUVKID/CXR-Privacy-Lab) | [a562876](https://github.com/PUVKID/CXR-Privacy-Lab/commit/a562876844eacb3790990d9904a54afe73c7b6b7) | 1차, 2차, 3차, 4차, 5차, 6차, 7차, 8차, 9차, 10차, 13차, 14차 | Present |
 | [Drawing-Analysis-Project](https://github.com/PUVKID/Drawing-Analysis-Project) | [8cbbe1b](https://github.com/PUVKID/Drawing-Analysis-Project/commit/8cbbe1bcb4fff1699bc98f1cdcbbf264b51ba86e) | — | Present |
@@ -27,7 +27,7 @@ GitHub Actions checks public repository heads, root README files and root revisi
 | [Indoor-Air-Monitor-Project](https://github.com/PUVKID/Indoor-Air-Monitor-Project) | [4e72160](https://github.com/PUVKID/Indoor-Air-Monitor-Project/commit/4e72160af233b0af1200d232a6da072a49d9aec4) | — | Present |
 | [Lung-CT-Privacy-Project](https://github.com/PUVKID/Lung-CT-Privacy-Project) | [0c96066](https://github.com/PUVKID/Lung-CT-Privacy-Project/commit/0c960666ee5ad0e1ad46d6f20b24ed70345bed08) | 1차 | Present |
 | [Pokemon-Brand-Analysis-Project](https://github.com/PUVKID/Pokemon-Brand-Analysis-Project) | [cecf6a3](https://github.com/PUVKID/Pokemon-Brand-Analysis-Project/commit/cecf6a3c3f770bc97349c734519d211f49cc6ebb) | 1차, 2차 | Present |
-| [PXE-Touch-Macro-Project](https://github.com/PUVKID/PXE-Touch-Macro-Project) | [d7f9861](https://github.com/PUVKID/PXE-Touch-Macro-Project/commit/d7f98610e345b2bdc6ad9b5191eae24329d3961b) | 1차, 2차, 3차, 4차, 5차, 6차, 7차, 8차, 9차, 10차, 11차, 12차, 13차, 14차, 15차, 16차, 17차, 18차, 19차, 20차, 21차, 22차, 23차, 24차, 26차, 27차, 28차, 29차, 30차, 31차, 32차, 33차, 최종 | Present |
+| [PXE-Touch-Macro-Project](https://github.com/PUVKID/PXE-Touch-Macro-Project) | [5c49af9](https://github.com/PUVKID/PXE-Touch-Macro-Project/commit/5c49af96f5bacfbf31fa45b413210528a5e88cea) | 1차, 2차, 3차, 4차, 5차, 6차, 7차, 8차, 9차, 10차, 11차, 12차, 13차, 14차, 15차, 16차, 17차, 18차, 19차, 20차, 21차, 22차, 23차, 24차, 26차, 27차, 28차, 29차, 30차, 31차, 32차, 33차, 최종 | Present |
 | [Rating-Aware-Recommendation-Project](https://github.com/PUVKID/Rating-Aware-Recommendation-Project) | [37073f3](https://github.com/PUVKID/Rating-Aware-Recommendation-Project/commit/37073f30ed30ea1cd4bfbb5ab772d509a62d7e36) | — | Present |
 | [SafeWalk-Object-Detection-Project](https://github.com/PUVKID/SafeWalk-Object-Detection-Project) | [bb8ae39](https://github.com/PUVKID/SafeWalk-Object-Detection-Project/commit/bb8ae395b568cd4c1ddb18ade71449ab9f11a4fe) | — | Present |
 | [Upbit-Paper-Trading-Project](https://github.com/PUVKID/Upbit-Paper-Trading-Project) | [de28d5e](https://github.com/PUVKID/Upbit-Paper-Trading-Project/commit/de28d5e252781c766910703d943a4a7f7e282f68) | 3차, 4차, 5차, 6차, 7차, 8차, 9차, 10차, 11차, 12차, 13차 | Present |
