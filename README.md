@@ -38,22 +38,6 @@
 
 <!-- readme-header32:end -->
 
-컴퓨터 비전과 딥러닝을 연구하고, 소프트웨어를 만듭니다.
-
-[ORCID](https://orcid.org/0009-0004-0207-4000) · [논문과 게재 정보](docs/%EB%85%BC%EB%AC%B8%EB%AA%A9%EB%A1%9D.md) · [프로젝트 둘러보기](#projects)
-
-</div>
-
-
-
-
-## 배경화면 · 6차
-
-| 차수 | 자료 | 설명 | 직전 비교 |
-|---|---|---|---|
-| Shuckle WallPaper 6차 | [Source](assets/wallpaper/6차/) | [LEVEL 1–5](assets/wallpaper/6차/docs/차수설명.md) | [Compare](assets/wallpaper/6차/docs/차수비교.md) |
-
-
 <details>
 <summary>수준별 설명</summary>
 
@@ -84,6 +68,11 @@
 
 </details>
 
+컴퓨터 비전과 딥러닝을 연구하고, 소프트웨어를 만듭니다.
+
+[ORCID](https://orcid.org/0009-0004-0207-4000) · [논문과 게재 정보](docs/%EB%85%BC%EB%AC%B8%EB%AA%A9%EB%A1%9D.md) · [프로젝트 둘러보기](#projects)
+
+</div>
 
 <a id="projects"></a>
 
@@ -446,3 +435,9 @@
 
 
 [게시 대기열 · Scheduled publication](docs/queued-publication.md)
+
+## 배경화면 · 6차
+
+| 차수 | 자료 | 설명 | 직전 비교 |
+|---|---|---|---|
+| Shuckle WallPaper 6차 | [Source](assets/wallpaper/6차/) | [LEVEL 1–5](assets/wallpaper/6차/docs/차수설명.md) | [Compare](assets/wallpaper/6차/docs/차수비교.md) |

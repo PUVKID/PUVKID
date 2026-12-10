@@ -38,22 +38,6 @@
 
 <!-- readme-header32:end -->
 
-I research computer vision and deep learning and build software.
-
-[ORCID](https://orcid.org/0009-0004-0207-4000) · [Papers and publication information](docs/%EB%85%BC%EB%AC%B8%EB%AA%A9%EB%A1%9D.md) · [Explore projects](#projects)
-
-</div>
-
-
-
-
-## Wallpaper · round6
-
-| Revision | Files | Details | Comparison |
-|---|---|---|---|
-| Shuckle WallPaper 6차 | [Source](../assets/wallpaper/6차/) | [LEVEL 1–5](docs/round6.md) | [Compare](../assets/wallpaper/6차/docs/차수비교.md) |
-
-
 <details>
 <summary>About the levels</summary>
 
@@ -84,6 +68,11 @@ Check whether manuscript claims, public code, and actual observations describe t
 
 </details>
 
+I research computer vision and deep learning and build software.
+
+[ORCID](https://orcid.org/0009-0004-0207-4000) · [Papers and publication information](docs/%EB%85%BC%EB%AC%B8%EB%AA%A9%EB%A1%9D.md) · [Explore projects](#projects)
+
+</div>
 
 <a id="projects"></a>
 
@@ -446,3 +435,9 @@ In the [ICT-IndoorAD](https://github.com/ICT-IndoorAD) collaborative project, I 
 
 
 [게시 대기열 · Scheduled publication](../docs/queued-publication.md)
+
+## Wallpaper · round6
+
+| Revision | Files | Details | Comparison |
+|---|---|---|---|
+| Shuckle WallPaper 6차 | [Source](../assets/wallpaper/6차/) | [LEVEL 1–5](docs/round6.md) | [Compare](../assets/wallpaper/6차/docs/차수비교.md) |
