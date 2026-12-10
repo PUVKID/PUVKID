@@ -236,6 +236,30 @@
       "date": "2026-12-19",
       "slot": 4,
       "repository": "PUVKID/PXE-Touch-Macro-Project"
+    },
+    {
+      "id": "orbit-492",
+      "repository": "PUVKID/Codex-Orbit",
+      "date": "2026-12-20",
+      "slot": 1
+    },
+    {
+      "id": "orbit-493",
+      "repository": "PUVKID/Codex-Orbit",
+      "date": "2026-12-20",
+      "slot": 2
+    },
+    {
+      "id": "orbit-494",
+      "repository": "PUVKID/Codex-Orbit",
+      "date": "2026-12-21",
+      "slot": 1
+    },
+    {
+      "id": "orbit-500",
+      "repository": "PUVKID/Codex-Orbit",
+      "date": "2026-12-21",
+      "slot": 2
     }
   ]
 }
