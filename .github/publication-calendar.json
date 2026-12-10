@@ -116,6 +116,36 @@
       "date": "2026-12-11",
       "slot": 1,
       "repository": "PUVKID/CXR-Privacy-Lab"
+    },
+    {
+      "id": "orbit49-fonts",
+      "repository": "PUVKID/Codex-Orbit",
+      "date": "2026-12-12",
+      "slot": 1
+    },
+    {
+      "id": "orbit49-themes",
+      "repository": "PUVKID/Codex-Orbit",
+      "date": "2026-12-13",
+      "slot": 1
+    },
+    {
+      "id": "orbit49-application",
+      "repository": "PUVKID/Codex-Orbit",
+      "date": "2026-12-14",
+      "slot": 1
+    },
+    {
+      "id": "orbit49-data-comparison",
+      "repository": "PUVKID/Codex-Orbit",
+      "date": "2026-12-15",
+      "slot": 1
+    },
+    {
+      "id": "orbit491-finish",
+      "repository": "PUVKID/Codex-Orbit",
+      "date": "2026-12-16",
+      "slot": 1
     }
   ]
 }
