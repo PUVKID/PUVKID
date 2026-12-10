@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="../assets/shuckle-coding-friends.png" alt="Shuckle and friends coding" width="720" />
+  <img src="../assets/wallpaper/6차/깃허브_README_시선과코딩.gif" alt="Shuckle and friends coding" width="720" />
 </p>
 
 <!-- language-choice:start -->
@@ -44,6 +44,14 @@ I research computer vision and deep learning and build software.
 
 </div>
 
+
+
+
+## Wallpaper · round6
+
+| Revision | Files | Details | Comparison |
+|---|---|---|---|
+| Shuckle WallPaper 6차 | [Source](../assets/wallpaper/6차/) | [LEVEL 1–5](docs/round6.md) | [Compare](../assets/wallpaper/6차/docs/차수비교.md) |
 
 
 <details>

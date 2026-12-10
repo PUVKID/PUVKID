@@ -1,0 +1,11 @@
+{
+  "published": {
+    "shuckle6-completed-assets": {
+      "published_at": "2026-12-10T08:48:22.883220+00:00",
+      "allocated_date": "2026-12-10",
+      "payload_commit": "90b06b1082f8993214b989a9a80755c554ddf1a2",
+      "files": 95,
+      "source_parent": "74ca267211beaec143345d43b3cd8c0ecbcc6cdd"
+    }
+  }
+}

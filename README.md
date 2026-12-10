@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/shuckle-coding-friends.png" alt="코딩하는 단단지와 친구들" width="720" />
+  <img src="assets/wallpaper/6차/깃허브_README_시선과코딩.gif" alt="코딩하는 단단지와 친구들" width="720" />
 </p>
 
 <!-- language-choice:start -->
@@ -44,6 +44,14 @@
 
 </div>
 
+
+
+
+## 배경화면 · 6차
+
+| 차수 | 자료 | 설명 | 직전 비교 |
+|---|---|---|---|
+| Shuckle WallPaper 6차 | [Source](assets/wallpaper/6차/) | [LEVEL 1–5](assets/wallpaper/6차/docs/차수설명.md) | [Compare](assets/wallpaper/6차/docs/차수비교.md) |
 
 
 <details>
