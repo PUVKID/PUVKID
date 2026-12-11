@@ -1,0 +1,440 @@
+'use strict';
+const $=q=>document.querySelector(q);
+const el=(tag,html='')=>{const node=document.createElement(tag);node.innerHTML=html;return node};
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const enc=path=>path.split('/').map(encodeURIComponent).join('/');
+const number=n=>n.toLocaleString('en-US');
+const bytes=n=>n<1024?n+' B':n<1048576?(n/1024).toFixed(1)+' KB':(n/1048576).toFixed(1)+' MB';
+const repoURL=n=>'https://github.com/PUVKID/'+n;
+const raw=(n,path)=>'https://raw.githubusercontent.com/PUVKID/'+n+'/main/'+enc(path);
+const github=(n,path,dir=false)=>repoURL(n)+(path?'/'+(dir?'tree':'blob')+'/main/'+enc(path):'');
+const safeDecode=s=>{try{return decodeURIComponent(s)}catch{return s}};
+const iconPaths={
+ arrow:'M4 12h16m-6-6 6 6-6 6',back:'M20 12H4m6 6-6-6 6-6',ext:'M6 18 18 6M7 6h11v11',
+ search:'M16 16l5 5M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0',
+ sun:'M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2',
+ moon:'M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z',
+ vision:'M2 8V3h5m10 0h5v5m0 8v5h-5M7 21H2v-5M5 12q7-10 14 0-7 10-14 0Zm9 0a2 2 0 1 1-4 0 2 2 0 0 1 4 0',
+ layers:'m2 8 10-5 10 5-10 5Zm0 5 10 5 10-5M2 17l10 5 10-5',
+ code:'m7 6-6 6 6 6m10 0 6-6-6-6M14 3l-4 18',data:'M2 12h5l3-9 4 18 3-9h5',
+ file:'M5 2h9l5 5v15H5Zm9 0v6h5M8 12h8m-8 4h6',folder:'M2 6h8l2 2h10v12H2ZM2 6V4h7l2 2',
+ grid:'M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z',
+ history:'M3 11a9 9 0 1 1 3 8M3 5v6h6m3-4v6l4 2',
+ compare:'M4 3v18M20 3v18M8 8h8l-3-3m3 11H8l3 3',
+ image:'M3 4h18v16H3Zm0 12 6-6 5 5 2-2 5 5M17 8h.1',
+ book:'M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15',
+ chip:'M5 5h14v14H5ZM9 9h6v6H9ZM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3'
+};
+const icon=(name,size=19)=>'<svg aria-hidden="true" viewBox="0 0 24 24" width="'+size+'" height="'+size+'" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+iconPaths[name]+'"/></svg>';
+const privateMode=!!window.LOCAL_PORTFOLIO;
+const disk=window.LOCAL_PORTFOLIO||{};
+let lang=localStorage.getItem('reader-language')==='en'?1:0;
+const t=(a,b)=>lang?b:a;
+let catalog=[],project,index={},sequence=0,animation=0;
+const cache=new Map(),titles=new Map();
+const titleOf=k=>titles.get(project.id)?.[k]||fileName(k);
+const root=$('main');
+const calcTheme=()=>localStorage.getItem('ky-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
+document.documentElement.dataset.theme=calcTheme();
+const params=()=>Object.fromEntries(new URLSearchParams(location.hash.slice(1)));
+const link=(id='',view='',path='',extra={})=>{
+ const p=new URLSearchParams();
+ if(id)p.set('project',id);if(view)p.set('view',view);if(path)p.set('file',path);
+ for(const [k,v] of Object.entries(extra))if(v)p.set(k,v);
+ return '#'+p.toString();
+};
+const h=(view='',path='',extra={})=>link(project.id,view,path,extra);
+const label=p=>p.title[lang];
+const fileName=s=>s.split('/').pop();
+const dirName=s=>s.split('/').slice(0,-1).join('/');
+const isMD=s=>/\.(md|mdx|markdown)$/i.test(s);
+const isPic=s=>/\.(png|webp|jpe?g|gif|svg|avif)$/i.test(s);
+const isText=s=>isMD(s)||/\.(diff|patch|txt|json|csv|tsv|py|html|js|jsx|ts|tsx|c|h|cc|cpp|java|kt|cs|rs|dart|gradle|toml|xml|bat|ini|ps1|sh|yaml|yml|css|ino|r|sql|ipynb|cfg|properties|tex|log)$/i.test(s)||/^(LICENSE|Dockerfile|Makefile|\.gitignore)$/i.test(fileName(s));
+const getJSON=async url=>{const resp=await fetch(url);if(!resp.ok)throw Error(resp.status);return resp.json()};
+async function getIndex(id){
+ if(privateMode)return disk.files;
+ if(!cache.has(id)){
+   const [tree,headings]=await Promise.all([getJSON('data/'+id+'.json'),getJSON('data/'+id+'.titles.json')]);
+   titles.set(id,headings);
+   cache.set(id,tree);
+ }
+ return cache.get(id);
+}
+const otherLang=(file,english=lang)=>{
+ const ko=file.replace(/^en\//,'').replace(/\.en\.md$/,'.md');
+ const options=english?['en/'+ko,ko.replace(/\.md$/,'.en.md')]:[ko];
+ return options.find(k=>Object.hasOwn(index,k))||file;
+};
+function header(){
+ const state=params(),p=state.project;
+ const nav=privateMode?'':[['',t('프로젝트','Projects')],['papers',t('논문','Publications')],['profile',t('소개','About')]];
+ $('header').innerHTML='<div class="wrap"><a class="brand" href="#"><img src="'+(disk.logo||'logo.svg')+'" alt="">Kwak Yunsuk</a>'+
+ (privateMode?'':'<nav class="nav">'+nav.map(([k,title])=>'<a class="'+((k==='papers'?state.view==='papers':k==='profile'?p==='PUVKID'&&state.view!=='papers':p!=='PUVKID')?'is':'')+'" href="'+(k?link('PUVKID',k==='profile'?'doc':'papers'):'#')+'">'+title+'</a>').join('')+'</nav>')+
+ '<div class="actions"><button class="lang" id="language">'+t('EN','한국어')+'</button><button id="theme" aria-label="'+t('테마 변경','Change theme')+'">'+icon(calcTheme()==='dark'?'sun':'moon')+'</button><a class="btn" href="'+(privateMode?repoURL(disk.project.id):'https://github.com/PUVKID')+'" aria-label="GitHub"><span class="gittext">GitHub</span>'+icon('ext',16)+'</a></div></div>';
+ $('#theme').onclick=()=>{const next=calcTheme()==='dark'?'light':'dark';localStorage.setItem('ky-theme',next);document.documentElement.dataset.theme=next;header();if($('#wave'))wave();if($('#plot'))$('#metric').dispatchEvent(new Event('change'))};
+ $('#language').onclick=()=>{lang=1-lang;localStorage.setItem('reader-language',t('ko','en'));const q=params();if(q.file&&project&&isMD(q.file)&&otherLang(q.file)!==q.file){q.file=otherLang(q.file);history.replaceState(null,'','#'+new URLSearchParams(q))}render()};
+ $('footer').innerHTML='<span>© Kwak Yunsuk</span><div class="foot">'+(privateMode?'': '<a href="https://orcid.org/0009-0004-0207-4000">ORCID ↗</a><a href="'+link('PUVKID','papers')+'">'+t('논문','Publications')+'</a>')+'<a href="#top" id="toplink">'+t('맨 위로 ↑','Top ↑')+'</a></div>';
+ $('#toplink').onclick=e=>{e.preventDefault();scrollTo(0,0)};
+}
+function wave(){
+ cancelAnimationFrame(animation);
+ const canvas=$('#wave'),ctx=canvas.getContext('2d');
+ const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ let last=0;
+ function draw(time){
+  if(!canvas.isConnected)return;
+  if(!reduced)animation=requestAnimationFrame(draw);
+  if(time-last<42&&time!==0)return;last=time;
+  if(document.hidden||canvas.getBoundingClientRect().bottom<0)return;
+  const w=canvas.clientWidth,h=canvas.clientHeight,d=Math.min(devicePixelRatio,2);
+  if(canvas.width!==Math.round(w*d)||canvas.height!==Math.round(h*d)){canvas.width=w*d;canvas.height=h*d}
+  ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,w,h);
+  const grad=ctx.createLinearGradient(0,0,w,h*.45);
+  ['#05796e','#11a68d','#69ca9b','#d5b74e','#ef805e'].forEach((c,i)=>grad.addColorStop(i/4,c));
+  ctx.strokeStyle=grad;
+  const phase=time*.00035;
+  for(let i=0;i<54;i++){
+   const u=i/53;ctx.globalAlpha=.42+.32*Math.cos(u*2.8);ctx.lineWidth=.95;ctx.beginPath();
+   for(let x=0;x<=w+2;x+=2){
+    const v=x/w, y=h*(.54+.21*Math.sin(v*7.6+u*2.1+Math.sin(phase)*.26)+.17*Math.cos(v*4.6-u*3.1+phase*.15)+.17*(u-.5));
+    if(x===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+   }ctx.stroke();
+  }
+ }
+ draw(0);
+}
+function searchBox(placeholder){return '<label class="search">'+icon('search',18)+'<input type="search" id="search" aria-label="'+placeholder+'" placeholder="'+placeholder+'"></label>'}
+function home(){
+ project=null;index={};document.title='Kwak Yunsuk · Projects';
+ const groups=[t('전체','All'),t('컴퓨터 비전','Vision'),t('AI · 추천','AI & ranking'),t('소프트웨어','Software'),t('센서 · 데이터','Data'),t('보관본','Archive')];
+ root.innerHTML='<section class="hero"><div><h1>Computer Vision<br><span class="amp">&amp;</span> Software</h1><span class="line"></span><p>'+t('컴퓨터 비전 연구자 곽윤석입니다.<br>실험 결과와 소프트웨어 개발 과정을 기록합니다.','I’m Kwak Yunsuk. I study computer vision and build software.<br>Explore the experiments, results and code.')+'</p></div><canvas id="wave" aria-hidden="true"></canvas></section>'+
+ '<section class="section"><h2>'+t('프로젝트','Projects')+'<span class="count" id="count"></span></h2><div class="controls"><div class="filters">'+groups.map((s,i)=>'<button data-group="'+i+'" aria-pressed="'+(i===0)+'">'+s+'</button>').join('')+'</div>'+searchBox(t('프로젝트 · 기술 검색','Find a project or technology'))+'</div><div id="results" class="list"></div></section>';
+ let group=0;
+ function show(){
+  const q=$('#search').value.trim().toLowerCase();
+  const rows=catalog.filter(p=>p.id!=='PUVKID'&&(!group||group===p.g+1)&&[p.id,...p.title,...p.intro,...p.tags].join(' ').toLowerCase().includes(q));
+  $('#count').textContent=rows.length;
+  $('#results').innerHTML=rows.map(p=>'<a class="entry" href="'+link(p.id)+'"><div class="glyph">'+icon(['vision','layers','code','data','book'][p.g],24)+'</div><div><strong>'+esc(label(p))+'</strong><small>'+esc(p.title[1-lang]===label(p)?p.tags[0]:p.title[1-lang])+'</small></div><div class="desc">'+esc(p.intro[lang])+'</div><div class="tags">'+esc(p.tags.join(' · '))+'</div><div class="go">'+icon('arrow')+'</div></a>').join('')||'<p class="hint">'+t('검색 조건을 바꿔 보세요.','No matching projects.')+'</p>';
+ }
+ $('#search').oninput=show;
+ document.querySelectorAll('[data-group]').forEach(b=>b.onclick=()=>{group=+b.dataset.group;document.querySelectorAll('[data-group]').forEach(t=>t.setAttribute('aria-pressed',t===b));show()});
+ show();wave();
+}
+function levelPath(k){
+ const ko=['docs/읽기안내/레벨'+k+'.md','docs/levels/level-'+k+'.md'];
+ const en=['en/docs/levels/level'+k+'.md','en/docs/읽기안내/레벨'+k+'.md','docs/levels/level-'+k+'.en.md'];
+ return [...(lang?en:[]),...ko,...en].find(f=>Object.hasOwn(index,f));
+}
+function sections(){
+ const files=Object.keys(index);
+ const rev=files.filter(f=>isMD(f)&&/docs\/(?:versions|revisions)\/|(?:^|\/)(?:\d+차|최종|v?\d+\.\d+\.\d+|(?:round|revision)[-_]?\d+|revisions\/\d+)(\/|$)|차수설명|REVISION_INDEX|VERSIONS\.md|CHANGELOG\.md/i.test(f));
+ const pictures=files.filter(x=>isPic(x)&&!x.includes('assets/readme/')&&!x.includes('archive/objects/'));
+ return {files,rev,pictures,docs:files.filter(isMD)};
+}
+function showShell(view,sections){
+ const {files,rev,pictures,docs}=sections;
+ const tabs=[['','grid',t('개요','Overview')],['doc','book',t('문서 읽기','Reader')],['rounds','history',t('차수별 기록','Revisions'),rev.length],['docs','file',t('모든 문서','Documents'),docs.length],['files','folder',t('파일 탐색','Files'),files.length],['compare','compare',t('파일 비교','Compare')],['gallery','image',t('이미지','Images'),pictures.length]];
+ const hasLevels=levelPath(1)||project.id==='Lung-CT-Study-1-Archive';
+ const docsView=['level','papers'].includes(view)?'doc':view;
+ root.innerHTML='<div class="title"><div class="spread">'+(privateMode?'<span>Private</span>':'<a class="back" href="#">'+icon('back',17)+t('프로젝트 전체','All projects')+'</a>')+'<a class="btn" href="'+repoURL(project.id)+'">GitHub '+icon('ext',16)+'</a></div><h1>'+esc(view==='papers'?t('논문과 게재 정보','Publications'):label(project))+'</h1><p>'+esc(view==='papers'?t('학술지와 학술대회 논문, 관련 프로젝트','Journals, proceedings and related projects'):project.intro[lang])+'</p></div>'+
+ '<div class="layout"><aside class="side">'+tabs.filter(x=>x[3]!==0).map(([v,i,title,total])=>'<a class="'+(v===docsView?'sel':'')+'" href="'+h(v)+'">'+icon(i,17)+title+(total?'<small>'+number(total)+'</small>':'')+'</a>').join('')+
+ (hasLevels?'<div class="levtitle">'+t('읽기 수준','Reading level')+'</div><div class="level">'+[1,2,3,4,5].map(k=>'<a class="'+(params().level==k?'sel':'')+'" title="'+['','Beginner','Explorer','Practitioner','Advanced','Expert'][k]+'" aria-label="Level '+k+'" href="'+link(project.id==='Lung-CT-Study-1-Archive'?'Lung-CT-Privacy-Project':project.id,'level','',{level:k})+'">'+k+'</a>').join('')+'</div>':'')+'</aside><section id="content"></section></div>';
+}
+const catColors=['#108d80','#59b68b','#d9a341','#dc7857','#6389ab','#978ca8'];
+function overview({files,docs,rev,pictures}){
+ const groups=new Map();
+ for(const path of files){
+   const kind=isMD(path)?t('문서','Docs'):isPic(path)?t('이미지','Images'):/\.(json|csv|xlsx|tsv|parquet)$/i.test(path)?t('데이터','Data'):isText(path)?t('소스 · 텍스트','Source & text'):t('기타','Other');
+   groups.set(kind,(groups.get(kind)||0)+1);
+ }
+ const rows=[...groups].sort((a,b)=>b[1]-a[1]);
+ const stats=[['files',t('파일','Files'),number(files.length)],['docs',t('문서','Documents'),number(docs.length)],['rounds',t('차수 관련 문서','Revision docs'),number(rev.length)]];
+ const shortcuts=[['doc',t('README 열기','Open README')],['rounds',t('차수 살펴보기','Revision history')],['compare',t('변경 비교','Compare files')]];
+ $('#content').innerHTML='<div class="stats">'+stats.map(([k,s,v])=>'<div><a href="'+h(k)+'"><small>'+s+'</small><b>'+v+'</b></a></div>').join('')+'</div><div id="special"></div>'+
+ '<div class="panel"><h2>'+t('저장소 구성','Repository contents')+'</h2><div class="bar">'+rows.map((r,i)=>'<i style="width:'+r[1]/files.length*100+'%;background:'+catColors[i]+'"></i>').join('')+'</div><div class="legend">'+rows.map((r,i)=>'<span style="--c:'+catColors[i]+'">'+r[0]+' <b>'+number(r[1])+'</b></span>').join('')+'</div></div>'+
+ '<div class="row">'+shortcuts.filter(x=>x[0]!=='rounds'||rev.length).map(([v,s],i)=>'<a class="btn '+(!i?'primary':'')+'" href="'+h(v)+'">'+s+icon('arrow',16)+'</a>').join('')+'</div><div id="quick" class="section"></div>';
+ const pick=[...new Set([otherLang('README.md'),'docs/REVISION_INDEX.md','docs/PAPERS.md','docs/RESEARCH_STAGES.md','CHANGELOG.md',...docs.filter(x=>/차수설명|상세설명|^history\/.+README|검증_결과/.test(x)).sort(natural).reverse()])].filter(k=>Object.hasOwn(index,k)).slice(0,7);
+ $('#quick').innerHTML='<h2>'+t('바로 읽기','Selected documents')+'</h2>'+pick.map(k=>fileRow(k)).join('');
+ revisionStrip(rev);
+ if(!privateMode)special(project.id,sequence).catch(()=>{if($('#special'))$('#special').textContent=t('데이터 원문은 파일 탐색에서 확인할 수 있습니다.','Open Files for the source data.')});
+}
+function natural(a,b){return a.localeCompare(b,'ko',{numeric:true})}
+function fileRow(k,folder=false){
+ const name=folder?fileName(k):titleOf(k);
+ return '<a class="file" href="'+h(folder?'files':'doc',k)+'">'+icon(folder?'folder':isPic(k)?'image':isMD(k)?'file':'code',18)+'<span>'+esc(name)+(name!==fileName(k)||dirName(k)?'<small>'+esc(name!==fileName(k)?k:dirName(k))+'</small>':'')+'</span><small>'+(folder?'→':bytes(index[k]))+'</small></a>';
+}
+function browse(view,path,sec){
+ let items=view==='rounds'?sec.rev:view==='docs'?sec.docs:view==='gallery'?sec.pictures:sec.files;
+ items=[...items].sort(natural);
+ if(view==='rounds')items.sort((a,b)=>+(b.match(/(\d+)차/)||[0,0])[1]-+(a.match(/(\d+)차/)||[0,0])[1]);
+ const crumbs=path?'<div class="crumb"><a href="'+h('files')+'">/</a> '+path.split('/').map((s,i)=>'<a href="'+h('files',path.split('/').slice(0,i+1).join('/'))+'">'+esc(s)+'</a>').join(' / ')+'</div>':'';
+ const limit=view==='gallery'?18:50;
+ $('#content').innerHTML='<div class="spread">'+searchBox(t('이름 · 폴더 검색','Search files and folders'))+'<span class="count" id="count"></span></div>'+crumbs+'<div id="collection"></div><div class="controls" id="paging"></div>';
+ if(view==='rounds')revisionStrip(sec.rev);
+ let page=0;
+ const show=()=>{
+  const query=$('#search').value.trim().toLowerCase(),prefix=path?path+'/':'';
+  let found=items.filter(k=>k.startsWith(prefix)&&(k+' '+titleOf(k)).toLowerCase().includes(query));
+  const dirs=new Set();
+  if(!query&&view==='files'){
+   const direct=found.filter(k=>{const rest=k.slice(prefix.length);if(!rest.includes('/'))return true;dirs.add(prefix+rest.split('/')[0]);return false});
+   found=[...dirs,...direct];
+  }
+  const slice=found.slice(page*limit,(page+1)*limit);
+  $('#count').textContent=number(found.length)+t('개',' items');
+  $('#collection').className=view==='gallery'?'gallery':'';
+  $('#collection').innerHTML=slice.map(k=>view==='gallery'?'<a href="'+h('doc',k)+'"><img loading="lazy" alt="'+esc(fileName(k))+'" src="'+esc(imageURL(k))+'">'+esc(fileName(k))+'</a>':fileRow(k,dirs.has(k))).join('')||'<p class="hint">'+t('일치하는 파일이 없습니다.','No matching files.')+'</p>';
+  $('#paging').innerHTML=found.length>limit?'<button id="prev" '+(!page?'disabled':'')+'>'+t('이전','Previous')+'</button><span>'+(page+1)+' / '+Math.ceil(found.length/limit)+'</span><button id="next" '+((page+1)*limit>=found.length?'disabled':'')+'>'+t('다음','Next')+'</button>':'';
+  for(const [id,d] of [['prev',-1],['next',1]])if($('#'+id))$('#'+id).onclick=()=>{page+=d;show();$('#search').scrollIntoView()};
+ };
+ $('#search').oninput=()=>{page=0;show()};show();
+}
+function imageURL(file){return privateMode?disk.images?.[file]||'':raw(project.id,file)}
+const withheld=/face[-_ ](?:recognition[-_ ]benchmark|ct[-_ ]transfer|project-name|publication-withdrawal)|queued-face-|\brr[0-9][-_ ]project|[a-z]:[\\/]+(?:users|202[56])[\\/]+|gh[pousr]_[A-Za-z0-9]{32,}|github_pat_[A-Za-z0-9_]{30,}/i;
+function safePublicText(text){
+ if(privateMode||!withheld.test(text))return text;
+ return text.split('\n').filter(line=>!withheld.test(line)).join('\n');
+}
+async function contents(file,repo=project.id){
+ if(privateMode){
+    if(Object.hasOwn(disk.text,file))return disk.text[file];
+    throw Error('Local selection required');
+ }
+ const res=await fetch(raw(repo,file));
+ if(!res.ok)throw Error(String(res.status));
+ return safePublicText(await res.text());
+}
+function compare({files}){
+ const textFiles=files.filter(f=>isText(f)&&index[f]<750000).sort(natural);
+ const opts=textFiles.map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join('');
+ $('#content').innerHTML='<h2>'+t('두 파일 비교','Compare two files')+'</h2><p class="caption">'+t('750 KB 이하 텍스트 파일을 선택하세요.','Choose text files under 750 KB.')+'</p><div class="stack"><select id="left" aria-label="A">'+opts+'</select><select id="right" aria-label="B">'+opts+'</select></div><button id="run">'+t('차이 보기','Show changes')+'</button><div id="difference"></div>';
+ const candidates=textFiles.filter(x=>x.endsWith('/README.md')&&/\d+차/.test(x));
+ $('#left').value=candidates.at(-2)||'README.md';$('#right').value=candidates.at(-1)||textFiles.find(s=>s!=='README.md');
+ $('#run').onclick=async()=>{
+  const result=$('#difference'),btn=$('#run');
+  btn.disabled=true;result.textContent=t('비교 중…','Comparing…');
+  try{
+   const [a,b]=await Promise.all([contents($('#left').value),contents($('#right').value)]);
+   const d=Diff.diffLines(a,b,{timeout:1500,maxEditLength:3500});
+   if(!d){result.textContent=t('차이가 커서 세부 비교 한도를 넘었습니다.','The differences exceed the in-browser comparison limit.');return}
+   const plus=d.filter(k=>k.added).reduce((n,k)=>n+k.count,0),minus=d.filter(k=>k.removed).reduce((n,k)=>n+k.count,0);
+   result.innerHTML='<p class="hint">'+t('추가','Added')+' +'+plus+' · '+t('삭제','Removed')+' −'+minus+'</p><pre>'+d.map(x=>'<span class="'+(x.added?'ins':x.removed?'del':'')+'">'+esc(x.value)+'</span>').join('')+'</pre>';
+  }catch{result.textContent=t('파일을 읽지 못했습니다. GitHub 원문을 확인하세요.','Unable to read the selected files.')}
+  finally{btn.disabled=false}
+ };
+}
+
+
+function resolveLink(value,file){
+ if(!value||(!privateMode&&withheld.test(safeDecode(value))))return '';
+ if(value.startsWith('#'))return h('doc',file,{anchor:safeDecode(value.slice(1))});
+ let url;
+ try{url=new URL(value,'https://github.com/PUVKID/'+project.id+'/blob/main/'+enc(file))}catch{return ''}
+ if(!['https:','mailto:'].includes(url.protocol))return '';
+ const match=url.hostname==='github.com'&&url.pathname.match(/^\/PUVKID\/([^/]+)(?:\/(tree|blob)\/(?:main|HEAD)\/?(.*))?$/);
+ if(!match||!catalog.some(p=>p.id===match[1]))return url.href;
+ const target=safeDecode(match[3]||'').replace(/\/$/,'');
+ if(!target)return link(match[1]);
+ const folder=match[2]==='tree'||(project.id===match[1]&&!Object.hasOwn(index,target)&&Object.keys(index).some(k=>k.startsWith(target+'/')));
+ const anchored=safeDecode(url.hash.slice(1));
+ if(match[1]===project.id&&target===file&&anchored)return h('doc',file,{anchor:anchored});
+ return link(match[1],folder?'files':'doc',target,{anchor:anchored});
+}
+function markdown(text,file,container){
+ const node=document.createElement('article');
+ text=safePublicText(text).replace(/<!-- language-choice:start -->[\s\S]*?<!-- language-choice:end -->/g,'').replace(/<!-- readme-header32:start -->[\s\S]*?<!-- readme-header32:end -->/g,'');
+ node.className='doc';
+ const clean=DOMPurify.sanitize(marked.parse(text.replace(/<!-- ky-reader:start -->[\s\S]*?<!-- ky-reader:end -->/g,'')),{
+  ALLOWED_TAGS:['h1','h2','h3','h4','h5','h6','a','p','div','span','img','details','summary','strong','b','em','i','s','code','pre','kbd','table','thead','tbody','tr','th','td','ul','ol','li','br','sup','sub','hr','blockquote','small','del','ins'],
+  ALLOWED_ATTR:['href','src','alt','title','colspan','rowspan','id','name','open','width','height','start'],ALLOW_DATA_ATTR:false,RETURN_DOM_FRAGMENT:true
+ });
+ node.append(clean);
+ const anchors=new Map();
+ for(const item of node.querySelectorAll('[id],[name]')){
+  for(const k of ['id','name']){if(item.hasAttribute(k))anchors.set(item.getAttribute(k),item);item.removeAttribute(k)}
+ }
+ for(const anchor of node.querySelectorAll('a[href]')){
+  const value=anchor.getAttribute('href');
+  const dest=resolveLink(value,file);
+  if(!dest){anchor.removeAttribute('href');continue}
+  anchor.href=dest;
+  if(dest.startsWith('https:')){anchor.target='_blank';anchor.rel='noopener noreferrer'}
+ }
+ for(const img of node.querySelectorAll('img')){
+  const original=img.getAttribute('src')||'';
+  if(/assets\/readme\/(flow-|language-|level-|icon\.)/.test(original)){
+    if(img.parentElement.tagName==='A'&&!img.parentElement.textContent.trim()&&original.includes('level-'))img.replaceWith(document.createTextNode(img.alt));
+    else img.remove();
+    continue;
+  }
+  try{
+   const url=new URL(original,raw(project.id,file));
+   const path=safeDecode(url.pathname.split('/').slice(4).join('/'));
+   if(url.hostname!=='raw.githubusercontent.com'||!url.pathname.startsWith('/PUVKID/'+project.id+'/main/')||!Object.hasOwn(index,path)||!isPic(path)||privateMode){img.remove();continue}
+   img.loading='lazy';img.src=raw(project.id,path);img.removeAttribute('height');
+  }catch{img.remove()}
+ }
+ node.querySelectorAll('p').forEach(p=>{if(!p.textContent.trim()&&!p.querySelector('img'))p.remove()});
+ node.querySelectorAll('table').forEach(table=>{const box=el('div');box.className='scroll';table.replaceWith(box);box.append(table)});
+ const headings=[...node.querySelectorAll('h2,h3')];
+ const toc=el('details','<summary>'+t('문서 목차','Contents')+' · '+headings.length+'</summary>');toc.className='toc';
+ for(const item of headings){
+   const text=item.textContent.trim(),slug=text.toLowerCase().replace(/[^\p{L}\p{N} \-_]/gu,'').replace(/ /g,'-');
+   anchors.set(slug,item);
+   const jump=el('a',esc(text));jump.href=h('doc',file,{anchor:slug});
+   jump.onclick=e=>{e.preventDefault();item.scrollIntoView()};toc.append(jump);
+ }
+ if(headings.length>2)container.append(toc);
+ container.append(node);
+ const jump=params().anchor;
+ if(jump&&anchors.has(jump))requestAnimationFrame(()=>{const target=anchors.get(jump);for(let x=target;x;x=x.parentElement)if(x.tagName==='DETAILS')x.open=true;target.scrollIntoView()});
+}
+async function reader(view,path,seq){
+ const level=Number(params().level);
+ let file=path||otherLang('README.md');
+ if(view==='level')file=levelPath(level)||file;
+ if(view==='papers')file=otherLang('docs/논문목록.md');
+ const target=$('#content');
+ if(!Object.hasOwn(index,file)){
+   if(Object.keys(index).some(k=>k.startsWith(file+'/'))){browse('files',file,sections());return}
+   target.innerHTML='<div class="hint">'+t('현재 목록에서 해당 파일을 찾지 못했습니다.','The requested file is not in this index.')+'</div><a class="btn" href="'+h('files')+'">'+t('파일 탐색','Files')+'</a>';
+   return;
+ }
+ const name=esc(file),url=github(project.id,file);
+ const koOnly=lang&&view==='level'&&!/^en\/|\.en\.md$/.test(file);
+ target.innerHTML='<div class="spread"><div class="crumb"><a href="'+h('files',dirName(file))+'">'+name+'</a></div><a class="btn" href="'+url+'">'+t('원문','GitHub')+icon('ext',15)+'</a></div>'+(koOnly?'<p class="caption">Korean source · <a class="textlink" href="'+h('doc','en/README.md')+'">English project guide</a></p>':'');
+ if(isPic(file)&&!privateMode){target.innerHTML+='<a href="'+esc(imageURL(file))+'"><img class="photo" src="'+esc(imageURL(file))+'" alt="'+esc(fileName(file))+'"></a>';return}
+ if(!isText(file)||index[file]>4000000){
+   target.innerHTML+='<div class="panel"><h2>'+esc(fileName(file))+'</h2><p>'+bytes(index[file])+'</p><a class="textlink" href="'+url+'">'+t('GitHub에서 보기 ↗','View on GitHub ↗')+'</a></div>';return
+ }
+ const loading=el('p',t('불러오는 중…','Loading…'));loading.className='hint';target.append(loading);
+ try{
+   const text=await contents(file);
+   if(seq!==sequence)return;
+   loading.remove();
+   if(isMD(file))markdown(text,file,target);
+   else if(file.endsWith('.ipynb')){
+    const notebook=JSON.parse(text);
+    for(const cell of notebook.cells||[]){
+      const raw=Array.isArray(cell.source)?cell.source.join(''):String(cell.source||'');
+      if(cell.cell_type==='markdown')markdown(raw,file,target);
+      else{const pre=el('pre');pre.textContent=raw;target.append(pre)}
+    }
+   }
+   else if(/\.(diff|patch)$/.test(file)){
+     const pre=el('pre');
+     for(const line of text.split('\n')){
+        const span=document.createElement('span');
+        span.className=line.startsWith('+')?'ins':line.startsWith('-')?'del':'';
+        span.textContent=line+'\n';pre.append(span)
+     }
+     target.append(pre)
+   }
+   else{
+    const pre=document.createElement('pre');pre.textContent=text;target.append(pre);
+   }
+ }catch{
+   loading.innerHTML=t('미리보기를 열지 못했습니다. ','Preview unavailable. ')+'<a class="textlink" href="'+url+'">'+t('GitHub에서 열기','Open on GitHub')+'</a>';
+ }
+}
+async function special(id,seq){
+ const air=id==='Indoor-Air-Monitor-Project',ct=id==='Lung-CT-Privacy-Project';
+ if(!air&&!ct)return;
+ const data=await getJSON(air?'air.json':'lung.json');if(seq!==sequence)return;
+ const metrics=air?['CO₂ · ppm','PM2.5 · µg/m³','DHT · °C','DHT · %']:[t('원본 단위 정확도','Source accuracy'),t('원본 단위 AUC','Source AUC'),t('특징 프라이버시','Feature privacy'),t('영상 프라이버시','Photo privacy')];
+ const modes=ct?[...new Set(data.map(r=>r.mode))]:[];
+ const path=air?'코드/최종/CSV 파이썬 코드/air_log.csv':'Conv1 블러 OK-NG 실험/12차/results/summary.csv';
+ const title=air?t('시간별 센서 평균','Hourly sensor means'):t('12차 · 블러 강도별 성능','Round 12 · Blur sensitivity');
+ $('#special').innerHTML='<div class="panel"><div class="spread"><h2>'+title+'</h2><span class="caption">'+(air?number(data.count)+t('행',' rows'):data.length+t('개 조건',' conditions'))+'</span></div><div class="controls"><div class="row"><select id="metric" aria-label="'+t('지표','Metric')+'">'+metrics.map(m=>'<option>'+m+'</option>').join('')+'</select>'+(ct?'<select id="mode" aria-label="Training">'+modes.map(m=>'<option value="'+m+'">'+(m==='full_finetune'?t('전체 미세 조정','Full fine-tuning'):t('분리 학습','Split training'))+'</option>').join('')+'</select>':'')+'</div><output class="readout"></output></div><canvas class="chart" id="plot"></canvas><input id="position" type="range" min="0" aria-label="'+t('데이터 지점','Data point')+'"><div class="spread"><small id="range"></small><a class="textlink" href="'+h('doc',path)+'">'+t('원본 데이터','Source data')+' ↗</a></div></div>';
+ const plot=$('#plot'),slider=$('#position'),metric=$('#metric');
+ const draw=()=>{
+  const idx=metric.selectedIndex;
+  const rows=air?data.rows.map(r=>[r[0]+':00',r[idx+1]]):data.filter(x=>x.mode===$('#mode').value).sort((a,b)=>+a.sigma- +b.sigma).map(r=>['σ '+r.sigma,Number(r[['source_acc','source_auc','feature_privacy','photo_privacy'][idx]])]);
+  slider.max=rows.length-1;if(!slider.dataset.ready){slider.value=0;slider.dataset.ready=1}
+  const cursor=+slider.value;
+  $('.readout').textContent=rows[cursor][0]+'   ·   '+(rows[cursor][1]===null?'—':+rows[cursor][1].toFixed(5));
+  $('#range').textContent=rows[0][0]+'  →  '+rows.at(-1)[0];
+  const values=rows.map(x=>x[1]).filter(x=>x!==null);
+  const min=ct?0:Math.min(...values),max=ct?Math.max(1,...values):Math.max(...values);
+  const d=window.devicePixelRatio||1,w=plot.clientWidth,y=plot.clientHeight;
+  plot.width=w*d;plot.height=y*d;
+  const ctx=plot.getContext('2d');ctx.scale(d,d);
+  const style=getComputedStyle(document.documentElement);
+  const xAt=i=>48+(w-60)*i/(rows.length-1);
+  const yAt=v=>y-16-(y-32)*(v-min)/(max-min||1);
+  const gradient=ctx.createLinearGradient(48,0,w,0);gradient.addColorStop(0,'#079b89');gradient.addColorStop(.48,'#48b993');gradient.addColorStop(.78,'#e0b246');gradient.addColorStop(1,'#e97a4f');
+  for(let i=0;i<5;i++){
+    const v=min+(max-min)*i/4,yy=yAt(v);
+    ctx.beginPath();ctx.strokeStyle=style.getPropertyValue('--line');ctx.moveTo(48,yy);ctx.lineTo(w-8,yy);ctx.stroke();
+    ctx.fillStyle=style.getPropertyValue('--muted');ctx.font='12px Studio, sans-serif';ctx.fillText(+v.toFixed(2),1,yy+4);
+  }
+  ctx.beginPath();ctx.lineWidth=2.6;ctx.strokeStyle=gradient;
+  let connected=false;
+  rows.forEach(([time,v],i)=>{
+   if(v===null){connected=false;return}
+   if(air&&i>0&&Date.parse(time.replace(' ','T'))-Date.parse(rows[i-1][0].replace(' ','T'))>3600000)connected=false;
+   if(connected)ctx.lineTo(xAt(i),yAt(v));else ctx.moveTo(xAt(i),yAt(v));connected=true
+  });ctx.stroke();
+  ctx.fillStyle=style.getPropertyValue('--ink');
+  if(rows[cursor][1]!==null){ctx.beginPath();ctx.arc(xAt(cursor),yAt(rows[cursor][1]),5,0,Math.PI*2);ctx.fill()}
+ };
+ plot.onpointermove=e=>{slider.value=Math.round((e.offsetX-48)/(plot.clientWidth-60)*slider.max);draw()};
+ slider.oninput=metric.onchange=draw;if(ct)$('#mode').onchange=draw;
+ draw();
+}
+async function render(){
+ const seq=++sequence;cancelAnimationFrame(animation);
+ document.documentElement.lang=t('ko','en');header();scrollTo(0,0);
+ const q=params();
+ const found=catalog.find(p=>p.id===q.project)||(privateMode?disk.project:null);
+ if(!found){home();return}
+ project=found;document.title=label(project)+' · Kwak Yunsuk';
+ root.innerHTML='<p class="hint">'+t('프로젝트를 여는 중…','Opening project…')+'</p>';
+ try{
+  const result=await getIndex(found.id);
+  if(seq!==sequence)return;
+  index=result;
+  const sec=sections(),view=q.view||'';
+  showShell(view,sec);
+  if(['files','docs','gallery','rounds'].includes(view))browse(view,q.file||'',sec);
+  else if(view==='compare')compare(sec);
+  else if(['level','doc','papers'].includes(view))await reader(view,q.file,seq);
+  else overview(sec);
+ }catch(e){
+   if(seq===sequence)root.innerHTML='<p class="hint">'+t('프로젝트를 불러오지 못했습니다.','Could not open project.')+'</p><a class="btn" href="'+repoURL(found.id)+'">GitHub ↗</a>';
+ }
+}
+window.addEventListener('hashchange',render);
+window.addEventListener('resize',()=>{if($('#wave'))wave();if($('#plot'))$('#metric').dispatchEvent(new Event('change'))});
+async function start(){
+ catalog=privateMode?[disk.project]:await getJSON('catalog.json');
+ await render();
+}
+start().catch(()=>{root.innerHTML='<p class="hint"><a href="https://github.com/PUVKID">GitHub · Kwak Yunsuk ↗</a></p>'});
+
+
+function revisionStrip(rev){
+ const revisions=new Map();
+ for(const path of rev){
+   if(!isMD(path)||/^(en\/|archive\/objects)|\/(source|실행결과|vendor|node_modules)\//.test(path))continue;
+   const seg=path.split('/');
+   const number=seg.find(x=>/^(?:\d+차|v?\d+\.\d+\.\d+)$/.test(x));
+   let key=number;
+   if(!key&&/^docs\/(?:versions|revisions)\/[^/]+\.md$/i.test(path))key=fileName(path).replace(/\.md$/i,'');
+   if(!key)continue;
+   if(number&&seg.indexOf(number)>0&&!['history','코드','소스'].includes(seg[0]))key=seg[0]+' · '+number;
+   if(/(full-diff|manifest|comparisons|원본보존)/i.test(key))continue;
+   const score=/차수설명|상세설명/.test(path)?6:/README\.md$/i.test(path)?5:/docs\/(?:versions|revisions)\//.test(path)?4:1;
+   if(!revisions.has(key)||revisions.get(key).score<score)revisions.set(key,{score,path});
+ }
+ if(!revisions.size)return;
+ const row=el('div');row.className='revision-strip';
+ const list=[...revisions].sort(([a],[b])=>natural(b,a));
+ row.innerHTML='<div class="spread"><h2>'+t('차수 바로가기','Jump to a revision')+'</h2><div class="row"><button id="older" aria-label="'+t('왼쪽으로','Scroll left')+'">'+icon('back',16)+'</button><button id="newer" aria-label="'+t('오른쪽으로','Scroll right')+'">'+icon('arrow',16)+'</button></div></div><div class="timeline">'+list.map(([name,info])=>'<a href="'+h('doc',otherLang(info.path))+'" title="'+esc(titleOf(info.path))+'">'+esc(name)+'</a>').join('')+'</div>';
+ const dest=$('#special')||$('#collection');dest.before(row);
+ const rail=row.querySelector('.timeline');
+ function check(){row.querySelector('#older').disabled=rail.scrollLeft<2;row.querySelector('#newer').disabled=rail.scrollLeft+rail.clientWidth>=rail.scrollWidth-2}
+ row.querySelector('#older').onclick=()=>rail.scrollBy({left:-rail.clientWidth*.7,behavior:'smooth'});
+ row.querySelector('#newer').onclick=()=>rail.scrollBy({left:rail.clientWidth*.7,behavior:'smooth'});
+ rail.addEventListener('scroll',check);check();
+}
