@@ -1,20 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="112" height="112" viewBox="-4 -4 120 120" role="img" aria-labelledby="title desc">
-<title id="title">Kwak Yunsuk · Code / Vision</title>
-<desc id="desc">Two sharp code brackets frame one image pixel. Electric blue and ice cyan define the solid silhouette; two fine lights travel continuously around a diamond.</desc>
-<defs>
-<linearGradient id="blue" x1="12" y1="22" x2="49" y2="96" gradientUnits="userSpaceOnUse"><stop stop-color="#619AFF"/><stop offset="1" stop-color="#2453D8"/></linearGradient>
-<linearGradient id="cyan" x1="64" y1="16" x2="96" y2="94" gradientUnits="userSpaceOnUse"><stop stop-color="#66F4EF"/><stop offset="1" stop-color="#0CABC5"/></linearGradient>
-<linearGradient id="core" x1="47" y1="47" x2="65" y2="65" gradientUnits="userSpaceOnUse"><stop stop-color="#B2FFFA"/><stop offset="1" stop-color="#36DBE4"/></linearGradient>
-<path id="perimeter" pathLength="100" d="M56 2L110 56L56 110L2 56Z"/>
-</defs>
-<style>@media(prefers-reduced-motion:reduce){.motion{display:none}}</style>
-<path d="M48 15L7 56L48 97V76L28 56L48 36Z" fill="url(#blue)"/>
-<path d="M64 15L105 56L64 97V76L84 56L64 36Z" fill="url(#cyan)"/>
-<path d="M48 15L7 56H15L48 23Z" fill="#91B8FF"/>
-<path d="M64 15L105 56H97L64 23Z" fill="#A1FFFA"/>
-<path d="M56 44L68 56L56 68L44 56Z" fill="url(#core)"/>
-<g class="motion" fill="none" stroke-width="1.25" stroke-linecap="butt" stroke-linejoin="miter">
-<use href="#perimeter" stroke="#42E3EA" stroke-dasharray="11 89"><animate attributeName="stroke-dashoffset" from="0" to="-100" dur="7s" calcMode="linear" repeatCount="indefinite"/></use>
-<use href="#perimeter" stroke="#6098FF" stroke-dasharray="7 93"><animate attributeName="stroke-dashoffset" from="-50" to="-150" dur="7s" calcMode="linear" repeatCount="indefinite"/></use>
-</g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 64" role="img" aria-label="KY">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2=".15"><stop stop-color="#007769"/><stop offset=".39" stop-color="#43be97"/><stop offset=".74" stop-color="#e3b853"/><stop offset="1" stop-color="#f17f59"/></linearGradient></defs>
+<path fill="url(#g)" fill-rule="evenodd" d="M3 6h11v21L33 6h14L24 31l23 27H32L14 36v22H3zM46 15l8 10L68 6h12L60 35v23H49V35L39 23z"/>
 </svg>
+
