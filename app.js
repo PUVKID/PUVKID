@@ -28,7 +28,7 @@ const iconPaths={
 const icon=(name,size=19)=>'<svg aria-hidden="true" viewBox="0 0 24 24" width="'+size+'" height="'+size+'" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+iconPaths[name]+'"/></svg>';
 const privateMode=!!window.LOCAL_PORTFOLIO;
 const disk=window.LOCAL_PORTFOLIO||{};
-let lang=localStorage.getItem('reader-language')==='en'?1:0;
+let lang=(new URLSearchParams(location.search).get('lang')||localStorage.getItem('reader-language'))==='en'?1:0;
 const t=(a,b)=>lang?b:a;
 let catalog=[],project,index={},sequence=0,animation=0;
 const cache=new Map(),titles=new Map();
@@ -61,6 +61,8 @@ async function getIndex(id){
  return cache.get(id);
 }
 const otherLang=(file,english=lang)=>{
+ const match=file.match(/^(?:en\/docs\/levels\/level|(?:en\/)?docs\/읽기안내\/레벨|docs\/levels\/level-)([1-5])(?:\.en)?\.md$/);
+ if(match){const k=match[1];const pair=english?['en/docs/levels/level'+k+'.md','en/docs/읽기안내/레벨'+k+'.md','docs/levels/level-'+k+'.en.md']:['docs/읽기안내/레벨'+k+'.md','docs/levels/level-'+k+'.md'];return pair.find(x=>Object.hasOwn(index,x))||file}
  const ko=file.replace(/^en\//,'').replace(/\.en\.md$/,'.md');
  const options=english?['en/'+ko,ko.replace(/\.md$/,'.en.md')]:[ko];
  return options.find(k=>Object.hasOwn(index,k))||file;
@@ -72,7 +74,7 @@ function header(){
  (privateMode?'':'<nav class="nav">'+nav.map(([k,title])=>'<a class="'+((k==='papers'?state.view==='papers':k==='profile'?p==='PUVKID'&&state.view!=='papers':p!=='PUVKID')?'is':'')+'" href="'+(k?link('PUVKID',k==='profile'?'doc':'papers'):'#')+'">'+title+'</a>').join('')+'</nav>')+
  '<div class="actions"><button class="lang" id="language">'+t('EN','한국어')+'</button><button id="theme" aria-label="'+t('테마 변경','Change theme')+'">'+icon(calcTheme()==='dark'?'sun':'moon')+'</button><a class="btn" href="'+(privateMode?repoURL(disk.project.id):'https://github.com/PUVKID')+'" aria-label="GitHub"><span class="gittext">GitHub</span>'+icon('ext',16)+'</a></div></div>';
  $('#theme').onclick=()=>{const next=calcTheme()==='dark'?'light':'dark';localStorage.setItem('ky-theme',next);document.documentElement.dataset.theme=next;header();if($('#wave'))wave();if($('#plot'))$('#metric').dispatchEvent(new Event('change'))};
- $('#language').onclick=()=>{lang=1-lang;localStorage.setItem('reader-language',t('ko','en'));const q=params();if(q.file&&project&&isMD(q.file)&&otherLang(q.file)!==q.file){q.file=otherLang(q.file);history.replaceState(null,'','#'+new URLSearchParams(q))}render()};
+ $('#language').onclick=()=>{lang=1-lang;localStorage.setItem('reader-language',t('ko','en'));history.replaceState(null,'','?lang='+t('ko','en')+location.hash);const q=params();if(q.file&&project&&isMD(q.file)&&otherLang(q.file)!==q.file){q.file=otherLang(q.file);history.replaceState(null,'','#'+new URLSearchParams(q))}render()};
  $('footer').innerHTML='<span>© Kwak Yunsuk</span><div class="foot">'+(privateMode?'': '<a href="https://orcid.org/0009-0004-0207-4000">ORCID ↗</a><a href="'+link('PUVKID','papers')+'">'+t('논문','Publications')+'</a>')+'<a href="#top" id="toplink">'+t('맨 위로 ↑','Top ↑')+'</a></div>';
  $('#toplink').onclick=e=>{e.preventDefault();scrollTo(0,0)};
 }
