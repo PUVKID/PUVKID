@@ -2,41 +2,20 @@
   <img src="../assets/shuckle-coding-friends.png" alt="Shuckle and friends coding" width="720" />
 </p>
 
-<!-- language-choice:start -->
-<!-- language-choice:end -->
+<!-- ky-reader:start -->
+<p align="center"><img src="../assets/ky/mark.svg" alt="" width="54"/></p>
+<a name="kwak-yunsuk--곽윤석"></a><a id="reading-level-1"></a><a id="-level-1--beginner"></a><a id="reading-level-2"></a><a id="-level-2--explorer"></a><a id="reading-level-3"></a><a id="-level-3--practitioner"></a><a id="reading-level-4"></a><a id="-level-4--advanced"></a><a id="reading-level-5"></a><a id="-level-5--expert"></a>
+<h1 align="center" id="project-title">Kwak Yunsuk · 곽윤석</h1>
+<p align="center">Research, software, publications and contact details.</p>
+<p align="center"><a href="../README.md">한국어</a> &nbsp; · &nbsp; <a href="README.md">English</a> &nbsp; · &nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=en"><strong>Open explorer ↗</strong></a></p>
+<p align="center"><a href="docs/levels/level1.md"><img src="../assets/ky/l1.svg" alt="Level 1 · Beginner" width="16%"/></a> <a href="docs/levels/level2.md"><img src="../assets/ky/l2.svg" alt="Level 2 · Explorer" width="16%"/></a> <a href="docs/levels/level3.md"><img src="../assets/ky/l3.svg" alt="Level 3 · Practitioner" width="16%"/></a> <a href="docs/levels/level4.md"><img src="../assets/ky/l4.svg" alt="Level 4 · Advanced" width="16%"/></a> <a href="docs/levels/level5.md"><img src="../assets/ky/l5.svg" alt="Level 5 · Expert" width="16%"/></a></p>
+<p align="center"><img src="../assets/ky/rule.svg" alt="" width="560"/></p>
+<!-- ky-reader:end -->
 
 <a name="-안녕하세요-곽윤석입니다"></a>
-<div align="center">
 
-<!-- readme-header32:start -->
-<a name="kwak-yunsuk--곽윤석"></a>
-<p align="center"><img src="../assets/readme/icon.svg" alt="" width="96" height="96" /></p>
-<h1 align="center" id="project-title">Kwak Yunsuk · 곽윤석</h1>
-<p align="center">Computer vision · deep learning · software</p>
-<p align="center">
-  <a href="../README.md"><img src="../assets/readme/language-ko-link.svg" alt="한국어" width="126" height="32" /></a>
-  <a href="README.md"><img src="../assets/readme/language-en-active.svg" alt="English · current language" width="126" height="32" /></a>
-</p>
-<div align="center">
 
-## Choose a reading level
 
-**Choose a starting point and follow the same level through the project and revision documents.**
-
-</div>
-
-<table align="center">
-<thead><tr><th align="left">Reading level</th><th align="left">Starting point</th></tr></thead>
-<tbody>
-<tr><td align="left"><a id="reading-level-1"></a><a id="-level-1--beginner"></a><a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A81.md">LEVEL 1 - Beginner</a></td><td align="left">For newcomers</td></tr>
-<tr><td align="left"><a id="reading-level-2"></a><a id="-level-2--explorer"></a><a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A82.md">LEVEL 2 - Explorer</a></td><td align="left">For readers exploring principles</td></tr>
-<tr><td align="left"><a id="reading-level-3"></a><a id="-level-3--practitioner"></a><a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A83.md">LEVEL 3 - Practitioner</a></td><td align="left">For those using and experimenting</td></tr>
-<tr><td align="left"><a id="reading-level-4"></a><a id="-level-4--advanced"></a><a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A84.md">LEVEL 4 - Advanced</a></td><td align="left">For those studying and extending implementations</td></tr>
-<tr><td align="left"><a id="reading-level-5"></a><a id="-level-5--expert"></a><a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A85.md">LEVEL 5 - Expert</a></td><td align="left">For expert reviewers</td></tr>
-</tbody>
-</table>
-
-<!-- readme-header32:end -->
 
 <details>
 <summary>About the levels</summary>

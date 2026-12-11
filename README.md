@@ -2,41 +2,20 @@
   <img src="assets/shuckle-coding-friends.png" alt="코딩하는 단단지와 친구들" width="720" />
 </p>
 
-<!-- language-choice:start -->
-<!-- language-choice:end -->
+<!-- ky-reader:start -->
+<p align="center"><img src="assets/ky/mark.svg" alt="" width="54"/></p>
+<a name="kwak-yunsuk--곽윤석"></a><a id="reading-level-1"></a><a id="-level-1--beginner"></a><a id="reading-level-2"></a><a id="-level-2--explorer"></a><a id="reading-level-3"></a><a id="-level-3--practitioner"></a><a id="reading-level-4"></a><a id="-level-4--advanced"></a><a id="reading-level-5"></a><a id="-level-5--expert"></a>
+<h1 align="center" id="project-title">Kwak Yunsuk · 곽윤석</h1>
+<p align="center">연구와 개발 기록, 논문과 연락처를 모았습니다.</p>
+<p align="center"><a href="README.md">한국어</a> &nbsp; · &nbsp; <a href="en/README.md">English</a> &nbsp; · &nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko"><strong>웹에서 보기 ↗</strong></a></p>
+<p align="center"><a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A81.md"><img src="assets/ky/l1.svg" alt="Level 1 · Beginner" width="16%"/></a> <a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A82.md"><img src="assets/ky/l2.svg" alt="Level 2 · Explorer" width="16%"/></a> <a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A83.md"><img src="assets/ky/l3.svg" alt="Level 3 · Practitioner" width="16%"/></a> <a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A84.md"><img src="assets/ky/l4.svg" alt="Level 4 · Advanced" width="16%"/></a> <a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A85.md"><img src="assets/ky/l5.svg" alt="Level 5 · Expert" width="16%"/></a></p>
+<p align="center"><img src="assets/ky/rule.svg" alt="" width="560"/></p>
+<!-- ky-reader:end -->
 
 <a name="-안녕하세요-곽윤석입니다"></a>
-<div align="center">
 
-<!-- readme-header32:start -->
-<a name="kwak-yunsuk--곽윤석"></a>
-<p align="center"><img src="assets/readme/icon.svg" alt="" width="96" height="96" /></p>
-<h1 align="center" id="project-title">Kwak Yunsuk · 곽윤석</h1>
-<p align="center">컴퓨터 비전 · 딥러닝 · 소프트웨어</p>
-<p align="center">
-  <a href="README.md"><img src="assets/readme/language-ko-active.svg" alt="한국어 · 현재 언어" width="126" height="32" /></a>
-  <a href="en/README.md"><img src="assets/readme/language-en-link.svg" alt="English" width="126" height="32" /></a>
-</p>
-<div align="center">
 
-## 읽기 수준 선택
 
-**편한 출발점을 고르면 프로젝트와 차수별 문서도 같은 레벨로 이어집니다.**
-
-</div>
-
-<table align="center">
-<thead><tr><th align="left">읽기 수준</th><th align="left">출발점</th></tr></thead>
-<tbody>
-<tr><td align="left"><a id="reading-level-1"></a><a id="-level-1--beginner"></a><a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A81.md">LEVEL 1 - Beginner</a></td><td align="left">처음 접하는 분께</td></tr>
-<tr><td align="left"><a id="reading-level-2"></a><a id="-level-2--explorer"></a><a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A82.md">LEVEL 2 - Explorer</a></td><td align="left">원리를 알아보는 분께</td></tr>
-<tr><td align="left"><a id="reading-level-3"></a><a id="-level-3--practitioner"></a><a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A83.md">LEVEL 3 - Practitioner</a></td><td align="left">직접 사용하고 실험하는 분께</td></tr>
-<tr><td align="left"><a id="reading-level-4"></a><a id="-level-4--advanced"></a><a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A84.md">LEVEL 4 - Advanced</a></td><td align="left">구현을 이해하고 확장하는 분께</td></tr>
-<tr><td align="left"><a id="reading-level-5"></a><a id="-level-5--expert"></a><a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A85.md">LEVEL 5 - Expert</a></td><td align="left">전문적으로 검토하는 분께</td></tr>
-</tbody>
-</table>
-
-<!-- readme-header32:end -->
 
 <details>
 <summary>수준별 설명</summary>
