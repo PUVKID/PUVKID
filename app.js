@@ -92,7 +92,7 @@ function revisionTranslation(file,english){
 function header(){
  const state=params(),p=state.project;
  const nav=privateMode?'':[['',t('프로젝트','Projects')],['papers',t('논문','Publications')],['profile',t('소개','About')]];
- $('header').innerHTML='<div class="wrap"><a class="brand" href="#">'+(disk.logo?'<img src="'+disk.logo+'" alt="">':'<picture><source media="(prefers-reduced-motion: reduce)" srcset="logo-static.svg?v=167"><img src="logo.svg?v=167" alt=""></picture>')+'PUVKID</a>'+
+ $('header').innerHTML='<div class="wrap"><a class="brand" href="#">'+(disk.logo?'<img src="'+disk.logo+'" alt="">':'<picture><source media="(prefers-reduced-motion: reduce)" srcset="logo-static.svg?v=188"><img src="logo.svg?v=188" alt=""></picture>')+'PUVKID</a>'+
  (privateMode?'':'<nav class="nav">'+nav.map(([k,title])=>'<a class="'+((k==='papers'?state.view==='papers':k==='profile'?p==='PUVKID'&&state.view!=='papers':p!=='PUVKID')?'is':'')+'" href="'+(k?link('PUVKID',k==='profile'?'doc':'papers'):'#')+'">'+title+'</a>').join('')+'</nav>')+
  '<div class="actions"><button class="lang" id="language">'+t('EN','한국어')+'</button><button id="theme" aria-label="'+t('테마 변경','Change theme')+'">'+icon(calcTheme()==='dark'?'sun':'moon')+'</button><a class="btn" href="'+(privateMode?repoURL(disk.project.id):'https://github.com/PUVKID')+'" aria-label="GitHub"><span class="gittext">GitHub</span>'+icon('ext',16)+'</a></div></div>';
  $('#theme').onclick=()=>{const next=calcTheme()==='dark'?'light':'dark';localStorage.setItem('ky-theme',next);document.documentElement.dataset.theme=next;header();$('#theme').focus({preventScroll:true});if($('#plot'))$('#metric').dispatchEvent(new Event('change'))};
