@@ -1,1 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><defs><linearGradient id="jade" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#046966"/><stop offset="1" stop-color="#42d6aa"/></linearGradient><linearGradient id="sun" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#eda04c"/><stop offset=".55" stop-color="#ffbf62"/><stop offset="1" stop-color="#f36e59"/></linearGradient><linearGradient id="stem" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#066768"/><stop offset=".58" stop-color="#15af92"/><stop offset="1" stop-color="#89d9a6"/></linearGradient><linearGradient id="line"><stop stop-color="#05776f"/><stop offset=".37" stop-color="#36c7a0"/><stop offset=".7" stop-color="#efc35d"/><stop offset="1" stop-color="#f47e5d"/></linearGradient></defs><path fill="url(#jade)" d="M2 9h18l12 19-9 14z"/><path fill="url(#stem)" d="M9 57h19L57 9H39z"/><path fill="url(#sun)" d="M42 39l10-16 10 16-10 16z"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="frame" x1="6" y1="56" x2="61" y2="4" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#252a59"/>
+      <stop offset="1" stop-color="#507db0"/>
+    </linearGradient>
+    <linearGradient id="letter" x1="13" y1="16" x2="52" y2="46" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#b7aaff"/>
+      <stop offset=".51" stop-color="#8cbcff"/>
+      <stop offset="1" stop-color="#6ee0c4"/>
+    </linearGradient>
+  </defs>
+  <path fill="#101727" stroke="url(#frame)" stroke-width="2" d="M14 3h47v47L50 61H3V14Z"/>
+  <path fill="url(#letter)" d="M13 17h6v13l12-13h7L24 33l13 14h-8L19 36v11h-6Zm22 9h6l4 7 4-7h6l-7 13v8h-6v-8Z"/>
+  <path stroke="#83dccc" stroke-width="2" d="M50 10h4v4"/>
+</svg>
