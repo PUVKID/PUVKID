@@ -987,6 +987,7 @@ function mountProjectChart(repo,seq,slot){
   if(seq===sequence&&slot.isConnected)slot.textContent=t('결과 그래프를 불러오지 못했습니다. 문서에서 원본 데이터를 확인할 수 있습니다.','The chart could not be loaded. The source data is linked in the document.');
  });
 }
+const chartSelections=new Map();
 async function special(id,seq,slot){
  const air=id==='Indoor-Air-Monitor-Project',ct=id==='Lung-CT-Privacy-Project';
  if(!air&&!ct)return;
@@ -997,21 +998,39 @@ async function special(id,seq,slot){
  const title=air?t('시간별 센서 평균','Hourly sensor means'):t('12차 · 블러 강도별 성능','Round 12 · Blur sensitivity');
  slot.innerHTML='<div class="panel"><div class="spread"><h2>'+title+'</h2><span class="caption">'+(air?number(data.count)+t('행',' rows'):data.length+t('개 조건',' conditions'))+'</span></div><div class="controls"><div class="row"><select id="metric" aria-label="'+t('지표','Metric')+'">'+metrics.map(m=>'<option>'+m+'</option>').join('')+'</select>'+(ct?'<select id="mode" aria-label="'+t('학습 방식','Training mode')+'">'+modes.map(m=>'<option value="'+m+'">'+(m==='full_finetune'?t('전체 미세 조정','Full fine-tuning'):t('분리 학습','Split training'))+'</option>').join('')+'</select>':'')+'</div><output class="readout"></output></div><canvas class="chart" id="plot" role="img" aria-label="'+esc(title)+'"></canvas><input id="position" type="range" min="0" aria-label="'+t('데이터 지점','Data point')+'"><div class="spread"><small id="range"></small><a class="textlink" href="'+h('doc',path)+'">'+'<span>'+t('원본 데이터','Source data')+'</span>'+icon('ext',14)+'</a></div></div>';
  const plot=slot.querySelector('#plot'),slider=slot.querySelector('#position'),metric=slot.querySelector('#metric'),mode=slot.querySelector('#mode');
+ const selection=chartSelections.get(id);
+ if(selection){
+  if(selection.metric<metric.options.length)metric.selectedIndex=selection.metric;
+  if(mode&&modes.includes(selection.mode))mode.value=selection.mode;
+ }
+ const finite=value=>value===null||value===''||!Number.isFinite(Number(value))?null:Number(value);
+ const format=value=>value===null?'—':(value!==0&&Math.abs(value)<.00001?value.toExponential(4):String(Number(value.toFixed(5))));
+ const elapsed=label=>Date.parse(label.replace(' ','T')+'Z');
+ let points=[];
  const draw=()=>{
   const idx=metric.selectedIndex;
-  const rows=air?data.rows.map(r=>[r[0]+':00',r[idx+1]]):data.filter(x=>x.mode===mode.value).sort((a,b)=>+a.sigma- +b.sigma).map(r=>['σ '+r.sigma,Number(r[['source_acc','source_auc','feature_privacy','photo_privacy'][idx]])]);
-  slider.max=rows.length-1;if(!slider.dataset.ready){slider.value=0;slider.dataset.ready=1}
+  const rows=air?data.rows.map(r=>[r[0]+':00',finite(r[idx+1])]):data.filter(x=>x.mode===mode.value).sort((a,b)=>+a.sigma- +b.sigma).map(r=>['σ '+r.sigma,finite(r[['source_acc','source_auc','feature_privacy','photo_privacy'][idx]])]);
+  if(!rows.length)throw Error('No chart rows');
+  slider.max=rows.length-1;
+  if(!slider.dataset.ready){slider.value=selection?.point??0;slider.dataset.ready=1}
   const cursor=Math.max(0,Math.min(+slider.value,rows.length-1));
-  slider.setAttribute('aria-valuetext',rows[cursor][0]+' · '+(rows[cursor][1]??t('미측정','Unavailable')));
-  slot.querySelector('.readout').textContent=rows[cursor][0]+'   ·   '+(rows[cursor][1]===null?'—':+rows[cursor][1].toFixed(5));
+  chartSelections.set(id,{metric:idx,mode:mode?.value,point:cursor});
+  const [label,value]=rows[cursor];
+  const displayed=format(value);
+  slider.setAttribute('aria-valuetext',label+' · '+(value===null?t('미측정','Unavailable'):displayed));
+  slot.querySelector('.readout').textContent=label+'   ·   '+displayed;
   slot.querySelector('#range').textContent=rows[0][0]+'  →  '+rows.at(-1)[0];
   const values=rows.map(x=>x[1]).filter(x=>x!==null);
-  const min=ct?0:Math.min(...values),max=ct?Math.max(1,...values):Math.max(...values);
+  const min=ct||!values.length?0:Math.min(...values),max=ct||!values.length?Math.max(1,...values):Math.max(...values);
   const d=Math.min(window.devicePixelRatio||1,2),w=plot.clientWidth,y=plot.clientHeight;
+  const axis=air?rows.map(row=>elapsed(row[0])):rows.map((_,i)=>i);
+  const span=axis.at(-1)-axis[0];
+  points=axis.map(point=>48+(w-60)*(span>0?(point-axis[0])/span:.5));
+  if(w<=60||y<=32)return;
   plot.width=w*d;plot.height=y*d;
   const ctx=plot.getContext('2d');ctx.scale(d,d);
   const style=getComputedStyle(document.documentElement);
-  const xAt=i=>48+(w-60)*i/(rows.length-1);
+  const xAt=i=>points[i];
   const yAt=v=>y-16-(y-32)*(v-min)/(max-min||1);
   const gradient=ctx.createLinearGradient(48,0,w,0);gradient.addColorStop(0,style.getPropertyValue('--accent'));gradient.addColorStop(1,calcTheme()==='dark'?'#6de2ce':'#15887c');
   for(let i=0;i<5;i++){
@@ -1021,9 +1040,9 @@ async function special(id,seq,slot){
   }
   ctx.beginPath();ctx.lineWidth=2.6;ctx.strokeStyle=gradient;
   let connected=false;
-  rows.forEach(([time,v],i)=>{
+  rows.forEach(([,v],i)=>{
    if(v===null){connected=false;return}
-   if(air&&i>0&&Date.parse(time.replace(' ','T'))-Date.parse(rows[i-1][0].replace(' ','T'))>3600000)connected=false;
+   if(air&&i>0&&axis[i]-axis[i-1]>3600000)connected=false;
    if(connected)ctx.lineTo(xAt(i),yAt(v));else ctx.moveTo(xAt(i),yAt(v));connected=true
   });ctx.stroke();
   ctx.fillStyle=style.getPropertyValue('--ink');
@@ -1031,8 +1050,11 @@ async function special(id,seq,slot){
  };
  let pendingFrame=0;
  function choosePoint(event){
-   const position=Math.round((event.offsetX-48)/(plot.clientWidth-60)*Number(slider.max));
-   slider.value=Math.max(0,Math.min(Number(slider.max),position));
+   if(!points.length)return;
+   const x=event.clientX-plot.getBoundingClientRect().left-plot.clientLeft;
+   const position=points.reduce((best,value,i)=>Math.abs(value-x)<Math.abs(points[best]-x)?i:best,0);
+   if(Number(slider.value)===position)return;
+   slider.value=position;
    if(!pendingFrame)pendingFrame=requestAnimationFrame(()=>{pendingFrame=0;if(plot.isConnected)draw()});
  }
  plot.onpointerdown=choosePoint;
