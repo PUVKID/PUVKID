@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       force_build:
-        description: Request a Pages build even with no index changes
+        description: Deploy Pages even with no index changes
         type: boolean
         default: false
 
@@ -28,7 +28,9 @@ jobs:
     timeout-minutes: 15
     permissions:
       contents: write
-      pages: write
+    outputs:
+      head: ${{ steps.index.outputs.head }}
+      deploy: ${{ steps.artifact.outputs.deploy }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -67,49 +69,78 @@ jobs:
             git push origin HEAD:gh-pages
           fi
           echo "head=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
-      - name: Request the Pages build and verify the published catalog
+      - name: Check whether this source is already deployed
+        id: artifact
         env:
-          GH_TOKEN: ${{ github.token }}
-          EXPECTED: ${{ steps.index.outputs.head }}
+          SOURCE: ${{ steps.index.outputs.head }}
           FORCE_BUILD: ${{ inputs.force_build }}
         run: |
-          latest="$(gh api "/repos/$GITHUB_REPOSITORY/pages/builds/latest")"
-          if [ "$FORCE_BUILD" = true ] || ! jq -e --arg commit "$EXPECTED" '.commit == $commit and (.status == "built" or .status == "building" or .status == "queued")' <<< "$latest" >/dev/null; then
-            gh api --method POST "/repos/$GITHUB_REPOSITORY/pages/builds" --jq .status
+          current="$(curl --silent --show-error --fail --max-time 15 "https://puvkid.github.io/PUVKID/portfolio-deploy.json?commit=$SOURCE" | jq -r .source_commit || true)"
+          if [ "$FORCE_BUILD" != true ] && [ "$current" = "$SOURCE" ]; then
+            echo "deploy=false" >> "$GITHUB_OUTPUT"
+            exit 0
           fi
-          verify_index() {
-            python3 - "$EXPECTED" <<'PYTHON'
-          import concurrent.futures, re, subprocess, sys
+          mkdir artifact
+          git -C site archive "$SOURCE" -- . ':!.github' | tar -x -C artifact
+          jq -n --arg source "$SOURCE" '{source_commit:$source}' > artifact/portfolio-deploy.json
+          echo "deploy=true" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b
+        if: steps.artifact.outputs.deploy == 'true'
+        with:
+          path: artifact
+
+  deploy:
+    if: needs.sync.outputs.deploy == 'true'
+    needs: sync
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e
+        id: pages
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ needs.sync.outputs.head }}
+          fetch-depth: 2
+          path: site
+          persist-credentials: false
+      - name: Verify the public deployment and updated index files
+        env:
+          EXPECTED: ${{ needs.sync.outputs.head }}
+        run: |
+          python3 - "$EXPECTED" <<'PYTHON'
+          import concurrent.futures, json, re, subprocess, sys, time
           from pathlib import Path
           from urllib.request import Request, urlopen
 
-          expected = sys.argv[1]
-          recent = subprocess.check_output(["git", "-C", "site", "diff-tree", "--no-commit-id", "--name-only", "-r", expected], text=True)
+          source = sys.argv[1]
+          recent = subprocess.check_output(["git", "-C", "site", "diff-tree", "--no-commit-id", "--name-only", "-r", source], text=True)
+          path = Path("site")
           paths = {"catalog.json"}
           paths.update(p for p in recent.splitlines() if re.fullmatch(r"data/[A-Za-z0-9_.-]+(?:\.titles)?\.json", p))
 
-          def verify(path):
-              request = Request(f"https://puvkid.github.io/PUVKID/{path}?commit={expected}", headers={"Cache-Control": "no-cache"})
+          def fetch(name):
+              request = Request(f"https://puvkid.github.io/PUVKID/{name}?commit={source}", headers={"Cache-Control": "no-cache"})
               with urlopen(request, timeout=12) as response:
-                  return response.read() == (Path("site") / path).read_bytes()
+                  return response.read()
 
-          with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
-              if not all(pool.map(verify, sorted(paths))):
-                  sys.exit("Published index bytes do not match the build")
+          for _ in range(16):
+              try:
+                  if json.loads(fetch("portfolio-deploy.json"))["source_commit"] == source:
+                      with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
+                          names = sorted(paths)
+                          if all(body == (path / name).read_bytes() for name, body in zip(names, pool.map(fetch, names))):
+                              print(f"GitHub Pages serves {source} with {len(paths)} matching index files")
+                              break
+              except (OSError, ValueError, KeyError):
+                  pass
+              time.sleep(5)
+          else:
+              sys.exit("GitHub Pages did not serve the expected index")
           PYTHON
-          }
-          for _ in {1..45}; do
-            latest="$(gh api "/repos/$GITHUB_REPOSITORY/pages/builds/latest")"
-            status="$(jq -r --arg commit "$EXPECTED" 'if .commit == $commit then .status else "pending" end' <<< "$latest")"
-            if [ "$status" = "errored" ]; then
-              echo "Pages build failed for $EXPECTED" >&2
-              exit 1
-            fi
-            if [ "$status" = "built" ] && verify_index; then
-              echo "Pages serves the catalog from $EXPECTED"
-              exit 0
-            fi
-            sleep 8
-          done
-          echo "Pages did not serve the expected catalog for $EXPECTED" >&2
-          exit 1
