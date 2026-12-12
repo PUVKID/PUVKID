@@ -101,9 +101,9 @@ function diagramPosition(index,count){
 function diagramConnector(a,b){
  if(a.y===b.y){
  const sign=Math.sign(b.x-a.x);
- return 'M'+(a.x+sign*16)+' '+a.y+'H'+(b.x-sign*23);
+ return 'M'+(a.x+sign*19)+' '+a.y+'H'+(b.x-sign*19);
  }
- return 'M'+(a.x+16)+' '+a.y+'H513Q526 '+a.y+' 526 '+(a.y+13)+'V'+(b.y-13)+'Q526 '+b.y+' 513 '+b.y+'H'+(b.x+23);
+ return 'M'+(a.x+19)+' '+a.y+'H513Q526 '+a.y+' 526 '+(a.y+13)+'V'+(b.y-13)+'Q526 '+b.y+' 513 '+b.y+'H'+(b.x+19);
 }
 function renderProjectLineArt(id) {
  const steps=projectDiagramDetails[id];
@@ -111,10 +111,10 @@ function renderProjectLineArt(id) {
  const height=steps.length>3?210:112;
  const positions=steps.map((_,i)=>diagramPosition(i,steps.length));
  const edges=positions.slice(1).map((position,i)=>diagramConnector(positions[i],position));
- const lines=edges.map((path,i)=>'<g style="--step:'+i+'"><path class="diagram-guide" d="'+path+'" marker-end="url(#flow-arrow)"/><path class="diagram-pulse" d="'+path+'"/></g>').join('');
+ const lines=edges.map(path=>'<path class="diagram-guide" d="'+path+'" marker-end="url(#flow-arrow)"/><path class="diagram-signal" d="'+path+'" pathLength="100"/>').join('');
  const nodes=steps.map(([ko,en,icon],i)=>{
   const {x,y}=positions[i];
-  return '<g class="diagram-node" transform="translate('+x+' '+y+')" style="--step:'+i+'"><circle class="diagram-halo" r="15"/><g class="diagram-icon">'+diagramIcons[icon]+'</g></g>';
+  return '<g class="diagram-node" transform="translate('+x+' '+y+')"><circle class="diagram-halo" r="15"/><g class="diagram-icon">'+diagramIcons[icon]+'</g></g>';
  }).join('');
  return '<figure class="project-line-art project-process expanded" style="--flow-height:'+height+'"><svg aria-hidden="true" viewBox="0 0 540 '+height+'" fill="none"><defs><marker id="flow-arrow" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path fill="none" stroke="currentColor" stroke-width="1.2" d="m1 1 5 3-5 3"/></marker></defs>'+lines+nodes+'</svg><ol class="diagram-step-labels" aria-label="'+t('작업 순서','Workflow')+'">'+
   steps.map(([ko,en],i)=>{
