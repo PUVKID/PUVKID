@@ -1,0 +1,14 @@
+{
+  "name": "puvkid-portfolio-pages-artifact",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@actions/artifact": "6.3.1"
+  },
+  "overrides": {
+    "archiver-utils": {
+      "glob": "15.0.3"
+    }
+  }
+}

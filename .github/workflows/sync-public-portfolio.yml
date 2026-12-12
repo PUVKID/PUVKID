@@ -31,6 +31,7 @@ jobs:
     outputs:
       head: ${{ steps.index.outputs.head }}
       deploy: ${{ steps.artifact.outputs.deploy }}
+      artifact_id: ${{ steps.upload.outputs.artifact-id }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -84,10 +85,15 @@ jobs:
           git -C site archive "$SOURCE" -- . ':!.github' | tar -x -C artifact
           jq -n --arg source "$SOURCE" '{source_commit:$source}' > artifact/portfolio-deploy.json
           echo "deploy=true" >> "$GITHUB_OUTPUT"
-      - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b
+      - name: Prepare the Pages tar and install the locked upload client
         if: steps.artifact.outputs.deploy == 'true'
-        with:
-          path: artifact
+        run: |
+          mkdir -p "$RUNNER_TEMP/portfolio-pages-artifact"
+          tar --format=posix -cf "$RUNNER_TEMP/portfolio-pages-artifact/artifact.tar" -C artifact .
+          npm ci --ignore-scripts --no-audit --no-fund --prefix controller/scripts/portfolio-pages-artifact
+      - uses: ./controller/scripts/portfolio-pages-artifact
+        id: upload
+        if: steps.artifact.outputs.deploy == 'true'
 
   deploy:
     if: needs.sync.outputs.deploy == 'true'
@@ -100,10 +106,18 @@ jobs:
       id-token: write
     environment:
       name: github-pages
-      url: ${{ steps.pages.outputs.page_url }}
+      url: https://puvkid.github.io/PUVKID/
     steps:
-      - uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e
-        id: pages
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: main
+          path: controller
+          persist-credentials: false
+      - name: Deploy the Pages artifact using GitHub native API
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ needs.sync.outputs.artifact_id }}
+        run: python3 controller/scripts/deploy_public_portfolio.py
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           ref: ${{ needs.sync.outputs.head }}
