@@ -152,16 +152,12 @@ main:has(.cover162){max-width:1220px;margin-top:0}
  to{transform:translateY(calc(-100% + var(--project-row)))}
 }
 .cover162 .flip-hero .wave-art{width:100%;margin:0;align-self:center}
-.seoul-panel{min-width:0}
-.seoul-details{
- display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 12px;
- padding:10px 6px 2px;color:var(--muted);font-size:clamp(12px,1.15vw,14px);font-variant-numeric:tabular-nums;
+.seoul-panel{min-width:0;position:relative}
+.seoul-source{
+ position:absolute;right:0;bottom:-17px;padding:1px 3px;color:var(--muted);
+ font:700 .75rem/1.3 system-ui,sans-serif;text-decoration:none;
 }
-.seoul-details time{color:var(--ink);font-weight:680}
-.seoul-readings{display:flex;flex-wrap:wrap;justify-content:center;gap:3px 12px}
-.seoul-readings span{white-space:nowrap}
-.seoul-readings span:first-child{color:var(--ink);font-weight:650}
-.seoul-source{color:var(--muted);font-size:11px;text-underline-offset:3px}
+.seoul-source:hover,.seoul-source:focus-visible{color:var(--accent)}
 .flip-levels{
  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:0 auto;
  width:min(100%,900px);

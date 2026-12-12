@@ -11,15 +11,7 @@ const flipDotDigits = [
   '01110 11011 11011 01111 00011 00011 01110',
 ].map(pattern => pattern.replaceAll(' ', ''));
 
-const flipDotLetters = Object.fromEntries(Object.entries({
-  E: '11111 11000 11000 11110 11000 11000 11111',
-  L: '11000 11000 11000 11000 11000 11000 11111',
-  O: '01110 11011 11011 11011 11011 11011 01110',
-  S: '01111 11000 11000 01110 00011 00011 11110',
-  U: '11011 11011 11011 11011 11011 11011 01110',
-}).map(([letter, pattern]) => [letter, pattern.replaceAll(' ', '')]));
-
-function mountFlipDot(cover) {
+function mountFlipDot(cover, language) {
   if (!cover) return;
   const stage = cover.querySelector('.wave-art');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -27,6 +19,19 @@ function mountFlipDot(cover) {
   const canvas = document.createElement('canvas');
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
+  const details = cover.querySelector('[data-seoul-details]');
+  const source = cover.querySelector('.seoul-source');
+  const day = new Intl.DateTimeFormat(language === 'ko' ? 'ko-KR' : 'en-GB', {
+    timeZone: 'Asia/Seoul', weekday: 'long',
+  });
+  const seoulDate = new Intl.DateTimeFormat('sv-SE', {
+    timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit',
+  });
+  const number = new Intl.NumberFormat('en', {maximumFractionDigits: 1});
+  const sample = document.createElement('canvas');
+  const sampleContext = sample.getContext('2d', {willReadFrequently: true});
+  let weather;
+  let weatherReady = false;
   canvas.style.cssText = 'display:block;width:100%;height:100%';
   const symbols = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
   const hues = {
@@ -38,8 +43,8 @@ function mountFlipDot(cover) {
   });
   const columnCount = 49;
   const rowCount = 15;
-  const cityColumnCount = columnCount * 2 - 1;
-  const cityRowCount = 7;
+  const cityColumnCount = (columnCount - 1) * 3 + 1;
+  const cityRowCount = 11;
   const digitColumns = [4, 10, 18, 24, 32, 38];
   const foreground = new Uint8Array(columnCount * rowCount);
   const cityForeground = new Uint8Array(cityColumnCount * cityRowCount);
@@ -55,11 +60,12 @@ function mountFlipDot(cover) {
   });
   const tone = col => Math.min(4, Math.floor(col / 10));
   let firstFrame;
-  let lastSecond;
   let lastPaint = -Infinity;
   let lastSequence;
   let lastTheme;
   let frame = 0;
+  let timer = 0;
+  let lastContent = '';
 
   function stamp(pattern, grid, stride, left, top) {
     for (let cell = 0; cell < pattern.length; cell++) {
@@ -69,21 +75,84 @@ function mountFlipDot(cover) {
     }
   }
 
-  function updateTime(now) {
+  function rasterize(text, grid, columns, rows, top, height) {
+    const scale = 4;
+    sample.width = columns * scale;
+    sample.height = height * scale;
+    sampleContext.textBaseline = 'middle';
+    sampleContext.textAlign = 'center';
+    sampleContext.font = '900 ' + (height - .5) * scale + 'px Arial, "Segoe UI Emoji", sans-serif';
+    sampleContext.fillText(text, sample.width / 2, sample.height * .53, (columns - 3) * scale);
+    const pixels = sampleContext.getImageData(0, 0, sample.width, sample.height).data;
+    for (let y = 0; y < Math.min(height, rows - top); y++) {
+      for (let x = 0; x < columns; x++) {
+        let alpha = 0;
+        for (let dy = 0; dy < scale; dy++) {
+          for (let dx = 0; dx < scale; dx++) {
+            alpha += pixels[((y * scale + dy) * sample.width + x * scale + dx) * 4 + 3];
+          }
+        }
+        if (alpha >= 1250) grid[(top + y) * columns + x] = 1;
+      }
+    }
+  }
+
+  function updateReadout(now, elapsed) {
+    const time = seoulTime.format(now);
+    const date = seoulDate.format(now).replaceAll('-', '/');
+    const modes = [
+      [time, '🕒 SEOUL', 'time'],
+      [weather ? number.format(weather.temperature_2m) + '°C' : '—', '☁ ' + (weather?.condition || (weatherReady ? 'WEATHER UNAVAILABLE' : 'GETTING WEATHER')), 'weather'],
+      [date, '📅 ' + day.format(now).toUpperCase(), 'date'],
+    ];
+    for (const [key, label, unit, emoji] of [
+      ['apparent_temperature', 'FEELS LIKE', '°C', '🌡'],
+      ['relative_humidity_2m', 'HUMIDITY', '%', '💧'],
+      ['wind_speed_10m', 'WIND', ' M/S', '💨'],
+    ]) {
+      if (Number.isFinite(weather?.[key])) modes.push([number.format(weather[key]) + unit, emoji + ' ' + label, key]);
+    }
+    const [value, caption, kind] = modes[Math.floor(elapsed / 5) % modes.length];
+    const key = value + caption;
+    if (key === lastContent) return false;
+    lastContent = key;
     foreground.fill(0);
     cityForeground.fill(0);
-    const time = seoulTime.format(now).replaceAll(':', '');
-    for (const [index, digit] of [...time].entries()) {
-      stamp(flipDotDigits[digit], foreground, columnCount, digitColumns[index], 4);
+    if (kind === 'time') {
+      const digits = time.replaceAll(':', '');
+      for (const [index, digit] of [...digits].entries()) {
+        stamp(flipDotDigits[digit], foreground, columnCount, digitColumns[index], 4);
+      }
+      for (const separator of [16, 30]) {
+        for (const row of [6, 8]) foreground[row * columnCount + separator] = 1;
+      }
+    } else if (kind === 'date') {
+      let column = 2;
+      for (const character of value) {
+        if (character === '/') {
+          for (let row = 0; row < 7; row++) {
+            foreground[(4 + row) * columnCount + column + (row < 4 ? 1 : 0)] = 1;
+          }
+          column += 3;
+        } else {
+          const pattern = flipDotDigits[Number(character)];
+          const originalColumns = [0, 1, 3, 4];
+          for (let row = 0; row < 7; row++) {
+            for (let col = 0; col < 4; col++) {
+              foreground[(4 + row) * columnCount + column + col] =
+                Number(pattern[row * 5 + originalColumns[col]]);
+            }
+          }
+          column += 5;
+        }
+      }
+    } else {
+      rasterize(value, foreground, columnCount, rowCount, 2, 12);
     }
-    for (const separator of [16, 30]) {
-      for (const row of [6, 8]) foreground[row * columnCount + separator] = 1;
-    }
-    const city = 'SEOUL';
-    const left = Math.floor((cityColumnCount - (city.length * 6 - 1)) / 2);
-    for (const [index, letter] of [...city].entries()) {
-      stamp(flipDotLetters[letter], cityForeground, cityColumnCount, left + index * 6, 0);
-    }
+    rasterize(caption, cityForeground, cityColumnCount, cityRowCount, 0, cityRowCount);
+    details.textContent = value + ' · ' + caption;
+    stage.dataset.readout = kind;
+    return true;
   }
 
   function drawBoard(colors, sequence, theme) {
@@ -114,18 +183,18 @@ function mountFlipDot(cover) {
     }
 
     // Use the lower fifth for the city, with cells at half the clock pitch.
-    ctx.font = '900 11px Consolas, monospace';
+    ctx.font = '900 7px Consolas, monospace';
     ctx.strokeStyle = '#27384d';
-    ctx.lineWidth = 2.6;
+    ctx.lineWidth = 1.7;
     for (let row = 0; row < cityRowCount; row++) {
       for (let col = 0; col < cityColumnCount; col++) {
         const index = row * cityColumnCount + col;
         const cityCell = cityForeground[index];
-        const x = 8 + col * 9;
-        const y = 271 + row * 9;
+        const x = 8 + col * 6;
+        const y = 268 + row * 6;
         const letter = symbolAt(index + foreground.length, sequence);
         const edge = Math.min(1, (col + 3) / 11, (cityColumnCount - col + 2) / 11);
-        ctx.globalAlpha = cityCell ? 1 : edge * (.31 + .033 * ((col + row * 2) % 5));
+        ctx.globalAlpha = cityCell ? 1 : edge * (.23 + .026 * ((col + row * 2) % 5));
         ctx.fillStyle = cityCell ? '#ffffff' : background;
         if (cityCell && theme === 'light') ctx.strokeText(letter, x, y);
         ctx.fillText(letter, x, y);
@@ -140,7 +209,7 @@ function mountFlipDot(cover) {
 
   function paint(timestamp) {
     firstFrame ??= timestamp;
-    const elapsed = motion.matches ? 0 : (timestamp - firstFrame) / 1000;
+    const elapsed = (timestamp - firstFrame) / 1000;
     const pixelRatio = Math.min(devicePixelRatio || 1, 2);
     const width = Math.max(1, Math.round(stage.clientWidth * pixelRatio));
     const height = Math.max(1, Math.round(stage.clientHeight * pixelRatio));
@@ -152,14 +221,9 @@ function mountFlipDot(cover) {
     const theme = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
     const colors = hues[theme];
     const now = Date.now();
-    const second = Math.floor(now / 1000);
-    const sequence = Math.floor(elapsed * 24);
-    const timeChanged = lastSecond !== second;
-    if (timeChanged) {
-      updateTime(now);
-      lastSecond = second;
-    }
-    if (!resized && !timeChanged && lastSequence === sequence && lastTheme === theme) return;
+    const sequence = motion.matches ? 0 : Math.floor(elapsed * 24);
+    const changed = updateReadout(now, elapsed);
+    if (!resized && !changed && lastSequence === sequence && lastTheme === theme) return;
     lastSequence = sequence;
     lastTheme = theme;
     ctx.setTransform(width / 880, 0, 0, height / 330, 0, 0);
@@ -195,9 +259,11 @@ function mountFlipDot(cover) {
       paint(timestamp);
       lastPaint = timestamp;
     }
-    if (!motion.matches) frame = requestAnimationFrame(draw);
+    if (motion.matches) timer = setTimeout(refresh, 1000);
+    else frame = requestAnimationFrame(draw);
   }
   function refresh() {
+    clearTimeout(timer);
     if (!frame) frame = requestAnimationFrame(draw);
   }
 
@@ -207,6 +273,7 @@ function mountFlipDot(cover) {
     size.disconnect();
     theme.disconnect();
     cancelAnimationFrame(frame);
+    clearTimeout(timer);
     lifecycle.disconnect();
   });
   const size = new ResizeObserver(refresh);
@@ -218,19 +285,32 @@ function mountFlipDot(cover) {
   theme.observe(document.documentElement, {attributeFilter:['data-theme']});
   lifecycle.observe(stage.closest('main'), {childList:true});
   refresh();
+  readSeoulWeather().then(current => {
+    if (!stage.isConnected) return;
+    const condition = seoulConditions.find(([codes]) => codes.includes(current.weather_code));
+    weather = {...current, condition: condition?.[1]};
+    weatherReady = true;
+    source.hidden = false;
+    source.title = 'Open-Meteo · CC BY 4.0 · ' + (current.time || '').replace('T', ' ');
+    refresh();
+  }).catch(() => {
+    if (!stage.isConnected) return;
+    weatherReady = true;
+    refresh();
+  });
 }
 
 const seoulWeatherURL = 'https://api.open-meteo.com/v1/forecast?latitude=37.5665&longitude=126.9780&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m&timezone=Asia%2FSeoul&wind_speed_unit=ms';
 const seoulConditions = [
-  [[0], '맑음', 'Clear'],
-  [[1], '대체로 맑음', 'Mainly clear'],
-  [[2], '구름 조금', 'Partly cloudy'],
-  [[3], '흐림', 'Overcast'],
-  [[45, 48], '안개', 'Fog'],
-  [[51, 53, 55, 56, 57], '이슬비', 'Drizzle'],
-  [[61, 63, 65, 66, 67, 80, 81, 82], '비', 'Rain'],
-  [[71, 73, 75, 77, 85, 86], '눈', 'Snow'],
-  [[95, 96, 99], '뇌우', 'Thunderstorms'],
+  [[0], 'CLEAR'],
+  [[1], 'MAINLY CLEAR'],
+  [[2], 'PARTLY CLOUDY'],
+  [[3], 'OVERCAST'],
+  [[45, 48], 'FOG'],
+  [[51, 53, 55, 56, 57], 'DRIZZLE'],
+  [[61, 63, 65, 66, 67, 80, 81, 82], 'RAIN'],
+  [[71, 73, 75, 77, 85, 86], 'SNOW'],
+  [[95, 96, 99], 'THUNDERSTORMS'],
 ];
 let seoulWeatherRequest;
 let seoulWeatherExpires = 0;
@@ -250,43 +330,4 @@ function readSeoulWeather() {
       throw error;
     });
   return seoulWeatherRequest;
-}
-
-function mountSeoulWeather(panel, language) {
-  if (!panel) return;
-  const korean = language === 'ko';
-  const formatDate = new Intl.DateTimeFormat(korean ? 'ko-KR' : 'en-GB', {
-    timeZone: 'Asia/Seoul', month: 'short', day: 'numeric', weekday: 'short',
-  });
-  const readings = panel.querySelector('.seoul-readings');
-  const weatherSource = panel.querySelector('.seoul-source');
-  const date = panel.querySelector('time');
-  const number = new Intl.NumberFormat(language, {maximumFractionDigits: 1});
-  const now = new Date();
-  date.dateTime = now.toLocaleDateString('sv-SE', {timeZone: 'Asia/Seoul'});
-  date.textContent = formatDate.format(now);
-  readings.textContent = korean ? '날씨 확인 중' : 'Getting weather';
-  readSeoulWeather().then(current => {
-    if (!panel.isConnected) return;
-    const condition = seoulConditions.find(([codes]) => codes.includes(current.weather_code));
-    const labels = [number.format(current.temperature_2m) + '°C'];
-    if (condition) labels.unshift(condition[korean ? 1 : 2]);
-    for (const [key, label, unit] of [
-      ['apparent_temperature', korean ? '체감' : 'Feels like', '°C'],
-      ['relative_humidity_2m', korean ? '습도' : 'Humidity', '%'],
-      ['wind_speed_10m', korean ? '바람' : 'Wind', ' m/s'],
-    ]) {
-      if (Number.isFinite(current[key])) labels.push(label + ' ' + number.format(current[key]) + unit);
-    }
-    readings.replaceChildren(...labels.map(label => {
-      const span = document.createElement('span');
-      span.textContent = label;
-      return span;
-    }));
-    if (current.time) readings.title = (korean ? '서울 기준 ' : 'Seoul time ') + current.time.replace('T', ' ');
-    weatherSource.hidden = false;
-  }).catch(() => {
-    if (!panel.isConnected) return;
-    readings.textContent = korean ? '날씨를 불러올 수 없습니다' : 'Weather unavailable';
-  });
 }
