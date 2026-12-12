@@ -401,12 +401,27 @@ function fileRow(k,folder=false){
 }
 function browse(view,path,sec){
  if(view==='rounds'){browseRevisions(sec.revisions);return}
- let items=view==='docs'?sec.docs:view==='gallery'?sec.pictures:sec.files;
- items=[...items].sort(natural);
+ const isFiles=view==='files',prefix=path?path+'/':'';
+ const items=(view==='docs'?sec.docs:view==='gallery'?sec.pictures:sec.files)
+  .filter(file=>!prefix||file.startsWith(prefix)).sort(natural);
+ const folders=new Set(),directFolders=new Set();
+ if(isFiles){
+  for(const file of items){
+   let dir=dirName(file);
+   while(dir&&dir!==path&&!folders.has(dir)){
+    folders.add(dir);
+    if(dirName(dir)===path)directFolders.add(dir);
+    dir=dirName(dir);
+   }
+  }
+ }
+ const sortedFolders=[...folders].sort(natural);
+ const visibleFolders=[...directFolders].sort(natural);
+ const immediate=isFiles?[...visibleFolders,...items.filter(file=>dirName(file)===path)]:[];
  const crumbs=path?'<div class="crumb"><a href="'+h('files')+'">/</a> '+path.split('/').map((s,i)=>'<a href="'+h('files',path.split('/').slice(0,i+1).join('/'))+'">'+esc(s)+'</a>').join(' / ')+'</div>':'';
  const limit=view==='gallery'?18:50;
- const searchView=sequence, headings=titles.get(project.id);
- const matches=makeSearch(items,k=>k+' '+(headings?.[k]||fileName(k)),()=>searchView===sequence);
+ const searchView=sequence;
+ const matches=makeSearch(isFiles?[...sortedFolders,...items]:items,k=>k+' '+(folders.has(k)?fileName(k):titleOf(k)),()=>searchView===sequence);
  const titlesByView={
   rounds:[t('차수별 기록','Revision history'),t('차수 문서 검색','Search revisions')],
   docs:[t('모든 문서','All documents'),t('문서 제목 · 경로 검색','Search document titles and paths')],
@@ -414,22 +429,29 @@ function browse(view,path,sec){
   files:[t('파일 탐색','Browse files'),t('이름 · 폴더 검색','Search files and folders')]
  };
  const [heading,placeholder]=titlesByView[view];
- $('#content').innerHTML='<div class="reader-section-head"><h2>'+heading+'</h2></div><div class="reader-browse-toolbar">'+searchBox(placeholder)+'<span class="count" id="count" role="status" aria-live="polite"></span></div>'+crumbs+'<div id="collection"></div><nav class="controls" id="paging" aria-label="'+t('검색 결과 페이지','Search result pages')+'"></nav>';
- let page=0;
+ $('#content').innerHTML='<div class="reader-section-head"><h2>'+heading+'</h2></div><div class="reader-browse-toolbar">'+searchBox(placeholder)+'<span class="count" id="count" role="status" aria-live="polite"></span></div>'+crumbs+'<div id="collection" tabindex="-1"></div><nav class="controls" id="paging" aria-label="'+t('검색 결과 페이지','Search result pages')+'"></nav>';
+ const input=$('#search');
+ const saved=params();
+ input.value=saved.q||'';
+ $('#clear-search').hidden=!input.value;
+ let page=Math.max(0,Math.floor(Number(saved.page)||1)-1);
  const show=()=>{
-  const query=$('#search').value.trim().toLowerCase(),prefix=path?path+'/':'';
-  let found=prefix?matches(query).filter(k=>k.startsWith(prefix)):matches(query);
-  const dirs=new Set();
-  if(!query&&view==='files'){
-   const direct=found.filter(k=>{const rest=k.slice(prefix.length);if(!rest.includes('/'))return true;dirs.add(prefix+rest.split('/')[0]);return false});
-   found=[...dirs,...direct];
-  }
+  const query=input.value.trim();
+  const found=!query&&isFiles?immediate:matches(query);
+  const pages=Math.max(1,Math.ceil(found.length/limit));
+  page=Math.min(page,pages-1);
   const slice=found.slice(page*limit,(page+1)*limit);
   $('#count').textContent=number(found.length)+t('개',' items');
   $('#collection').className=view==='gallery'?'gallery':'';
-  $('#collection').innerHTML=slice.map(k=>view==='gallery'?'<a href="'+h('doc',k)+'"><img loading="lazy" alt="'+esc(fileName(k))+'" src="'+esc(imageURL(k))+'">'+esc(fileName(k))+'</a>':fileRow(k,dirs.has(k))).join('')||stateCard(t('일치하는 항목이 없습니다','No items match'),t('검색어나 폴더를 바꿔 보세요.','Try a different search term or folder.'));
-  $('#paging').innerHTML=found.length>limit?'<button id="prev" '+(!page?'disabled':'')+'>'+t('이전','Previous')+'</button><span>'+(page+1)+' / '+Math.ceil(found.length/limit)+'</span><button id="next" '+((page+1)*limit>=found.length?'disabled':'')+'>'+t('다음','Next')+'</button>':'';
-  for(const [id,d] of [['prev',-1],['next',1]])if($('#'+id))$('#'+id).onclick=()=>{page+=d;show();$('#search').scrollIntoView()};
+  $('#collection').innerHTML=slice.map(k=>view==='gallery'?'<a href="'+h('doc',k)+'"><img loading="lazy" alt="'+esc(fileName(k))+'" src="'+esc(imageURL(k))+'">'+esc(fileName(k))+'</a>':fileRow(k,folders.has(k))).join('')||stateCard(t('일치하는 항목이 없습니다','No items match'),t('검색어나 폴더를 바꿔 보세요.','Try a different search term or folder.'));
+  $('#paging').innerHTML=pages>1?'<button id="prev" '+(!page?'disabled':'')+'>'+t('이전','Previous')+'</button><span aria-live="polite">'+(page+1)+' / '+pages+'</span><button id="next" '+(page+1>=pages?'disabled':'')+'>'+t('다음','Next')+'</button>':'';
+  for(const [id,d] of [['prev',-1],['next',1]])if($('#'+id))$('#'+id).onclick=()=>{
+   page+=d;show();
+   $('#collection').focus({preventScroll:true});
+   input.scrollIntoView({block:'nearest'});
+  };
+  const destination=h(view,path,{q:query,page:page?page+1:''});
+  if(destination!==location.hash)history.replaceState(history.state,'',destination);
  };
  attachSearch(()=>{page=0;show()});show();
 }
@@ -1123,11 +1145,17 @@ function browseRevisions(groups){
   return item.badge+' '+item.paths.map(path=>titleOf(path)+' '+path).join(' ');
  },()=>searchView===sequence);
  $('#content').innerHTML='<section class="reader-revisions full"><div class="reader-section-head"><h2>'+t('차수별 기록','Revision history')+'</h2></div><div class="reader-browse-toolbar">'+searchBox(t('차수 · 문서 이름 검색','Search revisions and documents'))+'<span id="count" class="count" role="status"></span></div><ol class="revision-summary" id="revision-results"></ol></section>';
+ const input=$('#search');
+ input.value=params().q||'';
+ $('#clear-search').hidden=!input.value;
  const show=()=>{
-  const found=match($('#search').value.trim().toLowerCase()).map(key=>byKey.get(key));
+  const query=input.value.trim();
+  const found=match(query).map(key=>byKey.get(key));
   $('#count').textContent=number(found.length)+t('개 묶음',' groups');
   $('#revision-results').innerHTML=found.map(item=>revisionOutline(item,true)).join('')||
    '<li class="revision-empty">'+esc(t('일치하는 차수가 없습니다.','No revisions match.'))+'</li>';
+  const destination=h('rounds','',{q:query});
+  if(destination!==location.hash)history.replaceState(history.state,'',destination);
  };
  attachSearch(show);show();
 }

@@ -4,6 +4,7 @@ let searchEngine = null;
 let searchOwner = null;
 let searchLoad = null;
 const searchEncoding = new TextEncoder();
+const normalizedSearchText = value => value.normalize('NFC').toLowerCase();
 
 // Download only after a browser search is used; the original path also serves first input.
 function prepareSearchEngine() {
@@ -28,7 +29,7 @@ function makeSearch(rows, label, isCurrent = () => true) {
   let queued = false;
   let preparing = false;
   function loadIndex() {
-    texts ??= rows.map(row => label(row).toLowerCase());
+    texts ??= rows.map(row => normalizedSearchText(label(row)));
     const chunks = texts.map(value => searchEncoding.encode(value));
     const size = chunks.reduce((sum, bytes) => sum + bytes.length, 0);
     if (!searchEngine.setup(size, rows.length)) return false;
@@ -59,11 +60,13 @@ function makeSearch(rows, label, isCurrent = () => true) {
     preparing = true;
     prepareSearchEngine().then(() => { preparing = false; prepare(); });
   }
-  return function search(query) {
-    if (!query) return rows;
-    const fallback = () => rows.filter((row, index) =>
-      (texts ? texts[index] : label(row).toLowerCase()).includes(query)
-    );
+  return function search(value) {
+    if (!value) return rows;
+    const query = normalizedSearchText(value);
+    const fallback = () => {
+      texts ??= rows.map(row => normalizedSearchText(label(row)));
+      return rows.filter((_, index) => texts[index].includes(query));
+    };
     // Preserve the JavaScript definition for unmatched UTF-16 surrogates.
     if (/[\ud800-\udfff]/u.test(query) || rows.length > 80_000) return fallback();
     if (!searchEngine) {
