@@ -92,7 +92,7 @@ function revisionTranslation(file,english){
 function header(){
  const state=params(),p=state.project;
  const nav=privateMode?'':[['',t('프로젝트','Projects')],['papers',t('논문','Publications')],['profile',t('소개','About')]];
- $('header').innerHTML='<div class="wrap"><a class="brand" href="#">'+(disk.logo?'<img src="'+disk.logo+'" alt="">':'<picture><source media="(prefers-reduced-motion: reduce)" srcset="logo-static.svg?v=163"><img src="logo.svg?v=163" alt=""></picture>')+'Kwak Yunsuk</a>'+
+ $('header').innerHTML='<div class="wrap"><a class="brand" href="#">'+(disk.logo?'<img src="'+disk.logo+'" alt="">':'<picture><source media="(prefers-reduced-motion: reduce)" srcset="logo-static.svg?v=163b"><img src="logo.svg?v=163b" alt=""></picture>')+'Kwak Yunsuk</a>'+
  (privateMode?'':'<nav class="nav">'+nav.map(([k,title])=>'<a class="'+((k==='papers'?state.view==='papers':k==='profile'?p==='PUVKID'&&state.view!=='papers':p!=='PUVKID')?'is':'')+'" href="'+(k?link('PUVKID',k==='profile'?'doc':'papers'):'#')+'">'+title+'</a>').join('')+'</nav>')+
  '<div class="actions"><button class="lang" id="language">'+t('EN','한국어')+'</button><button id="theme" aria-label="'+t('테마 변경','Change theme')+'">'+icon(calcTheme()==='dark'?'sun':'moon')+'</button><a class="btn" href="'+(privateMode?repoURL(disk.project.id):'https://github.com/PUVKID')+'" aria-label="GitHub"><span class="gittext">GitHub</span>'+icon('ext',16)+'</a></div></div>';
  $('#theme').onclick=()=>{const next=calcTheme()==='dark'?'light':'dark';localStorage.setItem('ky-theme',next);document.documentElement.dataset.theme=next;header();$('#theme').focus({preventScroll:true});if($('#plot'))$('#metric').dispatchEvent(new Event('change'))};
@@ -120,10 +120,10 @@ function coverURL(p){
 }
 function portfolioIntro(){
  if(privateMode)return '';
- return '<section class="wave-intro" aria-labelledby="portfolio-title">'+
- '<div class="wave-copy"><h1 id="portfolio-title">Computer Vision<br><span>&amp;</span> Software</h1>'+
- '<p>'+t('컴퓨터 비전 연구자 곽윤석입니다.<br>실험 결과와 소프트웨어 개발 과정을 기록합니다.','I’m Kwak Yunsuk, a computer vision researcher.<br>I share experiments and the software I build.')+'</p></div>'+
- '<picture aria-hidden="true" class="wave-art"><source media="(prefers-reduced-motion: reduce)" srcset="work/spectrum-static.svg"><img src="work/spectrum.svg" alt="" width="880" height="330"></picture></section>';
+ return '<section class="cover162" aria-labelledby="portfolio-title">'+
+ '<div class="cover-intro"><div class="cover-copy"><h1 id="portfolio-title">'+t('연구와 작업','Research & work')+'</h1>'+
+ '<p>'+t('컴퓨터 비전 연구, 소프트웨어, 게임.','Computer vision, software, and games.')+'</p></div></div>'+
+ '<picture aria-hidden="true" class="wave-art"><source media="(prefers-reduced-motion: reduce)" srcset="work/spectrum-static.svg?v=163b"><img src="work/spectrum.svg?v=163b" alt="" width="880" height="330"></picture></section>';
 }
 function projectRow(p){
  const category=groupNames()[p.g];
