@@ -36,8 +36,8 @@ function mountFlipDot(cover) {
   canvas.style.cssText = 'display:block;width:100%;height:100%';
   const symbols = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
   const hues = {
-    dark: ['#b29dff', '#a7c0ff', '#8ad3ff', '#75e2eb', '#7af4cf'],
-    light: ['#5543ad', '#395aab', '#1b638e', '#087582', '#08755f'],
+    dark: ['#e3caff', '#ccd9ff', '#b6eaff', '#a1f5ff', '#9dffda'],
+    light: ['#42219d', '#243a8e', '#00466f', '#00565e', '#005b46'],
   };
   const cities = [
     ['SEOUL', 'Asia/Seoul'], ['LONDON', 'Europe/London'], ['NEW YORK', 'America/New_York'],
@@ -102,7 +102,7 @@ function mountFlipDot(cover) {
 
   function drawBoard(colors, sequence, theme) {
     const background = theme === 'dark' ? '#ffffff' : '#000000';
-    ctx.font = '900 22px Consolas, monospace';
+    ctx.font = '700 20px Consolas, monospace';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     // Paint each coordinate once. Its brightness determines whether it belongs to the readout.
@@ -110,9 +110,20 @@ function mountFlipDot(cover) {
       for (let col = 0; col < columnCount; col++) {
         const index = row * columnCount + col;
         const edge = Math.min(1, (col + 2) / 6, (columnCount - col + 1) / 6);
-        ctx.globalAlpha = foreground[index] ? 1 : edge * (.41 + .035 * ((col * 3 + row * 5) % 5));
-        ctx.fillStyle = foreground[index] ? colors[tone(col)] : background;
-        ctx.fillText(symbolAt(index, sequence), 8 + col * 18, 10 + row * 18);
+        const foregroundCell = foreground[index];
+        const letter = symbolAt(index, sequence);
+        const x = 8 + col * 18;
+        const y = 10 + row * 18;
+        ctx.globalAlpha = foregroundCell ? 1 : edge * (.32 + .025 * ((col * 3 + row * 5) % 5));
+        ctx.fillStyle = foregroundCell ? colors[tone(col)] : background;
+        if (foregroundCell) {
+          ctx.font = '900 23px Consolas, monospace';
+          ctx.strokeStyle = ctx.fillStyle;
+          ctx.lineWidth = theme === 'dark' ? .75 : 1;
+          ctx.strokeText(letter, x, y);
+        }
+        ctx.fillText(letter, x, y);
+        if (foregroundCell) ctx.font = '700 20px Consolas, monospace';
       }
     }
 

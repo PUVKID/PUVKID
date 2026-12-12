@@ -126,7 +126,8 @@ function portfolioIntro(projects){
  });
  const timing=stops.length?'linear('+[...stops,'1 100%'].join(',')+')':'linear';
  return '<section class="cover162" aria-labelledby="portfolio-title">'+
- '<div class="flip-hero"><div class="flip-intro" lang="en"><h1 id="portfolio-title">PUVKID</h1>'+
+ '<h1 id="portfolio-title" class="sr-only">'+t('프로젝트','Projects')+'</h1>'+
+ '<div class="flip-hero"><div class="flip-intro" lang="en">'+
  '<div class="flip-intro-window" aria-hidden="true"><div class="flip-intro-track" style="--project-count:'+projects.length+';--project-easing:'+timing+'">'+
  [...projects,...projects.slice(0,1)].map(project=>'<p>'+esc(project.title[1])+'</p>').join('')+
  '</div></div></div>'+
@@ -570,7 +571,7 @@ document.addEventListener('keydown',event=>{
 });
 window.addEventListener('resize',()=>{if($('#plot'))$('#metric').dispatchEvent(new Event('change'))});
 async function start(){
- catalog=privateMode?[disk.project]:await getJSON('catalog.json?v=167');
+ catalog=privateMode?[disk.project]:await getJSON('catalog.json?v=176');
  await render();
 }
 function loadPortfolio(){

@@ -139,14 +139,14 @@ main:has(.cover162){max-width:1220px;margin-top:0}
  width:min(calc(100vw - 3.5rem),1440px);
 }
 .flip-intro{min-width:0;padding:24px 0}
-.flip-intro h1{margin:0 0 8px;color:var(--ink);font-size:clamp(42px,6vw,88px);letter-spacing:-.07em;line-height:1}
-.flip-intro-window{--project-row:4.25rem;height:var(--project-row);overflow:hidden;mask-image:linear-gradient(transparent,#000 15%,#000 85%,transparent)}
+.flip-intro-window{--project-row:10.6rem;height:var(--project-row);overflow:hidden;mask-image:linear-gradient(transparent,#000 7%,#000 93%,transparent)}
 .flip-intro-track{
  animation:flip-intro-rise calc(var(--project-count) * 2.25s) var(--project-easing,linear) infinite;
 }
 .flip-intro-track p{
  margin:0;padding-right:clamp(8px,3vw,35px);height:var(--project-row);display:flex;align-items:center;
- font-size:clamp(16px,1.9vw,24px);line-height:1.18;color:var(--muted);text-wrap:balance;
+ font-size:clamp(19px,3.4vw,47px);font-weight:720;letter-spacing:-.055em;line-height:1.08;
+ color:var(--ink);text-wrap:balance;
 }
 @keyframes flip-intro-rise{
  to{transform:translateY(calc(-100% + var(--project-row)))}
@@ -171,7 +171,8 @@ main:has(.cover162){max-width:1220px;margin-top:0}
 .level-numeral canvas{display:block;width:100%;height:100%}
 @media(max-width:670px){
  .flip-hero{grid-template-columns:minmax(0,1fr);width:100%}
- .flip-intro{padding:12px 0 0}
+ .flip-intro{padding:0}
+ .flip-intro-window{--project-row:5.9rem}
  .flip-levels{gap:4px}
 }
 @media(prefers-reduced-motion:reduce){
