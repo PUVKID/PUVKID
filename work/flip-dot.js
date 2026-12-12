@@ -48,9 +48,12 @@ function mountFlipDot(cover) {
     }),
   }));
   const columnCount = 49;
-  const rowCount = 18;
+  const rowCount = 15;
+  const cityColumnCount = columnCount * 2 - 1;
+  const cityRowCount = 7;
   const digitColumns = [4, 10, 18, 24, 32, 38];
   const foreground = new Uint8Array(columnCount * rowCount);
+  const cityForeground = new Uint8Array(cityColumnCount * cityRowCount);
 
   const levels = [...cover.querySelectorAll('.level-numeral')].map(element => {
     const digit = Number(element.textContent);
@@ -70,33 +73,34 @@ function mountFlipDot(cover) {
   let lastTheme;
   let frame = 0;
 
-  function stamp(pattern, left, top) {
+  function stamp(pattern, grid, stride, left, top) {
     for (let cell = 0; cell < pattern.length; cell++) {
       if (pattern[cell] === '1') {
-        foreground[(top + Math.floor(cell / 5)) * columnCount + left + cell % 5] = 1;
+        grid[(top + Math.floor(cell / 5)) * stride + left + cell % 5] = 1;
       }
     }
   }
 
   function updateTime(now, elapsed) {
     foreground.fill(0);
+    cityForeground.fill(0);
     city = cities[Math.floor(elapsed / 8) % cities.length];
     const time = city.format.format(now).replaceAll(':', '');
     for (const [index, digit] of [...time].entries()) {
-      stamp(flipDotDigits[digit], digitColumns[index], 2);
+      stamp(flipDotDigits[digit], foreground, columnCount, digitColumns[index], 4);
     }
     for (const separator of [16, 30]) {
-      for (const row of [4, 6]) foreground[row * columnCount + separator] = 1;
+      for (const row of [6, 8]) foreground[row * columnCount + separator] = 1;
     }
     const cityWidth = [...city.name].reduce((width, letter) => width + (letter === ' ' ? 3 : 6), -1);
-    let left = Math.floor((columnCount - cityWidth) / 2);
+    let left = Math.floor((cityColumnCount - cityWidth) / 2);
     for (const letter of city.name) {
-      if (letter !== ' ') stamp(flipDotLetters[letter], left, 11);
+      if (letter !== ' ') stamp(flipDotLetters[letter], cityForeground, cityColumnCount, left, 0);
       left += letter === ' ' ? 3 : 6;
     }
   }
 
-  function drawBoard(colors, sequence) {
+  function drawBoard(colors, sequence, theme) {
     ctx.font = '900 22px Consolas, monospace';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
@@ -105,9 +109,28 @@ function mountFlipDot(cover) {
       for (let col = 0; col < columnCount; col++) {
         const index = row * columnCount + col;
         const edge = Math.min(1, (col + 2) / 6, (columnCount - col + 1) / 6);
-        ctx.globalAlpha = foreground[index] ? 1 : edge * (.035 + .018 * ((col * 3 + row * 5) % 5));
+        ctx.globalAlpha = foreground[index] ? 1 : edge * (.095 + .029 * ((col * 3 + row * 5) % 5));
         ctx.fillStyle = colors[tone(col)];
-        ctx.fillText(symbolAt(index, sequence), 8 + col * 18, 12 + row * 18);
+        ctx.fillText(symbolAt(index, sequence), 8 + col * 18, 10 + row * 18);
+      }
+    }
+
+    // Use the lower fifth for the city, with cells at half the clock pitch.
+    ctx.font = '900 11px Consolas, monospace';
+    ctx.strokeStyle = '#27384d';
+    ctx.lineWidth = 2.6;
+    for (let row = 0; row < cityRowCount; row++) {
+      for (let col = 0; col < cityColumnCount; col++) {
+        const index = row * cityColumnCount + col;
+        const cityCell = cityForeground[index];
+        const x = 8 + col * 9;
+        const y = 271 + row * 9;
+        const letter = symbolAt(index + foreground.length, sequence);
+        const edge = Math.min(1, (col + 3) / 11, (cityColumnCount - col + 2) / 11);
+        ctx.globalAlpha = cityCell ? 1 : edge * (.06 + .025 * ((col + row * 2) % 5));
+        ctx.fillStyle = cityCell ? '#ffffff' : colors[tone(Math.floor(col / 2))];
+        if (cityCell && theme === 'light') ctx.strokeText(letter, x, y);
+        ctx.fillText(letter, x, y);
       }
     }
   }
@@ -144,7 +167,7 @@ function mountFlipDot(cover) {
     ctx.setTransform(width / 880, 0, 0, height / 330, 0, 0);
     ctx.globalAlpha = 1;
     ctx.clearRect(0, 0, 880, 330);
-    drawBoard(colors, sequence);
+    drawBoard(colors, sequence, theme);
 
     for (const {digit, canvas, context} of levels) {
       context.globalAlpha = 1;
