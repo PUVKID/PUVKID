@@ -625,6 +625,15 @@ function markdown(text,file,container){
 const englishDocument=file=>/^en\/|\.en\.md$/i.test(file);
 const backgroundRevision=group=>group.order<=-4||/^(?:CHANGELOG|docs\/(?:REVISION_INDEX|VERSIONS))\.md$/i.test(group.key);
 const revisionLabel=group=>group.badge||titleOf(group.paths[0]);
+const revisionSeries=group=>{
+ const key=group.key;
+ const parts=key.split('/');
+ const folder=parts.findIndex(part=>/^(?:\d+차|v?\d+\.\d+\.\d+)$/.test(part));
+ if(folder>=0)return parts.slice(0,folder).join('/')+'/';
+ const named=key.match(/^(.*?)(?:\d+차|\d+)\.md$/i);
+ return named?.[1]??null;
+};
+
 const levelFragment=/^(?:LEVEL|레벨)\s+([1-5])\b/i;
 
 let readerFactsRequest;
@@ -639,14 +648,14 @@ function readerGuide(container,file,level,seq){
  const facts=()=>readerFactsRequest??=getJSON('work/reader-facts.json?v=194').catch(()=>({}));
  const notesFor=(notes,path)=>lang&&!englishDocument(path)?reviewedEnglishRevisions[projectId]?.[path]:notes[projectId]?.[path];
  const context=el('section');context.className='reader-journey';
- const tableFor=(groups,current='')=>{
+ const tableFor=(groups,current='',selectedLevel=level)=>{
     const markup='<div class="journey-scroll" role="region" aria-label="'+t('차수와 근거','Revisions and evidence')+'" tabindex="0"><table><thead><tr><th scope="col">'+t('차수','Revision')+'</th><th scope="col">'+t('변경과 확인','Change and evidence')+'</th></tr></thead><tbody>'+
      groups.map(group=>{
       const path=group.paths[0],badge=revisionLabel(group).replace(/(\d+)\s+조\s+건/g,'$1조건'),heading=titleOf(path).replace(/(\d+)\s+조\s+건/g,'$1조건');
       const plain=/^(?:readme|차수설명|상세설명|개요)(?:\.md)?$/i.test(heading);
       const source=lang&&!englishDocument(path)?' <small>'+t('한국어 원문','Korean source')+'</small>':'';
       const active=group.key===current;
-      return '<tr'+(active?' class="journey-current"':'')+'><th scope="row"><a href="'+h('doc',path,{level})+'"'+(active?' aria-current="step"':'')+'>'+esc(badge)+'</a>'+source+'</th><td>'+
+      return '<tr'+(active?' class="journey-current"':'')+'><th scope="row"><a href="'+h('doc',path,{level:selectedLevel})+'"'+(active?' aria-current="step"':'')+'>'+esc(badge)+'</a>'+source+'</th><td>'+
        (!plain&&heading!==badge?'<strong>'+esc(heading)+'</strong>':'')+'<div data-source-note="'+esc(path)+'"></div></td></tr>';
      }).join('')+'</tbody></table></div>';
     const sub=el('div',markup);
@@ -689,7 +698,7 @@ function readerGuide(container,file,level,seq){
      for(const entry of translation)summary.append(el('p',esc(entry)));
      context.append(summary);
     }
-    const activeLevel=level>=1&&level<=5?level:0;
+    let activeLevel=level>=1&&level<=5?level:0;
     const steps=[...article.querySelectorAll('h2,h3,h4,details>summary')].filter(heading=>levelFragment.test(heading.textContent.trim()));
     const qualifying=new Map();
     for(const heading of steps){
@@ -706,7 +715,15 @@ function readerGuide(container,file,level,seq){
       const [en,ko]=readingLevels[i-1],button=el('button',esc(t(ko,en)));
       button.type='button';
       button.onclick=()=>{
+       activeLevel=i;
        for(const other of levels.querySelectorAll('button'))other.setAttribute('aria-pressed',String(other===button));
+       const route=new URL(location.href),query=new URLSearchParams(route.hash.slice(1));
+       query.set('level',String(i));query.delete('anchor');route.hash=query.toString();
+       history.replaceState(history.state,'',route);
+       for(const a of container.querySelectorAll('.journey-pager a,.journey-selected,.journey-scroll a')){
+        const href=new URLSearchParams(a.hash.slice(1));
+        href.set('level',String(i));href.delete('anchor');a.hash=href.toString();
+       }
        jump(heading);
       };
       button.setAttribute('aria-pressed',String(activeLevel===i));
@@ -722,7 +739,12 @@ function readerGuide(container,file,level,seq){
       context.append(hint);
      }
     }
-    const previous=all[selected-1],next=all[selected+1];
+    const scope=revisionSeries(active);
+    const scoped=scope===null?[]:all.filter(entry=>revisionSeries(entry)===scope);
+    const siblings=scoped.length>1?scoped:all;
+    const currentIndex=siblings.indexOf(active);
+    const previous=siblings.slice(0,currentIndex).reverse().find(entry=>entry.order!==active.order||!active.order);
+    const next=siblings.slice(currentIndex+1).find(entry=>entry.order!==active.order||!active.order);
     const pager=el('nav');pager.className='journey-pager';pager.setAttribute('aria-label',t('이전·다음 차수','Previous and next revisions'));
     const make=(entry,ko,en)=>entry?'<a href="'+h('doc',entry.paths[0],{level:activeLevel})+'"><small>'+t(ko,en)+'</small><strong>'+esc(revisionLabel(entry))+'</strong></a>':'<span></span>';
     pager.innerHTML=make(previous,'이전 차수','Previous revision')+make(next,'다음 차수','Next revision');
@@ -736,8 +758,9 @@ function readerGuide(container,file,level,seq){
      back.href=h('level','',{level:activeLevel});back.className='textlink journey-selected';context.append(back);
     }
     const series=el('details');series.className='journey-series';
-    series.innerHTML='<summary>'+t('전체 차수와 근거','All revisions and evidence')+' <small>'+number(all.length)+'</small></summary>';
-    series.addEventListener('toggle',()=>{if(series.open&&!series.querySelector('table'))series.append(tableFor(all,active.key));});
+    const shortSeries=siblings!==all;
+    series.innerHTML='<summary>'+(shortSeries?t('같은 실험·개발 흐름의 차수','Revisions in this series'):t('전체 차수와 근거','All revisions and evidence'))+' <small>'+number(siblings.length)+'</small></summary>';
+    series.addEventListener('toggle',()=>{if(series.open&&!series.querySelector('table'))series.append(tableFor(siblings,active.key,activeLevel));});
     context.append(series);
  }
  const wrapper=article.closest('.reader-document');
