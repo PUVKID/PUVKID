@@ -12,17 +12,17 @@ const flipDotDigits = [
 ].map(pattern => pattern.replaceAll(' ', ''));
 
 const flipDotCompactDigits = [
-  '0110 1001 1001 1001 1001 1001 0110',
-  '0010 0110 0010 0010 0010 0010 0111',
-  '0110 1001 0001 0010 0100 1000 1111',
-  '1110 0001 0001 0110 0001 0001 1110',
-  '0010 0110 1010 1010 1111 0010 0010',
-  '1111 1000 1000 1110 0001 0001 1110',
-  '0111 1000 1000 1110 1001 1001 0110',
-  '1111 0001 0010 0010 0100 0100 0100',
-  '0110 1001 1001 0110 1001 1001 0110',
-  '0110 1001 1001 0111 0001 0001 1110',
-].map(pattern=>pattern.replaceAll(' ',''));
+  '111 101 101 101 111',
+  '010 110 010 010 111',
+  '111 001 111 100 111',
+  '111 001 111 001 111',
+  '101 101 111 001 001',
+  '111 100 111 001 111',
+  '111 100 111 101 111',
+  '111 001 010 010 010',
+  '111 101 111 101 111',
+  '111 101 111 001 111',
+].map(pattern => pattern.replaceAll(' ', ''));
 
 function mountFlipDot(cover) {
   if (!cover) return;
@@ -59,7 +59,7 @@ function mountFlipDot(cover) {
   const rowCount = 15;
   const cityColumnCount = (columnCount - 1) * 3 + 1;
   const cityRowCount = 11;
-  const digitColumns = [4, 10, 18, 24, 32, 38];
+  const digitColumns = [10, 14, 21, 25, 32, 36];
   const foreground = new Uint8Array(columnCount * rowCount);
   const cityForeground = new Uint8Array(cityColumnCount * cityRowCount);
   const neighbors = new Uint8Array(foreground.length);
@@ -88,22 +88,14 @@ function mountFlipDot(cover) {
   let timer = 0;
   let lastContent = '';
 
-  function stamp(pattern, grid, stride, left, top) {
-    for (let cell = 0; cell < pattern.length; cell++) {
-      if (pattern[cell] === '1') {
-        grid[(top + Math.floor(cell / 5)) * stride + left + cell % 5] = 1;
-      }
-    }
-  }
-
-  function rasterize(text, grid, columns, rows, top, height) {
+  function rasterize(text, grid, columns, rows, top, height, maxColumns=columns) {
     const scale = 4;
     sample.width = columns * scale;
     sample.height = height * scale;
     sampleContext.textBaseline = 'middle';
     sampleContext.textAlign = 'center';
-    sampleContext.font = '900 ' + (height - .5) * scale + 'px Arial, "Segoe UI Emoji", sans-serif';
-    sampleContext.fillText(text, sample.width / 2, sample.height * .53, (columns - 3) * scale);
+    sampleContext.font = '400 ' + (height - .5) * scale + 'px Galmuri, "Segoe UI Emoji", sans-serif';
+    sampleContext.fillText(text, sample.width / 2, sample.height * .53, (maxColumns - 3) * scale);
     const pixels = sampleContext.getImageData(0, 0, sample.width, sample.height).data;
     for (let y = 0; y < Math.min(height, rows - top); y++) {
       for (let x = 0; x < columns; x++) {
@@ -139,33 +131,33 @@ function mountFlipDot(cover) {
     lastContent = key;
     foreground.fill(0);
     cityForeground.fill(0);
+    const stampSmallDigit=(character,left)=>{
+      const pattern = flipDotCompactDigits[Number(character)];
+      for (const [cell,bit] of [...pattern].entries()) {
+        if(bit==='1')foreground[(5+Math.floor(cell/3))*columnCount+left+cell%3]=1;
+      }
+    };
     if (kind === 'time') {
       const digits = time.replaceAll(':', '');
-      for (const [index, digit] of [...digits].entries()) {
-        stamp(flipDotDigits[digit], foreground, columnCount, digitColumns[index], 4);
-      }
-      for (const separator of [16, 30]) {
+      for (const [index, digit] of [...digits].entries()) stampSmallDigit(digit,digitColumns[index]);
+      for (const separator of [18, 29]) {
         for (const row of [6, 8]) foreground[row * columnCount + separator] = 1;
       }
     } else if (kind === 'date') {
-      const dateWidth = [...value].reduce((width,char)=>width+(char==='/'?4:5),-1);
+      const dateWidth = value.length * 4 - 1;
       let column = Math.floor((columnCount-dateWidth)/2);
       for (const character of value) {
         if (character === '/') {
-          for (let row = 0; row < 7; row++) {
-            foreground[(4 + row) * columnCount + column + (2-Math.floor(row/3))] = 1;
+          for (let row = 0; row < 5; row++) {
+            foreground[(5 + row) * columnCount + column + (2-Math.floor(row/2))] = 1;
           }
-          column += 4;
         } else {
-          const pattern = flipDotCompactDigits[Number(character)];
-          for (const [cell,bit] of [...pattern].entries()) {
-            if (bit==='1')foreground[(4+Math.floor(cell/4))*columnCount+column+cell%4]=1;
-          }
-          column += 5;
+          stampSmallDigit(character,column);
         }
+        column += 4;
       }
     } else {
-      rasterize(value, foreground, columnCount, rowCount, 2, 12);
+      rasterize(value, foreground, columnCount, rowCount, 4, 8, 36);
     }
     rasterize(caption, cityForeground, cityColumnCount, cityRowCount, 0, cityRowCount);
     softenNeighbors(foreground, neighbors, columnCount);
@@ -214,10 +206,8 @@ function mountFlipDot(cover) {
         ctx.globalAlpha = foregroundCell ? 1 : edge * cell.opacity * (neighbors[index] ? .22 : .87);
         ctx.fillStyle = foregroundCell ? colors[tone(col)] : background;
         if (foregroundCell) {
-          ctx.font = '900 22px Consolas, monospace';
-          ctx.strokeStyle = ctx.fillStyle;
-          ctx.lineWidth = 1.15;
-          ctx.strokeText(letter, x, y);
+          ctx.font = '400 17px Galmuri, monospace';
+
         }
         ctx.fillText(letter, x, y);
         if (foregroundCell) ctx.font = '700 20px Consolas, monospace';
@@ -227,7 +217,7 @@ function mountFlipDot(cover) {
     // Use the lower fifth for the city, with cells at half the clock pitch.
     ctx.font = '900 7px Consolas, monospace';
     ctx.strokeStyle = '#27384d';
-    ctx.lineWidth = 1.7;
+    ctx.lineWidth = .85;
     for (let row = 0; row < cityRowCount; row++) {
       for (let col = 0; col < cityColumnCount; col++) {
         const index = row * cityColumnCount + col;
@@ -239,8 +229,12 @@ function mountFlipDot(cover) {
         const edge = Math.min(1, (col + 3) / 11, (cityColumnCount - col + 2) / 11);
         ctx.globalAlpha = cityCell ? 1 : edge * cell.opacity * (captionNeighbors[index] ? .12 : .62);
         ctx.fillStyle = cityCell ? '#ffffff' : background;
-        if (cityCell && theme === 'light') ctx.strokeText(letter, x, y);
-        ctx.fillText(letter, x, y);
+        if (cityCell) {
+          ctx.font = '400 6px Galmuri, monospace';
+          if (theme === 'light') ctx.strokeText(letter,x,y);
+        }
+        ctx.fillText(letter,x,y);
+        if (cityCell)ctx.font = '900 7px Consolas, monospace';
       }
     }
   }
@@ -277,7 +271,7 @@ function mountFlipDot(cover) {
     for (const {digit, canvas, context} of levels) {
       context.globalAlpha = 1;
       context.clearRect(0, 0, canvas.width, canvas.height);
-      context.font = '900 22px Consolas, monospace';
+      context.font = '400 19px Galmuri, monospace';
       context.textAlign = 'center';
       context.textBaseline = 'middle';
       context.fillStyle = colors[digit - 1];
@@ -324,6 +318,12 @@ function mountFlipDot(cover) {
   image.style.display = 'none';
   stage.appendChild(canvas);
   motion.addEventListener('change', refresh);
+  document.fonts.load('400 17px Galmuri').then(()=>{
+    if(!stage.isConnected)return;
+    lastContent='';
+    lastTheme=undefined;
+    refresh();
+  }).catch(()=>{});
   size.observe(stage);
   theme.observe(document.documentElement, {attributeFilter:['data-theme']});
   lifecycle.observe(stage.closest('main'), {childList:true});

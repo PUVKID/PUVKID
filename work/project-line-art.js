@@ -16,7 +16,7 @@ function renderProjectLineArt(id) {
  if (!story) return '';
  const [model,labels] = story;
  const nodes = [[66,'image'],[250,'compute'],[434,'output']].map(([x,icon],index)=>
-  '<g class="diagram-node" transform="translate('+x+' 75)" style="--step:'+index+'"><circle class="diagram-halo" r="20"/><circle r="15"/>'+diagramIcons[icon]+'</g>').join('');
+  '<g class="diagram-node" transform="translate('+x+' 75)" style="--step:'+index+'"><circle class="diagram-halo" r="20"/><g class="diagram-icon"><circle r="15"/>'+diagramIcons[icon]+'</g></g>').join('');
  return '<figure class="project-line-art project-process"><svg aria-hidden="true" viewBox="0 18 500 118" fill="none">'+projectDiagrams[model]+nodes+'</svg><figcaption>'+
   labels.map(([ko,en],index)=>'<span><small>'+['01','02','03'][index]+'</small>'+esc(t(ko,en))+'</span>').join('')+'</figcaption></figure>';
 }

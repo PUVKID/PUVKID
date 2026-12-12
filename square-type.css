@@ -1,0 +1,23 @@
+@font-face{
+ font-family:Galmuri;src:url(vendor/Galmuri11.woff2) format("woff2");font-weight:400;font-display:swap;
+}
+@font-face{
+ font-family:Galmuri;src:url(vendor/Galmuri11-Bold.woff2) format("woff2");font-weight:700;font-display:swap;
+}
+:root{--square-type:Galmuri,"Malgun Gothic",sans-serif}
+body{font-family:var(--square-type);font-synthesis:none;letter-spacing:0;line-height:1.65}
+button,input,select,textarea,.doc td.num,pre,code,kbd,samp,small,
+html[lang=en] .hero-intro h1,
+.cover162 :is(.seoul-source,.level-numeral,.level-numeral:lang(ko)),
+.reader-interface :is(.story-index,.story-stage,.story-flow span,.project-process figcaption small,.reader-level-choices small,.revision-summary>li>a>small){
+ font-family:var(--square-type);
+}
+.cover162 .flip-intro-track p{font-family:Studio,"Malgun Gothic",sans-serif}
+.cover162 .flip-levels strong,
+.reader-interface :is(.project-process figcaption,.reader-level-choices span,.story-excerpt,.story-metrics dt,.revision-summary>li>a>strong,.doc-toolbar .crumb),
+footer{font-weight:400;letter-spacing:0}
+.reader-interface .title h1{letter-spacing:-.032em}
+.reader-interface .doc{line-height:1.74}
+.reader-interface .doc :is(p,li,td){font-weight:400;letter-spacing:0}
+.reader-interface .story-flow strong{font-weight:400}
+.reader-interface .story-metrics dd{letter-spacing:-.018em}
