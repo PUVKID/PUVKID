@@ -1,8 +1,5 @@
 # 2026-10-30 프로필 구성 정정 변경 기록
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
-
 **기준 원격 커밋**: `d23f40a903c9a53f2138637e6178bbf7ef5c6092`
 
 날짜별 추가 프로젝트 9개 목록을 제거하고, 기존 주제별 HTML 카드 구조의 데스크톱 영역에 Codex Orbit 카드 1개만 추가했습니다.
@@ -20,7 +17,6 @@
 [실제 변경 파일과 전후 해시](publication-changes-20261030-001.md)
 
 </div>
-
 
 이 기록 묶음 자체의 신규 파일은 `docs/PUBLICATION_CHANGELOG_20261030.md` 및 위 목록 페이지입니다.
 

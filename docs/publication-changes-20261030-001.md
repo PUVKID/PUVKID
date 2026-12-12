@@ -1,8 +1,5 @@
 # **프로필 실제 변경 파일**
 
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
-
 **상태:** 수정
 
 **파일:** `CHANGELOG.md`
@@ -22,4 +19,3 @@
 **이후 SHA-256:** 1f95ba55bbe4b0519901d047bbfb399c6e734c4749cac2615f68689664c11516
 
 **크기:** 11784
-

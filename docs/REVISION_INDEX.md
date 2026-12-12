@@ -1,7 +1,6 @@
 <!-- ky-reader:start -->
-<p align="center"><a href="../README.md"><img src="../assets/ky/mark.svg" alt="Home" width="24"/></a> &nbsp; <a href="REVISION_INDEX.md">한국어</a> &nbsp; · &nbsp; <a href="../en/README.md">English overview</a> &nbsp; · &nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=PUVKID&amp;view=doc&amp;file=docs%2FREVISION_INDEX.md"><strong>웹에서 보기 ↗</strong></a></p>
-<p align="center"><a href="%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A81.md"><img src="../assets/ky/l1.svg" alt="Level 1 · Beginner" width="16%"/></a> <a href="%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A82.md"><img src="../assets/ky/l2.svg" alt="Level 2 · Explorer" width="16%"/></a> <a href="%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A83.md"><img src="../assets/ky/l3.svg" alt="Level 3 · Practitioner" width="16%"/></a> <a href="%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A84.md"><img src="../assets/ky/l4.svg" alt="Level 4 · Advanced" width="16%"/></a> <a href="%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A85.md"><img src="../assets/ky/l5.svg" alt="Level 5 · Expert" width="16%"/></a></p>
-<p align="center"><img src="../assets/ky/rule.svg" alt="" width="560"/></p>
+<p><a href="../README.md">프로젝트</a> &nbsp;·&nbsp; <a href="REVISION_INDEX.md">한국어</a> &nbsp;·&nbsp; <a href="../en/README.md">English overview</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=PUVKID&amp;view=doc&amp;file=docs%2FREVISION_INDEX.md">웹에서 보기 ↗</a></p>
+<p><a href="%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A81.md">LEVEL 1</a> &nbsp;·&nbsp; <a href="%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A82.md">LEVEL 2</a> &nbsp;·&nbsp; <a href="%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A83.md">LEVEL 3</a> &nbsp;·&nbsp; <a href="%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A84.md">LEVEL 4</a> &nbsp;·&nbsp; <a href="%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A85.md">LEVEL 5</a></p>
 <!-- ky-reader:end -->
 
 <a name="️-프로젝트-탐색"></a>
@@ -12,12 +11,9 @@
 
 읽기 수준 선택 · [LEVEL 1 - Beginner](%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A81.md) · [LEVEL 2 - Explorer](%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A82.md) · [LEVEL 3 - Practitioner](%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A83.md) · [LEVEL 4 - Advanced](%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A84.md) · [LEVEL 5 - Expert](%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A85.md)
 
-
 | 둘러보기 | 이미지 | 소개 | 프로젝트 |
 | :---: | :---: | :---: | :---: |
 | **프로필** | [단단지 배너](../assets) | [소개](../README.md) | [주제별 프로젝트](REVISION_INDEX.md) |
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 컴퓨터 비전
 
@@ -63,9 +59,6 @@
 
 **차수별 문서:** [전체 차수](https://github.com/PUVKID/Camera-Module-Gap-Detection-Project/blob/main/docs/REVISION_INDEX.md)
 
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 비전·언어 연결
 
 ### [Drawing Analysis Project](https://github.com/PUVKID/Drawing-Analysis-Project)
@@ -80,9 +73,6 @@
 
 **차수별 문서:** [전체 차수](https://github.com/PUVKID/Art-Therapy-Dialogue-Project/blob/main/docs/REVISION_INDEX.md)
 
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 자연어 처리
 
 ### [Pokémon Brand Analysis Project](https://github.com/PUVKID/Pokemon-Brand-Analysis-Project)
@@ -90,9 +80,6 @@
 **주요 내용:** 리뷰·콘텐츠의 분류와 감성 분석
 
 **차수별 문서:** [전체 차수](https://github.com/PUVKID/Pokemon-Brand-Analysis-Project/blob/main/docs/REVISION_INDEX.md)
-
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 추천 시스템
 
@@ -108,9 +95,6 @@
 
 **차수별 문서:** [전체 차수](https://github.com/PUVKID/Rating-Aware-Recommendation-Project/blob/main/docs/REVISION_INDEX.md)
 
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 시계열 예측·모의운용
 
 ### [Upbit Paper Trading Project](https://github.com/PUVKID/Upbit-Paper-Trading-Project)
@@ -125,9 +109,6 @@
 
 **차수별 문서:** [전체 차수](https://github.com/PUVKID/ETF-Project/blob/main/3차/docs/REVISION_INDEX.md)
 
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 임베디드·IoT
 
 ### [Indoor Air Monitor Project](https://github.com/PUVKID/Indoor-Air-Monitor-Project)
@@ -135,9 +116,6 @@
 **주요 내용:** Arduino 공기질 측정과 Python CSV 기록
 
 **차수별 문서:** [전체 차수](https://github.com/PUVKID/Indoor-Air-Monitor-Project/blob/main/docs/REVISION_INDEX.md)
-
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 데스크톱 소프트웨어
 
@@ -153,9 +131,6 @@
 
 **차수별 문서:** [전체 차수](https://github.com/PUVKID/Codex-Orbit/blob/main/docs/REVISION_INDEX.md)
 
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## Android 자동화
 
 ### [PXE Project](https://github.com/PUVKID/PXE-Touch-Macro-Project)
@@ -164,9 +139,6 @@
 
 **차수별 문서:** [전체 차수](https://github.com/PUVKID/PXE-Touch-Macro-Project/blob/main/docs/REVISION_INDEX.md)
 
-
-<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 게임 프로그래밍
 
 ### [Hole It Project](https://github.com/PUVKID/Hole-It-Game-Project)
@@ -174,7 +146,6 @@
 **주요 내용:** 물체를 흡수하며 성장하는 게임
 
 **차수별 문서:** [전체 차수](https://github.com/PUVKID/Hole-It-Game-Project/blob/main/docs/REVISION_INDEX.md)
-
 
 | 차수 | 자료 | 설명 | 직전 비교 |
 | :---: | :---: | :---: | :---: |

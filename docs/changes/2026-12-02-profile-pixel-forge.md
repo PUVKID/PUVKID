@@ -1,8 +1,5 @@
 # Pixel Forge
 
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
-
 | 요소 | 의미 |
 | :---: | :--- |
 | **직선 코드 괄호** | 소프트웨어 개발을 표현하는 두 개의 굵은 각진 면 |

@@ -7,7 +7,7 @@
 GitHub Actions checks public repository heads, root README files and root revision folders.
 
 | Project | Observed commit | Root revisions | README |
-|---|---|---|---|
+| :--- | :--- | :--- | :--- |
 | [ADHD-Play-Therapy-Project](https://github.com/PUVKID/ADHD-Play-Therapy-Project) | [388e722](https://github.com/PUVKID/ADHD-Play-Therapy-Project/commit/388e72225d0e94b3d4f81b30ac8fe2110d913d8c) | — | Present |
 | [Art-Therapy-Dialogue-Project](https://github.com/PUVKID/Art-Therapy-Dialogue-Project) | [20f0cd1](https://github.com/PUVKID/Art-Therapy-Dialogue-Project/commit/20f0cd1e5274d88f68e8c732d54a8fc624920deb) | 4차 | Present |
 | [AstryxThemeEngine](https://github.com/PUVKID/AstryxThemeEngine) | [6d17c40](https://github.com/PUVKID/AstryxThemeEngine/commit/6d17c4037c4b45e812b807507fc89108429e91d3) | 1차 | Present |
@@ -32,7 +32,7 @@ GitHub Actions checks public repository heads, root README files and root revisi
 | [SafeWalk-Object-Detection-Project](https://github.com/PUVKID/SafeWalk-Object-Detection-Project) | [9218904](https://github.com/PUVKID/SafeWalk-Object-Detection-Project/commit/9218904add1f2b804c6842b82857e3c0b2724fea) | — | Present |
 | [Upbit-Paper-Trading-Project](https://github.com/PUVKID/Upbit-Paper-Trading-Project) | [860c793](https://github.com/PUVKID/Upbit-Paper-Trading-Project/commit/860c793646ad011d5d9be4397a37b4a7802dc333) | 3차, 4차, 5차, 6차, 7차, 8차, 9차, 10차, 11차, 12차, 13차 | Present |
 
-**This is an automated metadata check, not a code-test or research-performance result.**
+This is an automated metadata check, not a code-test or research-performance result.
 
 Only root revision folders are listed; nested research rounds are not exhaustively inspected.
 

@@ -1,8 +1,5 @@
 # 프로필 심벌·연락처 전체 비교
 
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
-
 **Baseline**: `be70b11ef754ba2fbffefb1f76b0eed0b355c521`. 이 비교 파일 자체는 제외합니다.
 
 ~~~~~diff

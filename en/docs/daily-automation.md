@@ -3,7 +3,7 @@
 [한국어](../../docs/자동게시.md) · **English**
 
 | Setting | Value |
-|---|---|
+| :--- | :--- |
 | Execution | GitHub-hosted Linux runner |
 | Primary schedule | **09:00 Asia/Seoul**, every day |
 | Retry schedule | 10:00 Asia/Seoul; skips days already recorded |
@@ -16,17 +16,17 @@ The saved program observes public repositories and writes a dated record. Your P
 ## Reading Levels
 
 | Level | What happens |
-|---|---|
+| :--- | :--- |
 | **LEVEL 1 - Beginner** | A program checks the public projects each day and records what it sees. |
 | **LEVEL 2 - Explorer** | Public repository list → default-branch commit → immutable root tree → Korean/English tables and JSON. |
 | **LEVEL 3 - Practitioner** | Open Actions → `Daily project status` → Run workflow for a manual run. An existing valid daily record prevents another publication that day. |
-| **LEVEL 4 - Advanced** | Python standard library and GitHub REST only. All observations finish before report writes. API failures, truncated trees and non-public results stop publication. Root revision folders are listed; nested rounds are not exhaustively inspected. |
+| **LEVEL 4 - Advanced** | Python standard library and GitHub REST only.<br>All observations finish before report writes. API failures, truncated trees and non-public results stop publication. Root revision folders are listed; nested rounds are not exhaustively inspected. |
 | **LEVEL 5 - Expert** | The test job is read-only; only the publishing job has `contents: write`. Checkout is SHA-pinned. The ephemeral `GITHUB_TOKEN` supplies access. Runs are serialized; ordinary push rejects concurrent remote changes rather than overwriting them. |
 
 ## Scope and Operation
 
 | Check | Limit |
-|---|---|
+| :--- | :--- |
 | Active owned public repositories | Forks, archived/disabled repositories and the profile repository are excluded |
 | Actual default-branch commit and root README/revision folders | No assertion of code correctness, test success or research performance |
 | Daily observation | No private repositories, local documents, manuscripts or credentials are uploaded |

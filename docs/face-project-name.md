@@ -1,7 +1,7 @@
 # Face Recognition Benchmark Project
 
 | 구분 / Item | 변경 / Change |
-|---|---|
+| :--- | :--- |
 | 이름 / Name | Face CT Transfer Project → Face Recognition Benchmark Project |
 | 완료 범위 / Completed scope | 얼굴 모델의 LFW 평가 / Face-model LFW evaluation |
 | 구분 / Boundary | 중단된 이전 AdaFace CT 실험과 새 모델의 CT 준비를 완료 결과와 구분 / Stopped earlier AdaFace CT experiments and new-model CT preparation remain distinct |

@@ -1,8 +1,5 @@
 # 전체 변경 / Full comparison
 
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
-
 Baseline `5ddc03b78b9b52b6b19e9576b7c5daccac326bb0`. Join raw parts in order; SHA-256 `b8469e3bb0cc80f7093fee07e757ec0e46a1789c291cc4131224144b2aa99868`. This generated index and its parts are excluded from their own diff.
 
 | Part | Bytes | SHA-256 |

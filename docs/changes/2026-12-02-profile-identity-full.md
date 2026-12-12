@@ -1,8 +1,5 @@
 # 프로필 로고·명함 전체 비교
 
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
-
 **Baseline**: `f9329f5fc3f32175dddc00cc1406f0ace3e38d1e`. 이 비교 파일 자체는 제외합니다.
 
 ~~~~~diff

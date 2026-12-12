@@ -1,8 +1,5 @@
 # See and Build
 
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
-
 | 요소 | 의미 |
 | :---: | :--- |
 | **열린 눈 형태** | 이미지를 관찰하고 분석하는 컴퓨터 비전 |

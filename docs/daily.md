@@ -7,7 +7,7 @@
 GitHub Actions에서 공개 저장소의 최신 커밋·루트 README·차수 폴더를 확인합니다.
 
 | 프로젝트 | 확인한 커밋 | 루트 차수 | README |
-|---|---|---|---|
+| :--- | :--- | :--- | :--- |
 | [ADHD-Play-Therapy-Project](https://github.com/PUVKID/ADHD-Play-Therapy-Project) | [388e722](https://github.com/PUVKID/ADHD-Play-Therapy-Project/commit/388e72225d0e94b3d4f81b30ac8fe2110d913d8c) | — | 있음 |
 | [Art-Therapy-Dialogue-Project](https://github.com/PUVKID/Art-Therapy-Dialogue-Project) | [20f0cd1](https://github.com/PUVKID/Art-Therapy-Dialogue-Project/commit/20f0cd1e5274d88f68e8c732d54a8fc624920deb) | 4차 | 있음 |
 | [AstryxThemeEngine](https://github.com/PUVKID/AstryxThemeEngine) | [6d17c40](https://github.com/PUVKID/AstryxThemeEngine/commit/6d17c4037c4b45e812b807507fc89108429e91d3) | 1차 | 있음 |

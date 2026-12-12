@@ -1,20 +1,13 @@
 # 변경 기록
 
-<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
-
 ## 2026-10-28 · 소개와 연구 자료 정리
 
 - **단단지와 친구들 월페이퍼를 프로필 상단에 복원했습니다.**
-
-<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 2026-10-30
 
 - **개발 도구·연구 환경·학습 해설의 프로젝트별 저장소 링크를 추가했습니다.**
 - **기존 소개와 프로젝트 링크는 보존했습니다.**
-
-
-<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 2026-10-30 프로필 구성 정정
 

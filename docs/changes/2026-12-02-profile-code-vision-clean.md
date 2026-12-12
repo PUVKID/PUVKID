@@ -1,8 +1,5 @@
 # Code / Vision
 
-<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
-
-
 두 개의 **코드 괄호** 안에 하나의 **이미지 픽셀**을 배치했습니다.
 소프트웨어를 만들고 영상을 연구하는 일을 간결한 직선으로 표현합니다.
 
