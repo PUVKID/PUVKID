@@ -231,10 +231,10 @@ function showShell(view,sections){
 }
 const catColors=['#108d80','#59b68b','#d9a341','#dc7857','#6389ab','#978ca8'];
 const readingLevels=[
- ['Beginner','입문자','무엇을 만들었는지','Purpose and outcome'],
- ['Explorer','초급자','작동 흐름','How it works'],
- ['Practitioner','중급자','실행과 결과 확인','Run and inspect'],
- ['Advanced','고급자','구현과 설계 근거','Implementation and design'],
+ ['Beginner','입문','무엇을 만들었는지','Purpose and outcome'],
+ ['Explorer','초급','작동 흐름','How it works'],
+ ['Practitioner','중급','실행과 결과 확인','Run and inspect'],
+ ['Advanced','고급','구현과 설계 근거','Implementation and design'],
  ['Expert','전문가','실험 근거와 한계','Evidence and limitations'],
 ];
 function readingSteps(){

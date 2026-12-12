@@ -347,3 +347,8 @@ main:has(.reader-interface){max-width:1320px}
 .reader-interface .reader-round-chart .controls{display:flex;flex-wrap:wrap;gap:10px 14px}
 .reader-interface .reader-round-chart .controls>.row{flex-wrap:wrap}
 .reader-interface .reader-round-chart .readout{font-variant-numeric:tabular-nums}
+
+.reader-interface .reader-start .reader-level-choices a:lang(ko) :is(small,strong){
+ font:650 clamp(.875rem,1.52vw,1.13rem)/1.1 Studio,"Malgun Gothic",sans-serif;
+ letter-spacing:-.015em;color:inherit;
+}

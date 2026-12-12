@@ -193,10 +193,8 @@ main:has(.cover162){max-width:1220px;margin-top:0}
 .flip-levels .level-numeral{font:800 clamp(27px,4vw,50px)/1 Consolas,monospace;color:var(--accent)}
 .flip-levels .level-numeral:lang(ko){font-family:Consolas,monospace}
 
-/* Korean reading-level labels are text, separate from the animated numerals. */
-.flip-levels a:lang(ko) small{
- font:550 .75rem/1.2 Studio,"Malgun Gothic",sans-serif;letter-spacing:0;
-}
-.flip-levels a:lang(ko) strong{
- font:650 clamp(.75rem,1.55vw,.94rem)/1.2 Studio,"Malgun Gothic",sans-serif;letter-spacing:-.015em;
+/* Match the caption to the stage name on Korean reading-level cards. */
+.flip-levels a:lang(ko) :is(small,strong){
+ font:650 clamp(.75rem,1.55vw,.94rem)/1.2 Studio,"Malgun Gothic",sans-serif;
+ letter-spacing:-.015em;color:inherit;
 }
