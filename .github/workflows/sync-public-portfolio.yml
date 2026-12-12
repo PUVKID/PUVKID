@@ -1,0 +1,115 @@
+name: Sync public projects to Pages
+on:
+  workflow_run:
+    workflows:
+      - Publish reviewed daily queue
+    types: [completed]
+    branches: [main]
+  schedule:
+    - cron: '25 * * * *'
+  workflow_dispatch:
+    inputs:
+      force_build:
+        description: Request a Pages build even with no index changes
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: public-portfolio-index
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: main
+          path: controller
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: gh-pages
+          fetch-depth: 2
+          path: site
+      - name: Test and build the Rust indexer
+        working-directory: controller/scripts/portfolio-index
+        run: |
+          rustup toolchain install 1.85.1 --profile minimal
+          rustc +1.85.1 --version
+          cargo +1.85.1 test --locked
+          cargo +1.85.1 build --release --locked
+      - name: Update the public index
+        run: |
+          python3 controller/scripts/fetch_public_portfolio_trees.py site trees
+          controller/scripts/portfolio-index/target/release/portfolio-index site trees
+      - name: Push only generated index data
+        working-directory: site
+        id: index
+        run: |
+          git diff --check
+          if git diff --quiet; then
+            echo "Public index is current."
+          else
+            git diff --name-only -z | python3 -c 'import re,sys; files=sys.stdin.buffer.read().split(b"\0"); assert all(not f or f==b"catalog.json" or re.fullmatch(rb"data/[A-Za-z0-9_.-]+(?:\.titles)?\.json",f) for f in files)'
+            git add -u -- catalog.json data
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'Sync portfolio with published project files'
+            git push origin HEAD:gh-pages
+          fi
+          echo "head=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - name: Request the Pages build and verify the published catalog
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED: ${{ steps.index.outputs.head }}
+          FORCE_BUILD: ${{ inputs.force_build }}
+        run: |
+          latest="$(gh api "/repos/$GITHUB_REPOSITORY/pages/builds/latest")"
+          if [ "$FORCE_BUILD" = true ] || ! jq -e --arg commit "$EXPECTED" '.commit == $commit and (.status == "built" or .status == "building" or .status == "queued")' <<< "$latest" >/dev/null; then
+            gh api --method POST "/repos/$GITHUB_REPOSITORY/pages/builds" --jq .status
+          fi
+          verify_index() {
+            python3 - "$EXPECTED" <<'PYTHON'
+          import concurrent.futures, re, subprocess, sys
+          from pathlib import Path
+          from urllib.request import Request, urlopen
+
+          expected = sys.argv[1]
+          recent = subprocess.check_output(["git", "-C", "site", "diff-tree", "--no-commit-id", "--name-only", "-r", expected], text=True)
+          paths = {"catalog.json"}
+          paths.update(p for p in recent.splitlines() if re.fullmatch(r"data/[A-Za-z0-9_.-]+(?:\.titles)?\.json", p))
+
+          def verify(path):
+              request = Request(f"https://puvkid.github.io/PUVKID/{path}?commit={expected}", headers={"Cache-Control": "no-cache"})
+              with urlopen(request, timeout=12) as response:
+                  return response.read() == (Path("site") / path).read_bytes()
+
+          with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
+              if not all(pool.map(verify, sorted(paths))):
+                  sys.exit("Published index bytes do not match the build")
+          PYTHON
+          }
+          for _ in {1..45}; do
+            latest="$(gh api "/repos/$GITHUB_REPOSITORY/pages/builds/latest")"
+            status="$(jq -r --arg commit "$EXPECTED" 'if .commit == $commit then .status else "pending" end' <<< "$latest")"
+            if [ "$status" = "errored" ]; then
+              echo "Pages build failed for $EXPECTED" >&2
+              exit 1
+            fi
+            if [ "$status" = "built" ] && verify_index; then
+              echo "Pages serves the catalog from $EXPECTED"
+              exit 0
+            fi
+            sleep 8
+          done
+          echo "Pages did not serve the expected catalog for $EXPECTED" >&2
+          exit 1
