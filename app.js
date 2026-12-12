@@ -92,9 +92,31 @@ const groupNames=()=>[t('컴퓨터 비전','Computer vision'),t('AI · 추천','
 function stateCard(title,description,kind='empty'){
  return '<div class="state-card state-'+kind+'" role="'+(kind==='error'?'alert':'status')+'"><span class="state-icon">'+icon(kind==='empty'?'search':kind==='error'?'ext':'history',21)+'</span><div><strong>'+esc(title)+'</strong><p>'+esc(description)+'</p></div></div>';
 }
+function selectedWork(all){
+ const software=all.find(p=>p.id==='FlipRing-File-Converter-Project');
+ const game=all.find(p=>p.id==='Hole-It-Game-Project');
+ if(!software||!game)return '';
+ return `<section class="work-hero" aria-labelledby="portfolio-title">
+   <div class="hero-intro">
+    <h1 id="portfolio-title">${t('곽윤석의 프로젝트','Kwak Yunsuk’s projects')}</h1>
+    <p>${t('영상 분석을 연구하고, 직접 쓰고 싶은 도구와 게임을 만듭니다.','I research image analysis and build tools and games I want to use.')}</p>
+    <a class="hero-cta" href="#projects-title" id="browse-work">${t('프로젝트 둘러보기','Explore projects')}${icon('arrow',17)}</a>
+   </div>
+   <div class="showcase" aria-label="${t('대표 프로젝트','Featured projects')}">
+    <a class="showcase-link showcase-wide" href="${link(software.id)}">
+     <span class="showcase-image"><img height="764" width="1080" alt="" src="work/flipring.webp" fetchpriority="high"></span>
+     <span class="showcase-label"><span><strong>FlipRing</strong><small>${t('파일 변환 · PDF 편집','File conversion · PDF editing')}</small></span>${icon('arrow',17)}</span>
+    </a>
+    <a class="showcase-link showcase-game" href="${link(game.id)}">
+     <span class="showcase-image"><img height="640" width="360" alt="" src="work/hole-it.webp"></span>
+     <span class="showcase-label"><span><strong>Hole It</strong><small>${t('Unity 게임','Unity game')}</small></span>${icon('arrow',17)}</span>
+    </a>
+   </div>
+  </section>`;
+}
 function projectRow(p){
  const category=groupNames()[p.g];
- return '<a class="entry" href="'+link(p.id)+'"><strong>'+esc(label(p))+'</strong><p class="desc">'+esc(p.intro[lang])+'</p><small>'+esc(category)+'</small><span class="go" aria-hidden="true">'+icon('arrow',16)+'</span></a>';
+ return '<a class="entry" href="'+link(p.id)+'"><small class="project-category" data-category="'+p.g+'">'+esc(category)+'</small><strong>'+esc(label(p))+'</strong><p class="desc">'+esc(p.intro[lang])+'</p><span class="go" aria-hidden="true">'+icon('arrow',16)+'</span></a>';
 }
 function home(){
  project=null;index={};document.title='Kwak Yunsuk · Portfolio';
@@ -102,7 +124,15 @@ function home(){
  const groups=[t('전체','All'),...groupNames()];
  const searchView=sequence;
  const matches=makeSearch(all,p=>[p.id,...p.title,...p.intro,...p.tags].join(' '),()=>searchView===sequence);
- root.innerHTML='<section class="project-index" aria-labelledby="projects-title"><div class="project-heading"><div class="project-title"><h1 id="projects-title">'+t('프로젝트','Projects')+'</h1><span class="count" id="count" role="status"></span></div>'+searchBox(t('프로젝트 · 기술 검색','Search projects and technologies'))+'</div><div class="project-filters"><div class="filters" role="group" aria-label="'+t('프로젝트 분야','Project categories')+'">'+groups.map((name,i)=>'<button type="button" data-group="'+i+'" aria-pressed="'+(i===0)+'">'+esc(name)+'</button>').join('')+'</div></div><div id="results" class="list project-grid"></div></section>';
+ const feature=selectedWork(all);
+ const title=feature?'<h2 id="projects-title">'+t('프로젝트','Projects')+'</h2>':'<h1 id="projects-title">'+t('프로젝트','Projects')+'</h1>';
+ root.innerHTML=feature+'<section class="project-index" aria-labelledby="projects-title"><div class="project-heading"><div class="project-title">'+title+'<span class="count" id="count" role="status"></span></div>'+searchBox(t('프로젝트 · 기술 검색','Search projects and technologies'))+'</div><div class="project-filters"><div class="filters" role="group" aria-label="'+t('프로젝트 분야','Project categories')+'">'+groups.map((name,i)=>'<button type="button" data-group="'+i+'" aria-pressed="'+(i===0)+'">'+esc(name)+'</button>').join('')+'</div></div><div id="results" class="list project-grid"></div></section>';
+ const browseButton=$('#browse-work');
+ if(browseButton)browseButton.addEventListener('click',event=>{
+  event.preventDefault();
+  $('#search').focus({preventScroll:true});
+  $('.project-index').scrollIntoView();
+ });
  let group=0;
  function show(){
   const q=$('#search').value.trim().toLowerCase();
@@ -114,7 +144,6 @@ function home(){
  document.querySelectorAll('[data-group]').forEach(b=>b.onclick=()=>{group=+b.dataset.group;document.querySelectorAll('[data-group]').forEach(item=>item.setAttribute('aria-pressed',item===b));show()});
  show();
 }
-
 
 function levelPath(k){
  const ko=['docs/읽기안내/레벨'+k+'.md','docs/levels/level-'+k+'.md'];
