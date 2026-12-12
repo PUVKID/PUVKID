@@ -11,8 +11,9 @@ const flipDotDigits = [
   '01110 11011 11011 01111 00011 00011 01110',
 ].map(pattern => pattern.replaceAll(' ', ''));
 
-function mountFlipDot(stage) {
-  if (!stage) return;
+function mountFlipDot(cover) {
+  if (!cover) return;
+  const stage = cover.querySelector('.wave-art');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const image = stage.querySelector('img');
   const canvas = document.createElement('canvas');
@@ -37,23 +38,23 @@ function mountFlipDot(stage) {
     }),
   }));
   const columns = [78, 200, 347, 469, 616, 738];
-  const TAU = Math.PI * 2;
-  const flow = Array.from({length: 125}, (_, i) => ({
-    angle: i * 2.399963,
-    phase: i / 125,
-    speed: .19 + (i % 6) * .018,
-    symbol: symbols[i % symbols.length],
-  }));
+
+  const levels = [...cover.querySelectorAll('.level-numeral')].map(element => {
+    const digit = Number(element.textContent);
+    const canvas = document.createElement('canvas');
+    canvas.width = 120;
+    canvas.height = 140;
+    const context = canvas.getContext('2d');
+    element.replaceChildren(canvas);
+    return {digit, canvas, context};
+  });
   const tone = x => Math.min(4, Math.max(0, Math.floor(x / 176)));
-  const clamp = x => Math.max(0, Math.min(1, x));
   let firstFrame;
   let lastSecond;
   let lastMosaic;
   let lastPaint = -Infinity;
   let city;
-  let previous = '';
   let current = '';
-  let flipAt = 0;
   let frame = 0;
 
   function drawBackdrop(phase, theme) {
@@ -72,7 +73,8 @@ function mountFlipDot(stage) {
         const withinClock = x > 63 && x < 840 && y > 58 && y < 239;
         const edge = Math.min(1, x / 110, (880 - x) / 100, y / 58, (330 - y) / 56);
         const cluster = Math.sin((col + row * .62) * .74 - phase * .38);
-        const advance = cluster > .74 ? phase : 0;
+        const interval = 1 + (col * 3 + row * 5) % 6;
+        const advance = Math.floor((phase + col * 3 + row) / interval);
         backdrop.globalAlpha = edge * (withinClock ? .065 + cluster * .027 : .24 + cluster * .14);
         backdrop.fillStyle = colors[tone(x)];
         backdrop.fillText(symbols[(col * 13 + row * 19 + advance) % symbols.length], x, y);
@@ -100,60 +102,19 @@ function mountFlipDot(stage) {
     if (lastSecond !== second) {
       city = cities[Math.floor(elapsed / 12) % cities.length];
       const digits = city.format.format(now).replaceAll(':', '');
-      previous = current || digits;
       current = digits;
-      flipAt = timestamp;
       lastSecond = second;
     }
 
-    drawBackdrop(Math.floor(elapsed * 6), theme);
+    drawBackdrop(Math.floor(elapsed * 9), theme);
     ctx.drawImage(mosaic, 0, 0);
-    ctx.font = '700 14px Consolas, monospace';
+    ctx.font = '700 20px Consolas, monospace';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    for (const {angle, phase, speed, symbol} of flow) {
-      const depth = 1 - (phase + elapsed * speed) % 1;
-      const turn = angle + depth * 4.7;
-      const x = 440 + Math.cos(turn) * depth * 474;
-      const y = 154 + (Math.sin(turn) * 170 - Math.cos(turn) * 42) * depth;
-      const outsideClock = clamp(Math.max(Math.abs(x - 441) - 375, Math.abs(y - 149) - 92) / 31);
-      ctx.globalAlpha = Math.sin(depth * Math.PI) * (.24 + outsideClock * .76) * depth;
-      if (ctx.globalAlpha < .02) continue;
-      ctx.fillStyle = colors[tone(x)];
-      ctx.fillText(symbol, x, y);
-    }
-
-    ctx.font = '700 20px Consolas, monospace';
+    const sequence = Math.floor(elapsed * 8);
     for (let digit = 0; digit < columns.length; digit++) {
-      const before = flipDotDigits[previous[digit]];
-      const after = flipDotDigits[current[digit]];
       ctx.fillStyle = colors[Math.floor(digit * 5 / 6)];
-      for (let cell = 0; cell < 35; cell++) {
-        if (before[cell] === '0' && after[cell] === '0') continue;
-        const col = cell % 5;
-        const row = Math.floor(cell / 5);
-        const progress = motion.matches || before[cell] === after[cell] ? 1 :
-          clamp((timestamp - flipAt - col * 19 - row * 12) / 190);
-        if ((progress < .5 ? before : after)[cell] === '0') continue;
-        const x = columns[digit] + col * 19;
-        const y = 78 + row * 23;
-        const symbolIndex = digit * 11 + cell * 17 + Number(current[digit]);
-        const glyph = symbols[symbolIndex % symbols.length];
-        const turn = Math.max(.12, Math.abs(Math.cos(progress * Math.PI)));
-        // Join the bright cells into a readable numeral even when the backing grid is busy.
-        ctx.globalAlpha = .23 * turn;
-        ctx.fillRect(x - 9, y - 11 * turn, 18, 22 * turn);
-        ctx.globalAlpha = .9 + turn * .1;
-        if (turn < .99) {
-          ctx.save();
-          ctx.translate(x, y);
-          ctx.scale(1, turn);
-          ctx.fillText(glyph, 0, 0);
-          ctx.restore();
-        } else {
-          ctx.fillText(glyph, x, y);
-        }
-      }
+      drawNumeral(ctx, Number(current[digit]), columns[digit], 61, 19, 22, sequence, digit);
     }
 
     ctx.globalAlpha = 1;
@@ -163,15 +124,45 @@ function mountFlipDot(stage) {
       ctx.fillText('◆', x, 119);
       ctx.fillText('◆', x, 176);
     }
-    ctx.font = '700 20px Consolas, monospace';
-    ctx.fillStyle = theme === 'dark' ? '#c0d2ee' : '#3c5374';
-    ctx.fillText(city.name, 446, 267);
+    ctx.font = 'bold 46px Consolas, monospace';
+    const citySpacing = 31;
+    const cityStart = 448 - (city.name.length - 1) * citySpacing / 2;
+    for (const [i, letter] of [...city.name].entries()) {
+      const x = cityStart + i * citySpacing;
+      ctx.fillStyle = colors[tone(x)];
+      ctx.fillText(letter, x, 272);
+    }
+
+    for (const {digit, canvas, context} of levels) {
+      context.globalAlpha = 1;
+      context.clearRect(0, 0, canvas.width, canvas.height);
+      context.font = 'bold 16px Consolas, monospace';
+      context.textAlign = 'center';
+      context.textBaseline = 'middle';
+      context.fillStyle = colors[digit - 1];
+      drawNumeral(context, digit, 20, 13, 20, 19, sequence, digit);
+    }
+  }
+
+  function drawNumeral(context, digit, left, top, stepX, stepY, phase, salt) {
+    const pattern = flipDotDigits[digit];
+    for (let cell = 0; cell < pattern.length; cell++) {
+      if (pattern[cell] !== '1') continue;
+      const x = left + (cell % 5) * stepX;
+      const y = top + Math.floor(cell / 5) * stepY;
+      const interval = 1 + (cell + salt * 3) % 4;
+      const index = (cell * 17 + salt * 11 + Math.floor((phase + cell) / interval)) % symbols.length;
+      context.globalAlpha = .26;
+      context.fillRect(x - stepX * .5, y - stepY * .5, stepX, stepY);
+      context.globalAlpha = 1;
+      context.fillText(symbols[index], x, y);
+    }
   }
 
   function draw(timestamp) {
     frame = 0;
     if (!stage.isConnected) return;
-    if (timestamp - lastPaint >= 15) {
+    if (timestamp - lastPaint >= 32) {
       paint(timestamp);
       lastPaint = timestamp;
     }

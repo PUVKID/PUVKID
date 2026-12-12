@@ -134,7 +134,7 @@ function portfolioIntro(projects){
  '</div></div></div>'+
  '<div aria-hidden="true" class="wave-art"><img src="work/flip-dot.svg?v=166" alt="" width="880" height="330"></div></div>'+
  '<nav class="flip-levels" aria-label="'+t('읽기 수준','Reading level')+'">'+
- ['Beginner','Explorer','Practitioner','Advanced','Expert'].map((label,i)=>'<a href="'+link('PUVKID','level','',{level:i+1})+'" lang="en"><small>LEVEL '+(i+1)+'</small><strong>'+label+'</strong></a>').join('')+
+ ['Beginner','Explorer','Practitioner','Advanced','Expert'].map((label,i)=>'<a href="'+link('PUVKID','level','',{level:i+1})+'" lang="en" aria-label="LEVEL '+(i+1)+' '+label+'"><small>LEVEL</small><span class="level-numeral" aria-hidden="true">'+(i+1)+'</span><strong>'+label+'</strong></a>').join('')+
  '</nav></section>';
 }
 
@@ -152,7 +152,7 @@ function home(){
  const intro=portfolioIntro(all);
  const title=intro?'<h2 id="projects-title">'+t('프로젝트','Projects')+'</h2>':'<h1 id="projects-title">'+t('프로젝트','Projects')+'</h1>';
  root.innerHTML=intro+'<section class="project-index" aria-labelledby="projects-title"><div class="project-heading"><div class="project-title">'+title+'<span class="count" id="count" role="status"></span></div>'+searchBox(t('프로젝트 · 기술 검색','Search projects and technologies'))+'</div><div class="project-filters"><div class="filters" role="group" aria-label="'+t('프로젝트 분야','Project categories')+'">'+groups.map((name,i)=>'<button type="button" data-group="'+i+'" aria-pressed="'+(i===0)+'">'+esc(name)+'</button>').join('')+'</div></div><div id="results" class="list project-grid"></div></section>';
- mountFlipDot(root.querySelector('.cover162 .wave-art'));
+ mountFlipDot(root.querySelector('.cover162'));
  let group=0;
  function show(){
   const q=$('#search').value.trim().toLowerCase();
