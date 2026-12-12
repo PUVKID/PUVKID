@@ -126,9 +126,7 @@ function portfolioIntro(projects){
  });
  const timing=stops.length?'linear('+[...stops,'1 100%'].join(',')+')':'linear';
  return '<section class="cover162" aria-labelledby="portfolio-title">'+
- '<div class="cover-intro"><div class="cover-copy"><h1 id="portfolio-title">'+t('컴퓨터 비전과 소프트웨어','Computer Vision & Software')+'</h1>'+
- '<p>'+t('영상 분석을 연구하고, 도구와 게임을 만듭니다.','I study image analysis and build tools and games.')+'</p></div></div>'+
- '<div class="flip-hero"><div class="flip-intro" lang="en"><h2>PUVKID</h2>'+
+ '<div class="flip-hero"><div class="flip-intro" lang="en"><h1 id="portfolio-title">PUVKID</h1>'+
  '<div class="flip-intro-window" aria-hidden="true"><div class="flip-intro-track" style="--project-count:'+projects.length+';--project-easing:'+timing+'">'+
  [...projects,...projects.slice(0,1)].map(project=>'<p>'+esc(project.title[1])+'</p>').join('')+
  '</div></div></div>'+
