@@ -309,3 +309,6 @@ main:has(.reader-interface){max-width:1320px}
  0%,60%,100%{transform:scale(.86);opacity:.23}
  33%{transform:scale(1.2);opacity:.87}
 }
+
+.diagram-tracer-glow{fill:var(--ri-accent);opacity:.24}
+.diagram-tracer-dot{fill:var(--ri-active)}

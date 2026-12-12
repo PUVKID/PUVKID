@@ -1,3 +1,4 @@
+@font-face{font-family:Galmuri;src:url(vendor/Galmuri11.woff2) format("woff2");font-weight:400;font-display:swap}
 /* Quiet editorial reading and an optional spatial gallery. */
 :root{
  --bg:#f4f3ef;--pane:#faf9f6;--tile:#faf9f6;--ink:#11151b;--muted:#4d5661;--line:#d4d6d7;

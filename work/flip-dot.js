@@ -41,6 +41,10 @@ function mountFlipDot(cover) {
     timeZone: 'Asia/Seoul', year: '2-digit', month: '2-digit', day: '2-digit',
   });
   const number = new Intl.NumberFormat('en', {maximumFractionDigits: 1});
+  const valueLayer = document.createElement('canvas');
+  valueLayer.width = 880;
+  valueLayer.height = 260;
+  const valueContext = valueLayer.getContext('2d');
   const sample = document.createElement('canvas');
   const sampleContext = sample.getContext('2d', {willReadFrequently: true});
   let weather;
@@ -87,6 +91,8 @@ function mountFlipDot(cover) {
   let frame = 0;
   let timer = 0;
   let lastContent = '';
+  let currentValue = '';
+  let currentKind = '';
 
   function rasterize(text, grid, columns, rows, top, height, maxColumns=columns) {
     const scale = 4;
@@ -129,6 +135,8 @@ function mountFlipDot(cover) {
     const key = value + caption;
     if (key === lastContent) return false;
     lastContent = key;
+    currentValue = value;
+    currentKind = kind;
     foreground.fill(0);
     cityForeground.fill(0);
     const stampSmallDigit=(character,left)=>{
@@ -188,6 +196,37 @@ function mountFlipDot(cover) {
     return cell;
   }
 
+  function drawValueTexture(colors) {
+    const c=valueContext;
+    c.globalCompositeOperation='source-over';
+    c.globalAlpha=1;
+    c.clearRect(0,0,880,260);
+    c.textAlign='center';
+    c.textBaseline='middle';
+    const fontSize=currentKind==='date'?129:153;
+    c.font='400 '+fontSize+'px Galmuri, monospace';
+    const gradient=c.createLinearGradient(100,0,780,0);
+    colors.forEach((color,i)=>gradient.addColorStop(i/(colors.length-1),color));
+    c.fillStyle=gradient;
+    c.fillText(currentValue,440,133,690);
+
+    // Keep the fast matrix texture inside the readable silhouette.
+    c.globalCompositeOperation='destination-out';
+    c.globalAlpha=.26;
+    c.fillStyle='#000';
+    c.font='400 14px Galmuri, monospace';
+    for(let row=3;row<13;row++){
+      for(let col=5;col<44;col++){
+        const cell=cells[row*columnCount+col];
+        c.fillText(symbols[cell.character],8+col*18,10+row*18);
+      }
+    }
+    c.globalAlpha=1;
+    c.globalCompositeOperation='source-over';
+    ctx.globalAlpha=1;
+    ctx.drawImage(valueLayer,0,0);
+  }
+
   function drawBoard(colors, elapsed, theme) {
     const background = theme === 'dark' ? '#ffffff' : '#000000';
     ctx.font = '700 20px Consolas, monospace';
@@ -198,21 +237,17 @@ function mountFlipDot(cover) {
       for (let col = 0; col < columnCount; col++) {
         const index = row * columnCount + col;
         const edge = Math.min(1, (col + 2) / 6, (columnCount - col + 1) / 6);
-        const foregroundCell = foreground[index];
         const cell = randomCell(index,elapsed);
-        const letter = foregroundCell ? readoutSymbols[cell.character % readoutSymbols.length] : symbols[cell.character];
+        const letter = symbols[cell.character];
         const x = 8 + col * 18;
         const y = 10 + row * 18;
-        ctx.globalAlpha = foregroundCell ? 1 : edge * cell.opacity * (neighbors[index] ? .22 : .87);
-        ctx.fillStyle = foregroundCell ? colors[tone(col)] : background;
-        if (foregroundCell) {
-          ctx.font = '400 17px Galmuri, monospace';
-
-        }
-        ctx.fillText(letter, x, y);
-        if (foregroundCell) ctx.font = '700 20px Consolas, monospace';
+        ctx.globalAlpha = edge * cell.opacity * (neighbors[index] ? .22 : .87);
+        ctx.fillStyle = background;
+        ctx.fillText(letter,x,y);
       }
     }
+
+    drawValueTexture(colors);
 
     // Use the lower fifth for the city, with cells at half the clock pitch.
     ctx.font = '900 7px Consolas, monospace';
