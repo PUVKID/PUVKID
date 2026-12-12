@@ -188,3 +188,9 @@ main:has(.cover162){max-width:1220px;margin-top:0}
  .flip-intro-track p:first-child{display:block;min-height:0}
 
 }
+
+/* The current project title is also the homepage's project link. */
+.flip-project-link{display:block;color:inherit;text-decoration:none}
+.flip-project-link:is(:hover,:focus-visible) .flip-intro-track{animation-play-state:paused}
+.flip-project-link:is(:hover,:focus-visible) .flip-intro-track p{color:var(--accent)}
+.flip-project-link:focus-visible{outline:2px solid var(--accent);outline-offset:5px;border-radius:2px}

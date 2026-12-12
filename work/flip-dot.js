@@ -11,7 +11,7 @@ const flipDotDigits = [
   '01110 11011 11011 01111 00011 00011 01110',
 ].map(pattern => pattern.replaceAll(' ', ''));
 
-function mountFlipDot(cover, language) {
+function mountFlipDot(cover) {
   if (!cover) return;
   const stage = cover.querySelector('.wave-art');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -21,11 +21,11 @@ function mountFlipDot(cover, language) {
   if (!ctx) return;
   const details = cover.querySelector('[data-seoul-details]');
   const source = cover.querySelector('.seoul-source');
-  const day = new Intl.DateTimeFormat(language === 'ko' ? 'ko-KR' : 'en-GB', {
+  const day = new Intl.DateTimeFormat('en-GB', {
     timeZone: 'Asia/Seoul', weekday: 'long',
   });
   const seoulDate = new Intl.DateTimeFormat('sv-SE', {
-    timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit',
+    timeZone: 'Asia/Seoul', year: '2-digit', month: '2-digit', day: '2-digit',
   });
   const number = new Intl.NumberFormat('en', {maximumFractionDigits: 1});
   const sample = document.createElement('canvas');
@@ -127,7 +127,8 @@ function mountFlipDot(cover, language) {
         for (const row of [6, 8]) foreground[row * columnCount + separator] = 1;
       }
     } else if (kind === 'date') {
-      let column = 2;
+      const dateWidth = [...value].reduce((width,char)=>width+(char==='/'?3:5),-1);
+      let column = Math.floor((columnCount-dateWidth)/2);
       for (const character of value) {
         if (character === '/') {
           for (let row = 0; row < 7; row++) {

@@ -114,10 +114,6 @@ const groupNames=()=>[t('컴퓨터 비전','Computer vision'),t('AI · 추천','
 function stateCard(title,description,kind='empty'){
  return '<div class="state-card state-'+kind+'" role="'+(kind==='error'?'alert':'status')+'"><span class="state-icon">'+icon(kind==='empty'?'search':kind==='error'?'ext':'history',21)+'</span><div><strong>'+esc(title)+'</strong><p>'+esc(description)+'</p></div></div>';
 }
-const projectCoverImages=new Set(["FlipRing-File-Converter-Project", "Hole-It-Game-Project", "Codex-Orbit", "Lung-CT-Privacy-Project", "PXE-Touch-Macro-Project"]);
-function coverURL(p){
- return !privateMode&&projectCoverImages.has(p.id)?'work/local/'+encodeURIComponent(p.id)+'.webp':'';
-}
 function portfolioIntro(projects){
  if(privateMode)return '';
  const stops=projects.flatMap((_,i)=>{
@@ -128,9 +124,9 @@ function portfolioIntro(projects){
  return '<section class="cover162" aria-labelledby="portfolio-title">'+
  '<h1 id="portfolio-title" class="sr-only">'+t('프로젝트','Projects')+'</h1>'+
  '<div class="flip-hero"><div class="flip-intro" lang="en">'+
- '<div class="flip-intro-window" aria-hidden="true"><div class="flip-intro-track" style="--project-count:'+projects.length+';--project-easing:'+timing+'">'+
- [...projects,...projects.slice(0,1)].map(project=>'<p>'+esc(project.title[1])+'</p>').join('')+
- '</div></div></div>'+
+ '<a class="flip-intro-window flip-project-link" href="'+link(projects[0]?.id)+'" aria-label="'+esc(projects[0]?.title[1])+'"><div class="flip-intro-track" aria-hidden="true" style="--project-count:'+projects.length+';--project-easing:'+timing+'">'+
+ [...projects,...projects.slice(0,1)].map(project=>'<p data-project="'+esc(project.id)+'">'+esc(project.title[1])+'</p>').join('')+
+ '</div></a></div>'+
  '<div class="seoul-panel"><div aria-hidden="true" class="wave-art"><img src="work/flip-dot.svg?v=166" alt="" width="880" height="330"></div>'+
  '<div class="sr-only" data-seoul-details></div>'+
  '<a class="seoul-source" href="https://open-meteo.com/en/license" title="Open-Meteo · CC BY 4.0" aria-label="'+t('날씨 데이터 출처 · Open-Meteo','Weather data source · Open-Meteo')+'" hidden>ⓘ</a></div></div>'+
@@ -153,7 +149,8 @@ function home(){
  const intro=portfolioIntro(all);
  const title=intro?'<h2 id="projects-title">'+t('프로젝트','Projects')+'</h2>':'<h1 id="projects-title">'+t('프로젝트','Projects')+'</h1>';
  root.innerHTML=intro+'<section class="project-index" aria-labelledby="projects-title"><div class="project-heading"><div class="project-title">'+title+'<span class="count" id="count" role="status"></span></div>'+searchBox(t('프로젝트 · 기술 검색','Search projects and technologies'))+'</div><div class="project-filters"><div class="filters" role="group" aria-label="'+t('프로젝트 분야','Project categories')+'">'+groups.map((name,i)=>'<button type="button" data-group="'+i+'" aria-pressed="'+(i===0)+'">'+esc(name)+'</button>').join('')+'</div></div><div id="results" class="list project-grid"></div></section>';
- mountFlipDot(root.querySelector('.cover162'),t('ko','en'));
+ mountFlipDot(root.querySelector('.cover162'));
+ bindProjectLink(root.querySelector('.flip-project-link'));
  let group=0;
  function show(){
   const q=$('#search').value.trim().toLowerCase();
@@ -166,22 +163,60 @@ function home(){
  show();
 }
 
+function bindProjectLink(anchor){
+ if(!anchor)return;
+ const track=anchor.querySelector('.flip-intro-track');
+ const rows=[...track.children];
+ const sync=event=>{
+  const box=anchor.getBoundingClientRect();
+  const center=(box.top+box.bottom)/2;
+  const clicked=event?.target instanceof Element?event.target.closest('[data-project]'):null;
+  const active=clicked||rows.find(row=>{
+   const bounds=row.getBoundingClientRect();
+   return bounds.height&&center>=bounds.top&&center<bounds.bottom;
+  })||rows[0];
+  anchor.href=link(active.dataset.project);
+  anchor.setAttribute('aria-label',active.textContent);
+ };
+ for(const name of ['pointerenter','pointerdown','focus','click','auxclick','contextmenu'])anchor.addEventListener(name,sync);
+ let request=0;
+ let last=0;
+ const advance=now=>{
+  if(!anchor.isConnected)return;
+  if(now-last>90){sync();last=now}
+  request=requestAnimationFrame(advance);
+ };
+ const observer=new IntersectionObserver(entries=>{
+  cancelAnimationFrame(request);
+  if(entries[0]?.isIntersecting&&!matchMedia('(prefers-reduced-motion: reduce)').matches)request=requestAnimationFrame(advance);
+ });
+ const lifecycle=new MutationObserver(()=>{
+  if(anchor.isConnected)return;
+  cancelAnimationFrame(request);
+  observer.disconnect();
+  lifecycle.disconnect();
+ });
+ lifecycle.observe(root,{childList:true});
+ observer.observe(anchor);
+}
+
 function levelPath(k){
  const ko=['docs/읽기안내/레벨'+k+'.md','docs/levels/level-'+k+'.md'];
  const en=['en/docs/levels/level'+k+'.md','en/docs/읽기안내/레벨'+k+'.md','docs/levels/level-'+k+'.en.md'];
  return [...(lang?en:[]),...ko,...en].find(f=>Object.hasOwn(index,f));
 }
+const decorativeArt=(path,alt='')=>/(?:^|[\s/_.-])shuckle(?:[\s/_.-]|$)|단단지|(?:^|\/)assets\/wallpaper\/|assets\/(?:readme|ky)\/(?:hero|banner|cover|header)(?:[._/-]|$)/i.test(safeDecode(path)+' '+alt);
 function sections(){
  const files=Object.keys(index);
  const rev=files.filter(f=>isMD(f)&&/docs\/(?:versions|revisions)\/|(?:^|\/)(?:\d+차|최종|v?\d+\.\d+\.\d+|(?:round|revision)[-_]?\d+|revisions\/\d+)(\/|$)|차수설명|REVISION_INDEX|VERSIONS\.md|CHANGELOG\.md/i.test(f));
- const pictures=files.filter(x=>isPic(x)&&!x.includes('assets/readme/')&&!x.includes('archive/objects/'));
- return {files,rev,pictures,docs:files.filter(isMD)};
+ const pictures=files.filter(x=>isPic(x)&&!x.includes('assets/readme/')&&!x.includes('archive/objects/')&&!decorativeArt(x));
+ return {files,pictures,docs:files.filter(isMD),revisions:groupRevisions(rev)};
 }
 
 function showShell(view,sections){
- const {files,rev,pictures,docs}=sections;
+ const {files,revisions,pictures,docs}=sections;
  const q=params();
- const tabs=[['','grid',t('개요','Overview')],['doc','book',t('문서','Reader')],['rounds','history',t('차수별 기록','Revisions'),rev.length],['docs','file',t('모든 문서','Documents'),docs.length],['files','folder',t('파일 탐색','Files'),files.length],['compare','compare',t('파일 비교','Compare')],['gallery','image',t('이미지','Images'),pictures.length]];
+ const tabs=[['','grid',t('개요','Overview')],['doc','book',t('문서','Reader')],['rounds','history',t('차수별 기록','Revisions'),revisions.length],['docs','file',t('모든 문서','Documents'),docs.length],['files','folder',t('파일 탐색','Files'),files.length],['compare','compare',t('파일 비교','Compare')],['gallery','image',t('이미지','Images'),pictures.length]];
  const archive=project.id==='Lung-CT-Study-1-Archive';
  const hasLevels=levelPath(1)||archive;
  const docsView=['level','papers'].includes(view)?'doc':view;
@@ -190,29 +225,40 @@ function showShell(view,sections){
  const labels=['','Beginner','Explorer','Practitioner','Advanced','Expert'];
  const isLevelFile=view==='doc'&&[1,2,3,4,5].find(k=>[levelPath(k),otherLang(levelPath(k)||'',!lang)].includes(q.file));
  const selected=view==='level'?Number(q.level):isLevelFile;
- const image=!view&&!privateMode&&typeof coverURL==='function'?coverURL(project):'';
- const heroMedia=image?'<figure class="reader-cover"><img src="'+esc(image)+'" alt="" fetchpriority="high"></figure>':'';
- root.innerHTML='<div class="reader-interface"><section class="title"'+(view?' data-quiet':'')+'><div class="spread">'+(privateMode?'':'<a class="back" href="#">'+icon('back',17)+t('프로젝트 전체','All projects')+'</a>')+'<a class="btn" href="'+repoURL(project.id)+'">GitHub '+icon('ext',16)+'</a></div><div class="reader-masthead'+(image?' has-cover':'')+'"><div class="reader-title-copy"><h1>'+esc(title)+'</h1>'+(!view||view==='papers'?'<p>'+esc(description)+'</p>':'')+'</div>'+heroMedia+'</div></section>'+
+ const heroMedia=!privateMode&&(!view||['level','rounds'].includes(view))&&typeof renderProjectLineArt==='function'?renderProjectLineArt(project.id):'';
+ root.innerHTML='<div class="reader-interface"><section class="title"'+(view?' data-quiet':'')+'><div class="spread">'+(privateMode?'':'<a class="back" href="#">'+icon('back',17)+t('프로젝트 전체','All projects')+'</a>')+'<a class="btn" href="'+repoURL(project.id)+'">GitHub '+icon('ext',16)+'</a></div><div class="reader-masthead'+(heroMedia?' has-art':'')+'"><div class="reader-title-copy"><h1>'+esc(title)+'</h1>'+(!view||view==='papers'?'<p>'+esc(description)+'</p>':'')+'</div>'+heroMedia+'</div></section>'+
  '<div class="layout"><nav class="side" aria-label="'+t('프로젝트 탐색','Project navigation')+'">'+tabs.filter(x=>x[3]!==0).map(([v,i,name,total])=>'<a class="'+(v===docsView?'sel':'')+'" '+(v===docsView?'aria-current="page"':'')+' href="'+h(v)+'">'+icon(i,17)+'<span>'+name+'</span>'+(total?'<small>'+number(total)+'</small>':'')+'</a>').join('')+
- (hasLevels?'<div class="levtitle" id="reading-level-label">'+t('읽기 수준','Reading level')+'</div><div class="level" aria-labelledby="reading-level-label" role="group">'+[1,2,3,4,5].map(k=>'<a '+(selected===k?'class="sel" aria-current="page" ':'')+'title="'+labels[k]+'" aria-label="Level '+k+' · '+labels[k]+'" href="'+link(archive?'Lung-CT-Privacy-Project':project.id,'level','',{level:k})+'">'+k+'</a>').join('')+'</div>':'')+'</nav><section id="content"></section></div></div>';
+ (hasLevels&&view?'<div class="levtitle" id="reading-level-label">'+t('읽기 수준','Reading level')+'</div><div class="level" aria-labelledby="reading-level-label" role="group">'+[1,2,3,4,5].map(k=>'<a '+(selected===k?'class="sel" aria-current="page" ':'')+'title="'+labels[k]+'" aria-label="Level '+k+' · '+labels[k]+'" href="'+link(archive?'Lung-CT-Privacy-Project':project.id,'level','',{level:k})+'">'+k+'</a>').join('')+'</div>':'')+'</nav><section id="content"></section></div></div>';
 }
 const catColors=['#108d80','#59b68b','#d9a341','#dc7857','#6389ab','#978ca8'];
-function overview({files,docs,rev,pictures}){
+const readingLevels=[
+ ['Beginner','무엇을 만들었는지','Purpose and outcome'],
+ ['Explorer','작동 흐름','How it works'],
+ ['Practitioner','실행과 결과 확인','Run and inspect'],
+ ['Advanced','구현과 설계 근거','Implementation and design'],
+ ['Expert','실험 근거와 한계','Evidence and limitations'],
+];
+function readingSteps(){
+ const archive=project.id==='Lung-CT-Study-1-Archive';
+ const cards=readingLevels.map(([name,ko,en],i)=>({name,desc:t(ko,en),k:i+1}))
+  .filter(({k})=>archive||levelPath(k));
+ if(!cards.length)return '';
+ return '<section class="reader-start" aria-labelledby="start-level"><h2 id="start-level">'+t('읽기 수준 선택','Choose a reading level')+'</h2><div class="reader-level-choices">'+
+ cards.map(({name,desc,k})=>'<a href="'+link(archive?'Lung-CT-Privacy-Project':project.id,'level','',{level:k})+'"><small lang="en">LEVEL '+k+'</small><strong lang="en">'+name+'</strong><span>'+desc+'</span>'+icon('arrow',16)+'</a>').join('')+
+ '</div></section>';
+}
+function overview({files,docs,revisions}){
  const groups=new Map();
  for(const path of files){
-   const kind=isMD(path)?t('문서','Docs'):isPic(path)?t('이미지','Images'):/\.(json|csv|xlsx|tsv|parquet)$/i.test(path)?t('데이터','Data'):isText(path)?t('소스 · 텍스트','Source & text'):t('기타','Other');
-   groups.set(kind,(groups.get(kind)||0)+1);
+  const kind=isMD(path)?t('문서','Docs'):isPic(path)?t('이미지','Images'):/\.(json|csv|xlsx|tsv|parquet)$/i.test(path)?t('데이터','Data'):isText(path)?t('소스 · 텍스트','Source & text'):t('기타','Other');
+  groups.set(kind,(groups.get(kind)||0)+1);
  }
  const rows=[...groups].sort((a,b)=>b[1]-a[1]);
- const stats=[['files',t('파일','Files'),number(files.length)],['docs',t('문서','Documents'),number(docs.length)],['rounds',t('차수 관련 문서','Revision docs'),number(rev.length)]];
- const shortcuts=[['doc',t('README 열기','Open README')],['rounds',t('차수 살펴보기','Revision history')],['compare',t('변경 비교','Compare files')]];
- $('#content').innerHTML='<div class="stats">'+stats.map(([k,s,v])=>'<div><a href="'+h(k)+'"><small>'+s+'</small><b>'+v+'</b></a></div>').join('')+'</div><div id="special"></div>'+
- '<div class="panel"><h2>'+t('저장소 구성','Repository contents')+'</h2><div class="bar">'+rows.map((r,i)=>'<i style="width:'+r[1]/files.length*100+'%;background:'+catColors[i]+'"></i>').join('')+'</div><div class="legend">'+rows.map((r,i)=>'<span style="--c:'+catColors[i]+'">'+r[0]+' <b>'+number(r[1])+'</b></span>').join('')+'</div></div>'+
- '<div class="row">'+shortcuts.filter(x=>x[0]!=='rounds'||rev.length).map(([v,s],i)=>'<a class="btn '+(!i?'primary':'')+'" href="'+h(v)+'">'+s+icon('arrow',16)+'</a>').join('')+'</div><div id="quick" class="section"></div>';
- const pick=[...new Set([otherLang('README.md'),'docs/REVISION_INDEX.md','docs/PAPERS.md','docs/RESEARCH_STAGES.md','CHANGELOG.md',...docs.filter(x=>/차수설명|상세설명|^history\/.+README|검증_결과/.test(x)).sort(natural).reverse()])].filter(k=>Object.hasOwn(index,k)).slice(0,7);
- $('#quick').hidden=!pick.length;
- $('#quick').innerHTML='<div class="reader-section-head"><h2>'+t('주요 문서','Key documents')+'</h2><a class="textlink" href="'+h('docs')+'">'+t('모두 보기','View all')+' '+icon('arrow',14)+'</a></div><div class="reader-quick-list">'+pick.map(k=>fileRow(k)).join('')+'</div>';
- revisionStrip(rev);
+ const quick=[...new Set([otherLang('README.md'),otherLang('docs/RESEARCH_STAGES.md'),otherLang('docs/PAPERS.md')])].filter(k=>Object.hasOwn(index,k));
+ $('#content').innerHTML=readingSteps()+
+ (revisions.length?'<section class="reader-revisions"><div class="reader-section-head"><h2>'+t('최근 차수','Recent revisions')+'</h2><a class="textlink" href="'+h('rounds')+'">'+t('전체 차수','All revisions')+' '+icon('arrow',14)+'</a></div><ol class="revision-summary">'+revisions.slice(0,3).map(item=>revisionOutline(item)).join('')+'</ol></section>':'')+
+ (quick.length?'<section class="reader-quick section"><div class="reader-section-head"><h2>'+t('프로젝트 문서','Project documentation')+'</h2><a class="textlink" href="'+h('docs')+'">'+t('모든 문서','All documents')+' '+icon('arrow',14)+'</a></div><div class="reader-quick-list">'+quick.map(k=>fileRow(k)).join('')+'</div></section>':'')+
+ '<div id="special"></div><details class="reader-repository"><summary>'+t('저장소 구성','Repository contents')+' <small>'+number(files.length)+t('개 파일',' files')+'</small></summary><div class="panel"><div class="bar" aria-hidden="true">'+rows.map((r,i)=>'<i style="width:'+r[1]/files.length*100+'%;background:'+catColors[i]+'"></i>').join('')+'</div><div class="legend">'+rows.map((r,i)=>'<span style="--c:'+catColors[i]+'">'+r[0]+' <b>'+number(r[1])+'</b></span>').join('')+'</div><div class="row"><a class="btn" href="'+h('files')+'">'+t('파일 탐색','Browse files')+'</a><a class="btn" href="'+h('compare')+'">'+t('두 파일 비교','Compare files')+'</a></div></div></details>';
  if(!privateMode)special(project.id,sequence).catch(()=>{if($('#special'))$('#special').textContent=t('데이터 원문은 파일 탐색에서 확인할 수 있습니다.','Open Files for the source data.')});
 }
 function natural(a,b){return a.localeCompare(b,'ko',{numeric:true})}
@@ -221,12 +267,9 @@ function fileRow(k,folder=false){
  return '<a class="file" href="'+h(folder?'files':'doc',k)+'">'+icon(folder?'folder':isPic(k)?'image':isMD(k)?'file':'code',18)+'<span>'+esc(name)+(name!==fileName(k)||dirName(k)?'<small>'+esc(name!==fileName(k)?k:dirName(k))+'</small>':'')+'</span><small>'+(folder?'→':bytes(index[k]))+'</small></a>';
 }
 function browse(view,path,sec){
- let items=view==='rounds'?sec.rev:view==='docs'?sec.docs:view==='gallery'?sec.pictures:sec.files;
+ if(view==='rounds'){browseRevisions(sec.revisions);return}
+ let items=view==='docs'?sec.docs:view==='gallery'?sec.pictures:sec.files;
  items=[...items].sort(natural);
- if(view==='rounds'){
-  const numberOf=path=>Number(path.match(/(\d+)차|(?:round|pxe|lung)(\d+)\.md$/i)?.slice(1).find(Boolean)||0);
-  items=[...new Set(items.map(path=>otherLang(path)))].sort((a,b)=>numberOf(b)-numberOf(a));
- }
  const crumbs=path?'<div class="crumb"><a href="'+h('files')+'">/</a> '+path.split('/').map((s,i)=>'<a href="'+h('files',path.split('/').slice(0,i+1).join('/'))+'">'+esc(s)+'</a>').join(' / ')+'</div>':'';
  const limit=view==='gallery'?18:50;
  const searchView=sequence, headings=titles.get(project.id);
@@ -239,7 +282,6 @@ function browse(view,path,sec){
  };
  const [heading,placeholder]=titlesByView[view];
  $('#content').innerHTML='<div class="reader-section-head"><h2>'+heading+'</h2></div><div class="reader-browse-toolbar">'+searchBox(placeholder)+'<span class="count" id="count" role="status" aria-live="polite"></span></div>'+crumbs+'<div id="collection"></div><nav class="controls" id="paging" aria-label="'+t('검색 결과 페이지','Search result pages')+'"></nav>';
- if(view==='rounds')revisionStrip(sec.rev);
  let page=0;
  const show=()=>{
   const query=$('#search').value.trim().toLowerCase(),prefix=path?path+'/':'';
@@ -332,7 +374,7 @@ function markdown(text,file,container){
  }
  for(const img of fragment.querySelectorAll('img')){
   const original=img.getAttribute('src')||'';
-  if(original.endsWith('assets/ky/section.svg')){img.remove();continue}
+  if(decorativeArt(original,img.alt)||original.endsWith('assets/ky/section.svg')){img.remove();continue}
   if(/assets\/readme\/(flow-|language-|level-|icon\.)/.test(original)){
     if(img.parentElement.tagName==='A'&&!img.parentElement.textContent.trim()&&original.includes('level-'))img.replaceWith(document.createTextNode(img.alt));
     else img.remove();
@@ -423,6 +465,22 @@ function markdown(text,file,container){
      if(slug&&!anchors.has(slug))anchors.set(slug,item);
    }
  }
+ const wallpaperTables=project.id==='PUVKID'&&/^(?:en\/docs\/levels\/|docs\/읽기안내\/)/.test(file)?
+   [...node.querySelectorAll('.scroll')].filter(box=>/Shuckle\s+Wallpaper\s+6차/i.test(box.textContent)): [];
+ for(const box of wallpaperTables)box.remove();
+ // Group top-level sections visually without changing the source order or anchor targets.
+ let chapter;
+ for(const item of [...node.children]){
+   if(item.tagName==='H2'){
+     chapter=el('section');chapter.className='reader-chapter';
+     item.before(chapter);
+   }
+   if(chapter)chapter.append(item);
+ }
+ if(wallpaperTables.length){
+   const wallpaper=el('details','<summary>'+t('배경화면 · 6차','Wallpaper · Round 6')+'</summary>');
+   wallpaper.append(...wallpaperTables);node.append(wallpaper);
+ }
  wrapper.append(node);container.append(wrapper);
  if(current&&anchors.has(current)){
    for(const [slug,a] of tocLinks)if(slug===current)a.setAttribute('aria-current','location');
@@ -451,7 +509,7 @@ async function reader(view,path,seq){
  target.dataset.sourceLanguage=koOnly?'ko':(/^en\/|\.en\.md$/i.test(file)?'en':t('ko','en'));
  const englishGuide=Object.hasOwn(index,'en/README.md')?'<a class="textlink" href="'+h('doc','en/README.md')+'">English project guide</a>':'';
  target.innerHTML='<div class="spread doc-toolbar"><div><div class="reader-doc-meta">'+(levelLabel||esc(type)+(round?' <b>'+esc(round)+'</b>':''))+'</div><h2 class="doc-name">'+esc(title)+'</h2><div class="crumb"><a href="'+h('files',dirName(file))+'">'+name+'</a></div></div><a class="btn" href="'+url+'">'+t('원문','GitHub')+icon('ext',15)+'</a></div>'+(koOnly?'<p class="reader-language-source" lang="en">Korean source'+(englishGuide?' · '+englishGuide:'')+'</p>':'');
- if(isPic(file)&&!privateMode){target.innerHTML+='<a href="'+esc(imageURL(file))+'"><img class="photo" src="'+esc(imageURL(file))+'" alt="'+esc(fileName(file))+'"></a>';return}
+ if(isPic(file)&&!privateMode&&!decorativeArt(file)){target.innerHTML+='<a href="'+esc(imageURL(file))+'"><img class="photo" src="'+esc(imageURL(file))+'" alt="'+esc(fileName(file))+'"></a>';return}
  if(!isText(file)||index[file]>4000000){
    target.innerHTML+='<div class="panel"><h2>'+esc(fileName(file))+'</h2><p>'+bytes(index[file])+'</p><a class="textlink" href="'+url+'">'+t('GitHub에서 보기 ↗','View on GitHub ↗')+'</a></div>';return
  }
@@ -589,32 +647,66 @@ function loadPortfolio(){
 loadPortfolio();
 
 
-function revisionStrip(rev){
- const revisions=new Map();
- for(const path of rev){
-   if(!isMD(path)||/^(en\/|archive\/objects)|\/(source|실행결과|vendor|node_modules)\//.test(path))continue;
-   const seg=path.split('/');
-   const number=seg.find(x=>/^(?:\d+차|v?\d+\.\d+\.\d+)$/.test(x));
-   let key=number;
-   if(!key&&/^docs\/(?:versions|revisions)\/[^/]+\.md$/i.test(path))key=fileName(path).replace(/\.md$/i,'');
-   if(!key)continue;
-   if(number&&seg.indexOf(number)>0&&!['history','코드','소스'].includes(seg[0]))key=seg[0]+' · '+number;
-   if(/(full-diff|manifest|comparisons|원본보존)/i.test(key))continue;
-   const score=/차수설명|상세설명/.test(path)?6:/README\.md$/i.test(path)?5:/docs\/(?:versions|revisions)\//.test(path)?4:1;
-   if(!revisions.has(key)||revisions.get(key).score<score)revisions.set(key,{score,path});
+function groupRevisions(paths){
+ const groups=new Map();
+ const seen=new Set();
+ const score=path=>/차수설명|상세설명/.test(path)?5:/README\.md$/i.test(path)?4:/docs\/(?:versions|revisions)\//i.test(path)?3:/검증|comparison|비교/i.test(path)?0:1;
+ for(const original of paths){
+   const path=otherLang(original);
+   if(seen.has(path))continue;
+   seen.add(path);
+   const bare=path.replace(/^en\//,'');
+   const parts=bare.split('/');
+   const spot=parts.findIndex(part=>/^(?:\d+차|v?\d+\.\d+\.\d+)$/.test(part));
+   const stem=fileName(bare).replace(/\.md$/i,'');
+   let key=spot>=0?parts.slice(0,spot+1).join('/'):bare;
+   let order=0;
+   let badge='';
+   if(spot>=0){
+    const part=parts[spot];
+    const round=part.match(/^(\d+)차$/);
+    order=Number(round?.[1]||part.replace(/^v/,'').split('.')[0]);
+    badge=round?t(round[1]+'차','Round '+round[1]):part;
+    const namespace=parts.slice(0,spot).filter(x=>!['history','코드','소스','archive','docs','revisions','versions'].includes(x)).join(' / ');
+    if(namespace)badge=namespace+' · '+badge;
+   }else{
+    const round=stem.match(/(?:^|[-_])(?:round|experiment|revision|pxe|lung)[-_]?(\d+)|^(\d+)차/i);
+    if(round){order=Number(round[1]||round[2]);badge=t(order+'차','Round '+order);}
+    else if(stem==='final-paper'){order=1;badge=t('논문','Paper');}
+    else if(/final|최종/i.test(stem)){order=2;badge=t('최종','Final');}
+    else if(stem==='illustrated'){badge=t('그림 포함 원고','Illustrated draft');}
+    else if(/initial|초기/i.test(stem)){order=-3;badge=t('초기','Initial');}
+    else if(/ref|참고/i.test(stem)){order=-4;badge=t('참고','Reference');}
+    else if(/changelog|revision_index|versions/i.test(stem)){order=-5;badge=t('목차','Index');}
+   }
+   if(!groups.has(key))groups.set(key,{key,badge,order,paths:[]});
+   groups.get(key).paths.push(path);
  }
- if(!revisions.size)return;
- const row=el('div');row.className='revision-strip';
- const list=[...revisions].sort(([a],[b])=>natural(b,a));
- row.innerHTML='<div class="spread"><h2>'+t('차수 바로가기','Jump to a revision')+'</h2><div class="row"><button id="older" aria-label="'+t('왼쪽으로','Scroll left')+'">'+icon('back',16)+'</button><button id="newer" aria-label="'+t('오른쪽으로','Scroll right')+'">'+icon('arrow',16)+'</button></div></div><div class="timeline">'+list.map(([name,info])=>'<a href="'+h('doc',otherLang(info.path))+'" title="'+esc(titleOf(info.path))+'">'+esc(name)+'</a>').join('')+'</div>';
- const dest=$('#special')||$('#collection');if(dest)dest.before(row);
- const rail=row.querySelector('.timeline');
- rail.setAttribute('role','list');
- for(const a of rail.children){const item=el('div');item.setAttribute('role','listitem');a.replaceWith(item);item.append(a)}
- function check(){row.querySelector('#older').disabled=rail.scrollLeft<2;row.querySelector('#newer').disabled=rail.scrollLeft+rail.clientWidth>=rail.scrollWidth-2}
- const advance=direction=>rail.scrollBy({left:direction*rail.clientWidth*.7,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
- row.querySelector('#older').onclick=()=>advance(-1);
- row.querySelector('#newer').onclick=()=>advance(1);
- rail.addEventListener('scroll',check,{passive:true});check();
+ for(const item of groups.values())item.paths.sort((a,b)=>score(b)-score(a)||natural(a,b));
+ return [...groups.values()].sort((a,b)=>b.order-a.order||natural(b.key,a.key));
 }
-
+function revisionOutline(item,all=false){
+ const path=item.paths[0];
+ const heading=titleOf(path).replace(/^#+\s*/,'');
+ const generic=/^(?:readme|차수설명|상세설명|개요)(?:\.md)?$/i.test(heading);
+ const badge=item.badge&&item.badge!==heading?'<small>'+esc(item.badge)+'</small>':'';
+ const main='<a href="'+h('doc',path)+'">'+(generic?'':badge)+'<strong>'+esc(generic&&item.badge?item.badge:heading)+'</strong>'+icon('arrow',16)+'</a>';
+ const rest=all&&item.paths.length>1?'<details><summary>'+t('관련 문서','Related documents')+' <small>'+number(item.paths.length-1)+'</small></summary>'+item.paths.slice(1).map(k=>fileRow(k)).join('')+'</details>':'';
+ return '<li>'+main+rest+'</li>';
+}
+function browseRevisions(groups){
+ const searchView=sequence;
+ const byKey=new Map(groups.map(item=>[item.key,item]));
+ const match=makeSearch([...byKey.keys()],key=>{
+  const item=byKey.get(key);
+  return item.badge+' '+item.paths.map(path=>titleOf(path)+' '+path).join(' ');
+ },()=>searchView===sequence);
+ $('#content').innerHTML='<section class="reader-revisions full"><div class="reader-section-head"><h2>'+t('차수별 기록','Revision history')+'</h2></div><div class="reader-browse-toolbar">'+searchBox(t('차수 · 문서 이름 검색','Search revisions and documents'))+'<span id="count" class="count" role="status"></span></div><ol class="revision-summary" id="revision-results"></ol></section>';
+ const show=()=>{
+  const found=match($('#search').value.trim().toLowerCase()).map(key=>byKey.get(key));
+  $('#count').textContent=number(found.length)+t('개 묶음',' groups');
+  $('#revision-results').innerHTML=found.map(item=>revisionOutline(item,true)).join('')||
+   '<li class="revision-empty">'+esc(t('일치하는 차수가 없습니다.','No revisions match.'))+'</li>';
+ };
+ attachSearch(show);show();
+}
