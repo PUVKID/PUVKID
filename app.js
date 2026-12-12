@@ -123,8 +123,18 @@ function portfolioIntro(){
  return '<section class="cover162" aria-labelledby="portfolio-title">'+
  '<div class="cover-intro"><div class="cover-copy"><h1 id="portfolio-title">'+t('컴퓨터 비전과 소프트웨어','Computer Vision & Software')+'</h1>'+
  '<p>'+t('영상 분석을 연구하고, 도구와 게임을 만듭니다.','I study image analysis and build tools and games.')+'</p></div></div>'+
- '<picture aria-hidden="true" class="wave-art"><source media="(prefers-reduced-motion: reduce)" srcset="work/spectrum-static.svg?v=163b"><img src="work/spectrum.svg?v=165" alt="" width="880" height="330"></picture></section>';
+ '<div class="flip-hero"><div class="flip-intro" lang="en"><h2>Kwak Yunsuk</h2>'+
+ '<p class="sr-only">I study computer vision and build software, from research tools to games.</p>'+
+ '<div class="flip-intro-window" aria-hidden="true"><div class="flip-intro-track">'+
+ ['I study computer vision.','I build tools for research.','I make software and games.','I study computer vision.'].map(line=>'<p>'+line+'</p>').join('')+
+ '</div></div></div>'+
+ '<div aria-hidden="true" class="wave-art"><img src="work/flip-dot.svg?v=166" alt="" width="880" height="330"></div>'+
+ '<button class="flip-pause" type="button" aria-label="'+t('홈 애니메이션 일시 정지','Pause home animation')+'" aria-pressed="false"><span aria-hidden="true"></span></button></div>'+
+ '<nav class="flip-levels" aria-label="'+t('읽기 수준','Reading level')+'">'+
+ ['Beginner','Explorer','Practitioner','Advanced','Expert'].map((label,i)=>'<a href="'+link('PUVKID','level','',{level:i+1})+'" lang="en"><small>LEVEL '+(i+1)+'</small><strong>'+label+'</strong></a>').join('')+
+ '</nav></section>';
 }
+
 function projectRow(p){
  const category=groupNames()[p.g];
  return '<a class="entry" href="'+link(p.id)+'"><span class="entry-copy"><small class="project-category" data-category="'+p.g+'">'+esc(category)+'</small><strong>'+esc(label(p))+'</strong><span class="desc">'+esc(p.intro[lang])+'</span><span class="go" aria-hidden="true">'+icon('arrow',16)+'</span></span></a>';
@@ -139,6 +149,7 @@ function home(){
  const intro=portfolioIntro();
  const title=intro?'<h2 id="projects-title">'+t('프로젝트','Projects')+'</h2>':'<h1 id="projects-title">'+t('프로젝트','Projects')+'</h1>';
  root.innerHTML=intro+'<section class="project-index" aria-labelledby="projects-title"><div class="project-heading"><div class="project-title">'+title+'<span class="count" id="count" role="status"></span></div>'+searchBox(t('프로젝트 · 기술 검색','Search projects and technologies'))+'</div><div class="project-filters"><div class="filters" role="group" aria-label="'+t('프로젝트 분야','Project categories')+'">'+groups.map((name,i)=>'<button type="button" data-group="'+i+'" aria-pressed="'+(i===0)+'">'+esc(name)+'</button>').join('')+'</div></div><div id="results" class="list project-grid"></div></section>';
+ mountFlipDot(root.querySelector('.cover162 .wave-art'));
  let group=0;
  function show(){
   const q=$('#search').value.trim().toLowerCase();
