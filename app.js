@@ -70,10 +70,10 @@ const otherLang=(file,english=lang)=>{
 function header(){
  const state=params(),p=state.project;
  const nav=privateMode?'':[['',t('프로젝트','Projects')],['papers',t('논문','Publications')],['profile',t('소개','About')]];
- $('header').innerHTML='<div class="wrap"><a class="brand" href="#"><img src="'+(disk.logo||'logo.svg')+'" alt="">Kwak Yunsuk</a>'+
+ $('header').innerHTML='<div class="wrap"><a class="brand" href="#">'+(disk.logo?'<img src="'+disk.logo+'" alt="">':'<picture><source media="(prefers-reduced-motion: reduce)" srcset="logo-static.svg?v=160"><img src="logo.svg?v=160" alt=""></picture>')+'Kwak Yunsuk</a>'+
  (privateMode?'':'<nav class="nav">'+nav.map(([k,title])=>'<a class="'+((k==='papers'?state.view==='papers':k==='profile'?p==='PUVKID'&&state.view!=='papers':p!=='PUVKID')?'is':'')+'" href="'+(k?link('PUVKID',k==='profile'?'doc':'papers'):'#')+'">'+title+'</a>').join('')+'</nav>')+
  '<div class="actions"><button class="lang" id="language">'+t('EN','한국어')+'</button><button id="theme" aria-label="'+t('테마 변경','Change theme')+'">'+icon(calcTheme()==='dark'?'sun':'moon')+'</button><a class="btn" href="'+(privateMode?repoURL(disk.project.id):'https://github.com/PUVKID')+'" aria-label="GitHub"><span class="gittext">GitHub</span>'+icon('ext',16)+'</a></div></div>';
- $('#theme').onclick=()=>{const next=calcTheme()==='dark'?'light':'dark';localStorage.setItem('ky-theme',next);document.documentElement.dataset.theme=next;header();if($('#plot'))$('#metric').dispatchEvent(new Event('change'))};
+ $('#theme').onclick=()=>{const next=calcTheme()==='dark'?'light':'dark';localStorage.setItem('ky-theme',next);document.documentElement.dataset.theme=next;header();$('#theme').focus({preventScroll:true});if($('#plot'))$('#metric').dispatchEvent(new Event('change'))};
  $('#language').onclick=()=>{lang=1-lang;localStorage.setItem('reader-language',t('ko','en'));history.replaceState(null,'','?lang='+t('ko','en')+location.hash);const q=params();if(q.file&&project&&isMD(q.file)&&otherLang(q.file)!==q.file){q.file=otherLang(q.file);history.replaceState(null,'','#'+new URLSearchParams(q))}render()};
  $('footer').innerHTML='<span>© Kwak Yunsuk</span><div class="foot">'+(privateMode?'': '<a href="https://orcid.org/0009-0004-0207-4000">ORCID ↗</a><a href="'+link('PUVKID','papers')+'">'+t('논문','Publications')+'</a>')+'<a href="#top" id="toplink">'+t('맨 위로 ↑','Top ↑')+'</a></div>';
  $('#toplink').onclick=e=>{e.preventDefault();scrollTo(0,0)};
@@ -89,38 +89,32 @@ function attachSearch(show){
  input.onkeydown=event=>{if(event.key==='Escape'&&input.value){event.preventDefault();clear.click()}};
 }
 const groupNames=()=>[t('컴퓨터 비전','Computer vision'),t('AI · 추천','AI & ranking'),t('소프트웨어','Software'),t('센서 · 데이터','Sensors & data'),t('보관본','Archive')];
-const groupIcons=['vision','layers','code','data','book'];
 function stateCard(title,description,kind='empty'){
  return '<div class="state-card state-'+kind+'" role="'+(kind==='error'?'alert':'status')+'"><span class="state-icon">'+icon(kind==='empty'?'search':kind==='error'?'ext':'history',21)+'</span><div><strong>'+esc(title)+'</strong><p>'+esc(description)+'</p></div></div>';
 }
-function linkCard(p){
- return '<a class="entry" href="'+link(p.id)+'"><span class="glyph">'+icon(groupIcons[p.g],20)+'</span><div class="entry-name"><small>'+esc(groupNames()[p.g])+'</small><strong>'+esc(label(p))+'</strong></div><p class="desc">'+esc(p.intro[lang])+'</p><div class="tags">'+p.tags.map(item=>'<span>'+esc(item)+'</span>').join('')+'</div><span class="go">'+icon('arrow',17)+'</span></a>';
+function projectRow(p){
+ const category=groupNames()[p.g];
+ return '<a class="entry" href="'+link(p.id)+'"><strong>'+esc(label(p))+'</strong><p class="desc">'+esc(p.intro[lang])+'</p><small>'+esc(category)+'</small><span class="go" aria-hidden="true">'+icon('arrow',16)+'</span></a>';
 }
 function home(){
  project=null;index={};document.title='Kwak Yunsuk · Portfolio';
  const all=catalog.filter(p=>p.id!=='PUVKID');
  const groups=[t('전체','All'),...groupNames()];
- const cards=['Lung-CT-Privacy-Project','Indoor-Air-Monitor-Project','Codex-Orbit'].map(id=>all.find(p=>p.id===id)).filter(Boolean);
  const searchView=sequence;
  const matches=makeSearch(all,p=>[p.id,...p.title,...p.intro,...p.tags].join(' '),()=>searchView===sequence);
- const feature=cards[0];
- root.innerHTML='<section class="hero-studio" aria-labelledby="home-title"><div class="hero-copy"><p class="hero-kicker"><span></span>'+t('곽윤석 · 연구와 개발','Kwak Yunsuk · Research & software')+'</p><h1 id="home-title">'+t('컴퓨터 비전과<br>소프트웨어','Computer vision &amp;<br>software')+'</h1><p class="hero-intro">'+t('영상에서 유용한 정보를 찾고, 데이터로 검증하며, 결과를 실제로 쓸 수 있는 도구로 만듭니다.','I study how images carry useful information, test ideas with data and turn the results into software.')+'</p><div class="hero-actions"><button id="explore" class="hero-primary">'+t('프로젝트 둘러보기','Explore projects')+icon('arrow',18)+'</button><a class="hero-secondary" href="'+link('PUVKID','papers')+'">'+t('논문 보기','Publications')+icon('ext',14)+'</a></div></div><div class="hero-study"><div class="signal-field" aria-hidden="true"></div>'+
- (feature?'<a class="hero-focus" href="'+link(feature.id)+'"><span class="hero-focus-label">'+t('대표 연구','Featured research')+'</span><strong>'+esc(label(feature))+'</strong><span>'+esc(feature.tags.join(' · '))+'</span>'+icon('arrow',19)+'</a>':'')+'</div></section>'+
- '<div class="portfolio-meta"><div><strong>'+number(all.length)+'</strong><span>'+t('공개 프로젝트 및 보관본','Public projects and archives')+'</span></div><div><strong>'+number(catalog.reduce((sum,p)=>sum+p.docs,0))+'</strong><span>'+t('탐색 가능한 문서','Indexed documents')+'</span></div><div><strong>5</strong><span>'+t('읽기 수준','Reading levels')+'</span></div></div>'+
- '<section class="featured-section" aria-labelledby="featured-title"><div class="section-heading"><h2 id="featured-title">'+t('추천 프로젝트','Selected projects')+'</h2></div><div class="featured-grid">'+cards.map(p=>'<a class="featured-card" href="'+link(p.id)+'"><span class="glyph">'+icon(groupIcons[p.g],22)+'</span><span class="feature-name"><small>'+esc(groupNames()[p.g])+'</small><strong>'+esc(label(p))+'</strong></span><span class="go">'+icon('arrow',18)+'</span><p>'+esc(p.intro[lang])+'</p></a>').join('')+'</div></section>'+
- '<section class="section project-index" aria-labelledby="projects-title"><div class="section-heading"><h2 id="projects-title">'+t('프로젝트 전체','All projects')+'</h2><span class="count" id="count" role="status"></span></div><div class="controls"><div class="filters" role="group" aria-label="'+t('프로젝트 분야','Project categories')+'">'+groups.map((text,i)=>'<button data-group="'+i+'" aria-pressed="'+(i===0)+'">'+text+'</button>').join('')+'</div>'+searchBox(t('프로젝트 · 기술 검색','Find a project or technology'))+'</div><div id="results" class="list project-grid"></div></section>';
- $('#explore').onclick=()=>{$('#search').focus({preventScroll:true});$('#projects-title').scrollIntoView({block:'start'})};
+ root.innerHTML='<section class="project-index" aria-labelledby="projects-title"><div class="project-heading"><div class="project-title"><h1 id="projects-title">'+t('프로젝트','Projects')+'</h1><span class="count" id="count" role="status"></span></div>'+searchBox(t('프로젝트 · 기술 검색','Search projects and technologies'))+'</div><div class="project-filters"><div class="filters" role="group" aria-label="'+t('프로젝트 분야','Project categories')+'">'+groups.map((name,i)=>'<button type="button" data-group="'+i+'" aria-pressed="'+(i===0)+'">'+esc(name)+'</button>').join('')+'</div></div><div id="results" class="list project-grid"></div></section>';
  let group=0;
  function show(){
   const q=$('#search').value.trim().toLowerCase();
   const rows=matches(q).filter(p=>!group||group===p.g+1);
   $('#count').textContent=number(rows.length)+t('개',' projects');
-  $('#results').innerHTML=rows.map(linkCard).join('')||stateCard(t('일치하는 프로젝트가 없습니다','No projects match'),t('검색어를 지우거나 다른 분야를 선택해 보세요.','Clear your search or select a different category.'));
+  $('#results').innerHTML=rows.map(projectRow).join('')||stateCard(t('일치하는 프로젝트가 없습니다','No projects match'),t('검색어를 지우거나 다른 분야를 선택해 보세요.','Clear the search or select another category.'));
  }
  attachSearch(show);
  document.querySelectorAll('[data-group]').forEach(b=>b.onclick=()=>{group=+b.dataset.group;document.querySelectorAll('[data-group]').forEach(item=>item.setAttribute('aria-pressed',item===b));show()});
  show();
 }
+
 
 function levelPath(k){
  const ko=['docs/읽기안내/레벨'+k+'.md','docs/levels/level-'+k+'.md'];

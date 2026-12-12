@@ -1,16 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
   <defs>
-    <linearGradient id="frame" x1="6" y1="56" x2="61" y2="4" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#252a59"/>
-      <stop offset="1" stop-color="#507db0"/>
-    </linearGradient>
-    <linearGradient id="letter" x1="13" y1="16" x2="52" y2="46" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#b7aaff"/>
-      <stop offset=".51" stop-color="#8cbcff"/>
-      <stop offset="1" stop-color="#6ee0c4"/>
+    <linearGradient id="tone" x1="12" y1="51" x2="53" y2="8" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#88a2fb"/>
+      <stop offset=".56" stop-color="#91c5f1"/>
+      <stop offset="1" stop-color="#98e4ca"/>
     </linearGradient>
   </defs>
-  <path fill="#101727" stroke="url(#frame)" stroke-width="2" d="M14 3h47v47L50 61H3V14Z"/>
-  <path fill="url(#letter)" d="M13 17h6v13l12-13h7L24 33l13 14h-8L19 36v11h-6Zm22 9h6l4 7 4-7h6l-7 13v8h-6v-8Z"/>
-  <path stroke="#83dccc" stroke-width="2" d="M50 10h4v4"/>
+  <style>
+    .scan { stroke-dasharray:14 152; animation:scan 5s linear infinite; }
+    @keyframes scan { to { stroke-dashoffset:-166; } }
+    @media (prefers-reduced-motion:reduce) { .scan { animation:none; opacity:0; } }
+  </style>
+  <path fill="#182339" d="M16 3h45v45L48 61H3V16Z"/>
+  <path fill="none" stroke="#516787" stroke-width="1.5" d="M16 4h44v44L48 60H4V16Z"/>
+  <path fill="none" stroke="url(#tone)" stroke-width="5" stroke-linejoin="miter" d="M18 17v30m17-30L18 33l16 14m4-23 7 10 7-10m-7 10v13"/>
+  <path class="scan" fill="none" stroke="#b7f2e0" stroke-width="2" pathLength="166" d="M16 4h44v44L48 60H4V16Z"/>
 </svg>
