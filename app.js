@@ -32,7 +32,30 @@ let lang=(new URLSearchParams(location.search).get('lang')||localStorage.getItem
 const t=(a,b)=>lang?b:a;
 let catalog=[],project,index={},sequence=0;
 const cache=new Map(),titles=new Map();
-const titleOf=k=>titles.get(project.id)?.[k]||fileName(k);
+// Correct confirmed splits in visible prose without editing code, paths, or hrefs.
+const splitTerms = [
+ '조 건','정밀 도','정확 도','안 내','줄 바꿈','원 자료','런 타임','후 향','플로 팅','버 전','복제 본','원 값',
+ '제 거','실 측','저 장','상 태','복 구','설치 본','회색 조','고 유','회 차','적재 량',
+ '특 징','시 안','원 문','결 측','게시 물','원 복','심볼 릭','포 인터','치 명','음 수',
+ '청 록','엄 격','조 회','자연 어','관 측','출력 부','인 식','순 번','빈 칸','도 표',
+ '차 단','미 사용','실 거래','최 종','양 쪽','방 식','처 리','실 험',
+ '비 교','결 과','대 조','만 료','보 존','상 세','사용 량','응 답','실 행','제 어','기 준',
+ '화 면','문 서','분 류','기 록','작 업','검 증','검 사'
+];
+const splitKorean = new RegExp('(?<![가-힣0-9])(?:'+splitTerms.map(pair=>pair.replace(' ','[ \t\u00a0\u202f]+')).join('|')+')','g');
+function polishKorean(value){
+ if(!/[가-힣]/.test(value))return value;
+ return value.replace(/(\d+)[ \t\u00a0\u202f]+조[ \t\u00a0\u202f]+건(?![가-힣])/g,'$1개 조건')
+  .replace(splitKorean,term=>term.replace(/[ \t\u00a0\u202f]/g,''))
+  .replace(/(?<![가-힣0-9])개[ \t]+수(?=$|[ \t·,.)]|(?:가|는|를|와|의|만|도|로|에)(?![가-힣]))/g,'개수')
+  .replace(/(?<![가-힣])수집[ \t]+기(?!간|호)/g,'수집기')
+  .replace(/(?<![가-힣])조작[ \t]+부(?!품)/g,'조작부')
+  .replace(/(?<![가-힣])과[ \t]+제(?=[ \t]+조건)/g,'과제')
+  .replace(/(?<![가-힣])한[ \t]+도(?=[ \t]+응답|는[ \t]+읽기)/g,'한도')
+  .replace(/(?<![가-힣])일[ \t]+시(?=[ \t]+오류|적으로)/g,'일시');
+}
+const titleOf=k=>polishKorean(titles.get(project.id)?.[k]||'')||fileName(k);
+
 const root=$('main');
 const calcTheme=()=>localStorage.getItem('ky-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
 document.documentElement.dataset.theme=calcTheme();
@@ -341,7 +364,7 @@ function mountStoryExcerpts(timeline){
      block.textContent='Korean source';
      block.classList.add('story-source-language');
     }else{
-     block.textContent=excerpt;
+     block.textContent=polishKorean(excerpt);
     }
    }).catch(()=>{});
   }
@@ -517,10 +540,21 @@ function markdown(text,file,container){
      if(match)anchor.textContent='레벨 '+match[1]+(match[0].match(/beginner|explorer|practitioner|advanced|expert/i)?' · '+readingLevels[Number(match[1])-1][1]:'');
    }
  }
- for(const cell of node.querySelectorAll('th,p,li')){
-   if(cell.children.length===0){
-     cell.textContent=cell.textContent.replace(/(\d+)\s+조\s+건(?=\s|$)/g,'$1조건').replace(/정밀\s+도는/g,'정밀도는').replace(/정확\s+도는/g,'정확도는');
+ const originalHeading=new Map([...node.querySelectorAll('h1,h2,h3,h4,h5,h6')].map(heading=>[heading,heading.textContent.trim()]));
+ const textNodes=document.createTreeWalker(node,NodeFilter.SHOW_TEXT,{
+   acceptNode(text){
+     if(!/[가-힣]/.test(text.nodeValue)||text.parentElement.closest('code,pre,kbd,samp'))return NodeFilter.FILTER_REJECT;
+     const parent=text.parentElement;
+     const a=parent.closest('a');
+     const visible=(a||parent).textContent.trim();
+     if(/^(?:[a-z]:[\\/].*|https?:\/\/.*)$/i.test(visible))return NodeFilter.FILTER_REJECT;
+     if(/\.(?:md|txt|py|csv|ts|json|png|apk|zip)$/i.test(visible)&&(a||/[/\\_]/.test(visible)))return NodeFilter.FILTER_REJECT;
+     return NodeFilter.FILTER_ACCEPT;
    }
+ });
+ while(textNodes.nextNode()){
+   const item=textNodes.currentNode;
+   item.nodeValue=polishKorean(item.nodeValue);
  }
  const firstHeading=node.querySelector('h1');
  const headingKey=value=>value.normalize('NFC').toLocaleLowerCase().replace(/[^\p{L}\p{N}]+/gu,'');
@@ -557,6 +591,14 @@ function markdown(text,file,container){
   if(heading.nextElementSibling?.tagName==='P')heading.nextElementSibling.classList.add('lead');
  }
 
+ const makeSlug=text=>text.toLowerCase().replace(/[^\p{L}\p{N} \-_]/gu,'').replace(/ /g,'-');
+ for(const [heading,original] of originalHeading){
+   const old=makeSlug(original),fixed=makeSlug(heading.textContent.trim());
+   if(old!==fixed){
+    if(old&&!anchors.has(old))anchors.set(old,heading);
+    if(fixed&&!anchors.has(fixed))anchors.set(fixed,heading);
+   }
+ }
  const headings=[...node.querySelectorAll('h2,h3')].filter(item=>item.textContent.trim());
  const wrapper=el('div');wrapper.className='reader-document';
  const current=params().anchor;
@@ -582,7 +624,7 @@ function markdown(text,file,container){
    for(const item of headings){
      if(seen.has(item))continue;seen.add(item);
      const title=item.textContent.trim();
-     const base=title.toLowerCase().replace(/[^\p{L}\p{N} \-_]/gu,'').replace(/ /g,'-')||'section';
+     const base=makeSlug(title)||'section';
      let slug=base;
      for(let i=1;used.has(slug)||anchors.has(slug)&&anchors.get(slug)!==item;i++)slug=base+'-'+i;
      used.add(slug);anchors.set(slug,item);
@@ -595,7 +637,7 @@ function markdown(text,file,container){
    toc.append(nav);wrapper.append(toc);
  }else{
    for(const item of headings){
-     const slug=item.textContent.trim().toLowerCase().replace(/[^\p{L}\p{N} \-_]/gu,'').replace(/ /g,'-');
+     const slug=makeSlug(item.textContent.trim());
      if(slug&&!anchors.has(slug))anchors.set(slug,item);
    }
  }
@@ -651,7 +693,7 @@ function readerGuide(container,file,level,seq){
  const tableFor=(groups,current='',selectedLevel=level)=>{
     const markup='<div class="journey-scroll" role="region" aria-label="'+t('차수와 근거','Revisions and evidence')+'" tabindex="0"><table><thead><tr><th scope="col">'+t('차수','Revision')+'</th><th scope="col">'+t('변경과 확인','Change and evidence')+'</th></tr></thead><tbody>'+
      groups.map(group=>{
-      const path=group.paths[0],badge=revisionLabel(group).replace(/(\d+)\s+조\s+건/g,'$1조건'),heading=titleOf(path).replace(/(\d+)\s+조\s+건/g,'$1조건');
+      const path=group.paths[0],badge=polishKorean(revisionLabel(group)),heading=titleOf(path);
       const plain=/^(?:readme|차수설명|상세설명|개요)(?:\.md)?$/i.test(heading);
       const source=lang&&!englishDocument(path)?' <small>'+t('한국어 원문','Korean source')+'</small>':'';
       const active=group.key===current;
@@ -669,7 +711,7 @@ function readerGuide(container,file,level,seq){
        if(!note||withheld.test(note))continue;
        const content=el('p');
        if(i===1)content.append(el('b',t('확인','Evidence')),' ');
-       content.append(note);slot.append(content);
+       content.append(polishKorean(note));slot.append(content);
       }
      }
     }).catch(()=>{});
@@ -803,7 +845,7 @@ async function reader(view,path,seq){
    return;
  }
  const name=esc(file),url=github(project.id,file);
- const fileTitle=titleOf(file).replace(/(\d+)\s+조\s+건/g,'$1조건');
+ const fileTitle=titleOf(file);
  const levelNames=['',...readingLevels.map(([en,ko])=>t(ko,en))];
  const levelForPath=view==='level'?level:[1,2,3,4,5].find(k=>[levelPath(k),otherLang(levelPath(k)||'',!lang)].includes(path));
  const title=levelForPath?label(project):fileTitle;
