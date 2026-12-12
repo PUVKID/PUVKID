@@ -11,6 +11,19 @@ const flipDotDigits = [
   '01110 11011 11011 01111 00011 00011 01110',
 ].map(pattern => pattern.replaceAll(' ', ''));
 
+const flipDotCompactDigits = [
+  '0110 1001 1001 1001 1001 1001 0110',
+  '0010 0110 0010 0010 0010 0010 0111',
+  '0110 1001 0001 0010 0100 1000 1111',
+  '1110 0001 0001 0110 0001 0001 1110',
+  '0010 0110 1010 1010 1111 0010 0010',
+  '1111 1000 1000 1110 0001 0001 1110',
+  '0111 1000 1000 1110 1001 1001 0110',
+  '1111 0001 0010 0010 0100 0100 0100',
+  '0110 1001 1001 0110 1001 1001 0110',
+  '0110 1001 1001 0111 0001 0001 1110',
+].map(pattern=>pattern.replaceAll(' ',''));
+
 function mountFlipDot(cover) {
   if (!cover) return;
   const stage = cover.querySelector('.wave-art');
@@ -48,6 +61,13 @@ function mountFlipDot(cover) {
   const digitColumns = [4, 10, 18, 24, 32, 38];
   const foreground = new Uint8Array(columnCount * rowCount);
   const cityForeground = new Uint8Array(cityColumnCount * cityRowCount);
+  const neighbors = new Uint8Array(foreground.length);
+  const captionNeighbors = new Uint8Array(cityForeground.length);
+  const cells = Array.from({length: foreground.length + cityForeground.length}, ()=>({
+    character: Math.floor(Math.random() * symbols.length),
+    next: Math.random() * 900,
+    opacity: .29 + Math.random() * .25,
+  }));
 
   const levels = [...cover.querySelectorAll('.level-numeral')].map(element => {
     const digit = Number(element.textContent);
@@ -136,13 +156,9 @@ function mountFlipDot(cover) {
           }
           column += 3;
         } else {
-          const pattern = flipDotDigits[Number(character)];
-          const originalColumns = [0, 1, 3, 4];
-          for (let row = 0; row < 7; row++) {
-            for (let col = 0; col < 4; col++) {
-              foreground[(4 + row) * columnCount + column + col] =
-                Number(pattern[row * 5 + originalColumns[col]]);
-            }
+          const pattern = flipDotCompactDigits[Number(character)];
+          for (const [cell,bit] of [...pattern].entries()) {
+            if (bit==='1')foreground[(4+Math.floor(cell/4))*columnCount+column+cell%4]=1;
           }
           column += 5;
         }
@@ -151,12 +167,35 @@ function mountFlipDot(cover) {
       rasterize(value, foreground, columnCount, rowCount, 2, 12);
     }
     rasterize(caption, cityForeground, cityColumnCount, cityRowCount, 0, cityRowCount);
+    softenNeighbors(foreground, neighbors, columnCount);
+    softenNeighbors(cityForeground, captionNeighbors, cityColumnCount);
     details.textContent = value + ' · ' + caption;
     stage.dataset.readout = kind;
     return true;
   }
 
-  function drawBoard(colors, sequence, theme) {
+  function softenNeighbors(mask, output, stride) {
+    output.fill(0);
+    for(let i=0;i<mask.length;i++){
+      if(!mask[i])continue;
+      const col=i%stride;
+      if(col)output[i-1]=1;
+      if(col+1<stride)output[i+1]=1;
+      if(i>=stride)output[i-stride]=1;
+      if(i+stride<output.length)output[i+stride]=1;
+    }
+  }
+
+  function randomCell(index, elapsed) {
+    const cell=cells[index];
+    if(!motion.matches && elapsed>=cell.next){
+      cell.next=elapsed+55+Math.random()*660;
+      cell.character=(cell.character+1+Math.floor(Math.random()*(symbols.length-1)))%symbols.length;
+    }
+    return cell;
+  }
+
+  function drawBoard(colors, elapsed, theme) {
     const background = theme === 'dark' ? '#ffffff' : '#000000';
     ctx.font = '700 20px Consolas, monospace';
     ctx.textAlign = 'center';
@@ -167,10 +206,11 @@ function mountFlipDot(cover) {
         const index = row * columnCount + col;
         const edge = Math.min(1, (col + 2) / 6, (columnCount - col + 1) / 6);
         const foregroundCell = foreground[index];
-        const letter = symbolAt(index, sequence);
+        const cell = randomCell(index,elapsed);
+        const letter = symbols[cell.character];
         const x = 8 + col * 18;
         const y = 10 + row * 18;
-        ctx.globalAlpha = foregroundCell ? 1 : edge * (.32 + .025 * ((col * 3 + row * 5) % 5));
+        ctx.globalAlpha = foregroundCell ? 1 : edge * cell.opacity * (neighbors[index] ? .22 : .87);
         ctx.fillStyle = foregroundCell ? colors[tone(col)] : background;
         if (foregroundCell) {
           ctx.font = '900 23px Consolas, monospace';
@@ -193,9 +233,10 @@ function mountFlipDot(cover) {
         const cityCell = cityForeground[index];
         const x = 8 + col * 6;
         const y = 268 + row * 6;
-        const letter = symbolAt(index + foreground.length, sequence);
+        const cell = randomCell(index + foreground.length,elapsed);
+        const letter = symbols[cell.character];
         const edge = Math.min(1, (col + 3) / 11, (cityColumnCount - col + 2) / 11);
-        ctx.globalAlpha = cityCell ? 1 : edge * (.23 + .026 * ((col + row * 2) % 5));
+        ctx.globalAlpha = cityCell ? 1 : edge * cell.opacity * (captionNeighbors[index] ? .12 : .62);
         ctx.fillStyle = cityCell ? '#ffffff' : background;
         if (cityCell && theme === 'light') ctx.strokeText(letter, x, y);
         ctx.fillText(letter, x, y);
@@ -230,7 +271,7 @@ function mountFlipDot(cover) {
     ctx.setTransform(width / 880, 0, 0, height / 330, 0, 0);
     ctx.globalAlpha = 1;
     ctx.clearRect(0, 0, 880, 330);
-    drawBoard(colors, sequence, theme);
+    drawBoard(colors, elapsed * 1000, theme);
 
     for (const {digit, canvas, context} of levels) {
       context.globalAlpha = 1;

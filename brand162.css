@@ -194,3 +194,6 @@ main:has(.cover162){max-width:1220px;margin-top:0}
 .flip-project-link:is(:hover,:focus-visible) .flip-intro-track{animation-play-state:paused}
 .flip-project-link:is(:hover,:focus-visible) .flip-intro-track p{color:var(--accent)}
 .flip-project-link:focus-visible{outline:2px solid var(--accent);outline-offset:5px;border-radius:2px}
+
+.flip-levels .level-numeral{font:800 clamp(27px,4vw,50px)/1 Consolas,monospace;color:var(--accent)}
+.flip-levels .level-numeral:lang(ko){font-family:Consolas,monospace}
