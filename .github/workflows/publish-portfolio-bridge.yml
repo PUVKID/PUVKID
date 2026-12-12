@@ -1,0 +1,18 @@
+name: Publish updated portfolio design
+on:
+  push:
+    branches: [gh-pages]
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Refresh and deploy the portfolio on the default branch
+        run: gh workflow run sync-public-portfolio.yml --repo "$GITHUB_REPOSITORY" --ref main
