@@ -1,6 +1,6 @@
 const flipDotDigits = [
   '01110 11011 11011 11011 11011 11011 01110',
-  '00110 01110 00110 00110 00110 00110 01111',
+  '00100 01100 00100 00100 00100 00100 01110',
   '01110 11011 00011 00110 01100 11000 11111',
   '11110 00011 00011 01110 00011 00011 11110',
   '00011 00111 01111 11011 11111 00011 00011',
@@ -47,9 +47,10 @@ function mountFlipDot(cover) {
   let weatherReady = false;
   canvas.style.cssText = 'display:block;width:100%;height:100%';
   const symbols = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+  const readoutSymbols = 'HMONW8B406';
   const hues = {
-    dark: ['#e3caff', '#ccd9ff', '#b6eaff', '#a1f5ff', '#9dffda'],
-    light: ['#42219d', '#243a8e', '#00466f', '#00565e', '#005b46'],
+    dark: ['#f4e2ff', '#e4edff', '#d7f2ff', '#caffff', '#baffea'],
+    light: ['#341580', '#213075', '#003965', '#004752', '#004b3c'],
   };
   const seoulTime = new Intl.DateTimeFormat('en-GB', {
     timeZone: 'Asia/Seoul', hourCycle: 'h23', hour: '2-digit', minute: '2-digit', second: '2-digit',
@@ -65,7 +66,7 @@ function mountFlipDot(cover) {
   const captionNeighbors = new Uint8Array(cityForeground.length);
   const cells = Array.from({length: foreground.length + cityForeground.length}, ()=>({
     character: Math.floor(Math.random() * symbols.length),
-    next: Math.random() * 900,
+    next: Math.random() * 240,
     opacity: .29 + Math.random() * .25,
   }));
 
@@ -132,7 +133,7 @@ function mountFlipDot(cover) {
     ]) {
       if (Number.isFinite(weather?.[key])) modes.push([number.format(weather[key]) + unit, emoji + ' ' + label, key]);
     }
-    const [value, caption, kind] = modes[Math.floor(elapsed / 5) % modes.length];
+    const [value, caption, kind] = modes[Math.floor(elapsed / 4) % modes.length];
     const key = value + caption;
     if (key === lastContent) return false;
     lastContent = key;
@@ -147,14 +148,14 @@ function mountFlipDot(cover) {
         for (const row of [6, 8]) foreground[row * columnCount + separator] = 1;
       }
     } else if (kind === 'date') {
-      const dateWidth = [...value].reduce((width,char)=>width+(char==='/'?3:5),-1);
+      const dateWidth = [...value].reduce((width,char)=>width+(char==='/'?4:5),-1);
       let column = Math.floor((columnCount-dateWidth)/2);
       for (const character of value) {
         if (character === '/') {
           for (let row = 0; row < 7; row++) {
-            foreground[(4 + row) * columnCount + column + (row < 4 ? 1 : 0)] = 1;
+            foreground[(4 + row) * columnCount + column + (2-Math.floor(row/3))] = 1;
           }
-          column += 3;
+          column += 4;
         } else {
           const pattern = flipDotCompactDigits[Number(character)];
           for (const [cell,bit] of [...pattern].entries()) {
@@ -189,7 +190,7 @@ function mountFlipDot(cover) {
   function randomCell(index, elapsed) {
     const cell=cells[index];
     if(!motion.matches && elapsed>=cell.next){
-      cell.next=elapsed+55+Math.random()*660;
+      cell.next=elapsed+26+Math.random()*204;
       cell.character=(cell.character+1+Math.floor(Math.random()*(symbols.length-1)))%symbols.length;
     }
     return cell;
@@ -207,15 +208,15 @@ function mountFlipDot(cover) {
         const edge = Math.min(1, (col + 2) / 6, (columnCount - col + 1) / 6);
         const foregroundCell = foreground[index];
         const cell = randomCell(index,elapsed);
-        const letter = symbols[cell.character];
+        const letter = foregroundCell ? readoutSymbols[cell.character % readoutSymbols.length] : symbols[cell.character];
         const x = 8 + col * 18;
         const y = 10 + row * 18;
         ctx.globalAlpha = foregroundCell ? 1 : edge * cell.opacity * (neighbors[index] ? .22 : .87);
         ctx.fillStyle = foregroundCell ? colors[tone(col)] : background;
         if (foregroundCell) {
-          ctx.font = '900 23px Consolas, monospace';
+          ctx.font = '900 22px Consolas, monospace';
           ctx.strokeStyle = ctx.fillStyle;
-          ctx.lineWidth = theme === 'dark' ? .75 : 1;
+          ctx.lineWidth = 1.15;
           ctx.strokeText(letter, x, y);
         }
         ctx.fillText(letter, x, y);
@@ -234,7 +235,7 @@ function mountFlipDot(cover) {
         const x = 8 + col * 6;
         const y = 268 + row * 6;
         const cell = randomCell(index + foreground.length,elapsed);
-        const letter = symbols[cell.character];
+        const letter = cityCell ? readoutSymbols[cell.character % readoutSymbols.length] : symbols[cell.character];
         const edge = Math.min(1, (col + 3) / 11, (cityColumnCount - col + 2) / 11);
         ctx.globalAlpha = cityCell ? 1 : edge * cell.opacity * (captionNeighbors[index] ? .12 : .62);
         ctx.fillStyle = cityCell ? '#ffffff' : background;
@@ -263,7 +264,7 @@ function mountFlipDot(cover) {
     const theme = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
     const colors = hues[theme];
     const now = Date.now();
-    const sequence = motion.matches ? 0 : Math.floor(elapsed * 24);
+    const sequence = motion.matches ? 0 : Math.floor(elapsed * 48);
     const changed = updateReadout(now, elapsed);
     if (!resized && !changed && lastSequence === sequence && lastTheme === theme) return;
     lastSequence = sequence;
@@ -297,7 +298,7 @@ function mountFlipDot(cover) {
   function draw(timestamp) {
     frame = 0;
     if (!stage.isConnected) return;
-    if (timestamp - lastPaint >= 25) {
+    if (timestamp - lastPaint >= 15) {
       paint(timestamp);
       lastPaint = timestamp;
     }
