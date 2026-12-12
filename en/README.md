@@ -10,11 +10,12 @@
 <a id="-level-4--advanced"></a>
 <a id="reading-level-5"></a>
 <a id="-level-5--expert"></a>
-<p><picture><source media="(prefers-reduced-motion: reduce)" srcset="../assets/ky/mark-static.svg"><img src="../assets/ky/mark.svg" width="40" alt="" /></picture></p>
-<h1 id="project-title">Kwak Yunsuk · 곽윤석</h1>
-<p>Research, software, publications and contact details.</p>
-<p><a href="../README.md">한국어</a> &nbsp;·&nbsp; <a href="README.md">English</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=en">Open explorer ↗</a></p>
-<p><a href="docs/levels/level1.md">LEVEL 1 · Beginner</a> &nbsp;·&nbsp; <a href="docs/levels/level2.md">LEVEL 2 · Explorer</a> &nbsp;·&nbsp; <a href="docs/levels/level3.md">LEVEL 3 · Practitioner</a> &nbsp;·&nbsp; <a href="docs/levels/level4.md">LEVEL 4 · Advanced</a> &nbsp;·&nbsp; <a href="docs/levels/level5.md">LEVEL 5 · Expert</a></p>
+<p><a href="https://puvkid.github.io/PUVKID/?lang=en"><img alt="PUVKID" src="https://raw.githubusercontent.com/PUVKID/PUVKID/main/assets/pages-style/v1/logo.svg" width="38" /></a></p>
+<h1 id="project-title">PUVKID</h1>
+<p>Kwak Yunsuk · Computer vision research and software</p>
+<p><a href="https://puvkid.github.io/PUVKID/?lang=en">Open portfolio ↗</a> &nbsp;·&nbsp; <a href="#projects">Projects</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=en#project=PUVKID&amp;view=papers">Publications</a> &nbsp;·&nbsp; <a href="../README.md">한국어</a> &nbsp;·&nbsp; <a href="README.md">English</a></p>
+<p><a href="https://puvkid.github.io/PUVKID/?lang=en"><img alt="" width="540" src="https://raw.githubusercontent.com/PUVKID/PUVKID/main/assets/pages-style/v1/profile-matrix.svg" /></a></p>
+<p><strong>Reading level</strong> &nbsp; <a href="docs/levels/level1.md">1 Beginner</a> &nbsp;·&nbsp; <a href="docs/levels/level2.md">2 Explorer</a> &nbsp;·&nbsp; <a href="docs/levels/level3.md">3 Practitioner</a> &nbsp;·&nbsp; <a href="docs/levels/level4.md">4 Advanced</a> &nbsp;·&nbsp; <a href="docs/levels/level5.md">5 Expert</a></p>
 <!-- ky-reader:end -->
 
 <p align="center">
