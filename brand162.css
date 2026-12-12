@@ -147,18 +147,18 @@ html[lang=en] .cover-intro h1{font-family:Georgia,serif;font-size:clamp(35px,4.7
 
 /* Home clock, introduction and reading-level shortcuts */
 .flip-hero{
- display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.85fr);
+ display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);
  min-width:0;align-items:center;
 }
 .flip-intro{min-width:0;padding:24px 0}
-.flip-intro h2{margin:0 0 5px;color:var(--ink);font-size:clamp(22px,3vw,39px);letter-spacing:-.055em;line-height:1.1}
-.flip-intro-window{--project-row:3.3rem;height:var(--project-row);overflow:hidden;mask-image:linear-gradient(transparent,#000 15%,#000 85%,transparent)}
+.flip-intro h2{margin:0 0 8px;color:var(--ink);font-size:clamp(40px,6vw,88px);letter-spacing:-.07em;line-height:1}
+.flip-intro-window{--project-row:4.25rem;height:var(--project-row);overflow:hidden;mask-image:linear-gradient(transparent,#000 15%,#000 85%,transparent)}
 .flip-intro-track{
  animation:flip-intro-rise calc(var(--project-count) * 2.25s) var(--project-easing,linear) infinite;
 }
 .flip-intro-track p{
- margin:0;padding-right:8px;height:var(--project-row);display:flex;align-items:center;
- font-size:clamp(14px,1.55vw,19px);line-height:1.22;color:var(--muted);text-wrap:balance;
+ margin:0;padding-right:clamp(8px,3vw,35px);height:var(--project-row);display:flex;align-items:center;
+ font-size:clamp(17px,2.35vw,29px);line-height:1.18;color:var(--muted);text-wrap:balance;
 }
 @keyframes flip-intro-rise{
  to{transform:translateY(calc(-100% + var(--project-row)))}
