@@ -56,7 +56,8 @@ function polishKorean(value){
   .replace(/(?<![가-힣])조작[ \t]+부(?!품)/g,'조작부')
   .replace(/(?<![가-힣])과[ \t]+제(?=[ \t]+조건)/g,'과제')
   .replace(/(?<![가-힣])한[ \t]+도(?=[ \t]+응답|는[ \t]+읽기)/g,'한도')
-  .replace(/(?<![가-힣])일[ \t]+시(?=[ \t]+(?:오류|노드)|적으로)/g,'일시');
+  .replace(/(?<![가-힣])일[ \t]+시(?=[ \t]+(?:오류|노드)|적으로)/g,'일시')
+  .replace(/(?<![가-힣])전체[ \t]*(\d+)[ \t]*조건(?![가-힣])/g,'전체 $1개 조건');
 }
 const titleOf=k=>polishKorean(titles.get(project.id)?.[k]||'')||fileName(k);
 
@@ -123,7 +124,21 @@ function header(){
  (privateMode?'':'<nav class="nav">'+nav.map(([k,title])=>'<a class="'+((k==='papers'?state.view==='papers':k==='profile'?p==='PUVKID'&&state.view!=='papers':p!=='PUVKID')?'is':'')+'" href="'+(k?link('PUVKID',k==='profile'?'doc':'papers'):'#')+'">'+title+'</a>').join('')+'</nav>')+
  '<div class="actions"><button class="lang" id="language">'+t('EN','한국어')+'</button><button id="theme" aria-label="'+t('테마 변경','Change theme')+'">'+icon(calcTheme()==='dark'?'sun':'moon')+'</button><a class="btn" href="'+(privateMode?repoURL(disk.project.id):'https://github.com/PUVKID')+'" aria-label="GitHub"><span class="gittext">GitHub</span>'+icon('ext',16)+'</a></div></div>';
  $('#theme').onclick=()=>{const next=calcTheme()==='dark'?'light':'dark';localStorage.setItem('ky-theme',next);document.documentElement.dataset.theme=next;header();$('#theme').focus({preventScroll:true});if($('#plot'))$('#metric').dispatchEvent(new Event('change'))};
- $('#language').onclick=()=>{lang=1-lang;localStorage.setItem('reader-language',t('ko','en'));history.replaceState(null,'','?lang='+t('ko','en')+location.hash);const q=params();if(q.file&&project&&isMD(q.file)&&otherLang(q.file)!==q.file){q.file=otherLang(q.file);history.replaceState(null,'','#'+new URLSearchParams(q))}render()};
+ $('#language').onclick=()=>{
+   lang=1-lang;
+   localStorage.setItem('reader-language',t('ko','en'));
+   const url=new URL(location.href);
+   url.searchParams.set('lang',t('ko','en'));
+   const q=params();
+   if(q.file&&project?.id===q.project&&isMD(q.file)){
+     const translated=otherLang(q.file);
+     if(translated!==q.file)url.hash=link(q.project,q.view||'doc',translated,{level:q.level,anchor:q.anchor}).slice(1);
+   }
+   history.replaceState(history.state,'',url);
+   render();
+   $('#language').focus({preventScroll:true});
+ };
+
  $('footer').innerHTML='<span>© PUVKID</span><div class="foot">'+(privateMode?'': '<a href="https://orcid.org/0009-0004-0207-4000">ORCID ↗</a><a href="'+link('PUVKID','papers')+'">'+t('논문','Publications')+'</a>')+'<a href="#top" id="toplink">'+t('맨 위로 ↑','Top ↑')+'</a></div>';
  $('#toplink').onclick=e=>{e.preventDefault();scrollTo(0,0)};
 }
@@ -457,7 +472,10 @@ function compare({files}){
 
 function resolveLink(value,file){
  if(!value||(!privateMode&&withheld.test(safeDecode(value))))return '';
- if(value.startsWith('#'))return h('doc',file,{anchor:safeDecode(value.slice(1))});
+ const route=params();
+ const levelFor=anchor=>anchor.match(/^(?:user-content-)?reading-level-([1-5])$/i)?.[1]||route.level;
+ const sameDocument=anchor=>h(route.view||'doc',route.file||'',{level:levelFor(anchor),anchor});
+ if(value.startsWith('#'))return sameDocument(safeDecode(value.slice(1)));
  let url;
  try{url=new URL(value,'https://github.com/PUVKID/'+project.id+'/blob/main/'+enc(file))}catch{return ''}
  if(!['https:','mailto:'].includes(url.protocol))return '';
@@ -467,8 +485,8 @@ function resolveLink(value,file){
  if(!target)return link(match[1]);
  const folder=match[2]==='tree'||(project.id===match[1]&&!Object.hasOwn(index,target)&&Object.keys(index).some(k=>k.startsWith(target+'/')));
  const anchored=safeDecode(url.hash.slice(1));
- if(match[1]===project.id&&target===file&&anchored)return h('doc',file,{anchor:anchored});
- return link(match[1],folder?'files':'doc',target,{anchor:anchored});
+ if(match[1]===project.id&&target===file&&anchored)return sameDocument(anchored);
+ return link(match[1],folder?'files':'doc',target,{anchor:anchored,level:!folder&&isMD(target)?levelFor(anchored):''});
 }
 function markdown(text,file,container){
  const node=document.createElement('article');
@@ -598,7 +616,7 @@ function markdown(text,file,container){
  const makeSlug=text=>text.toLowerCase().replace(/[^\p{L}\p{N} \-_]/gu,'').replace(/ /g,'-');
  for(const [heading,original] of originalHeading){
    const old=makeSlug(original),fixed=makeSlug(heading.textContent.trim());
-   if(old!==fixed){
+   if(old!==fixed||!heading.matches('h2,h3')){
     if(old&&!anchors.has(old))anchors.set(old,heading);
     if(fixed&&!anchors.has(fixed))anchors.set(fixed,heading);
    }
@@ -606,6 +624,7 @@ function markdown(text,file,container){
  const headings=[...node.querySelectorAll('h2,h3')].filter(item=>item.textContent.trim());
  const wrapper=el('div');wrapper.className='reader-document';
  const current=params().anchor;
+ const findAnchor=(key='')=>anchors.get(key)||anchors.get(key.startsWith('user-content-')?key.slice(13):'user-content-'+key);
  const used=new Set();
  const seen=new Set();
  const tocLinks=[];
@@ -620,6 +639,16 @@ function markdown(text,file,container){
    if(target.matches('h1,h2,h3,h4,h5,h6')){target.tabIndex=-1;target.focus({preventScroll:true})}
    target.scrollIntoView({block:'start'});
  }
+ node.addEventListener('click',event=>{
+   const anchor=event.target.closest('a[href^="#project="]');
+   if(!anchor||event.defaultPrevented||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+   const q=params(),destination=Object.fromEntries(new URLSearchParams(anchor.hash.slice(1)));
+   if(destination.project!==q.project||destination.view!==q.view||destination.level!==q.level||(destination.file||'')!==(q.file||''))return;
+   const target=findAnchor(destination.anchor);
+   if(!target?.isConnected)return;
+   event.preventDefault();
+   move(target,destination.anchor);
+ });
  if(headings.length>2){
    wrapper.classList.add('with-toc');
    const toc=el('details','<summary>'+t('문서 목차','On this page')+' <small>'+headings.length+'</small></summary>');toc.className='toc';
@@ -662,9 +691,10 @@ function markdown(text,file,container){
    wallpaper.append(...wallpaperTables);node.append(wallpaper);
  }
  wrapper.append(node);container.append(wrapper);
- if(current&&anchors.has(current)){
+ const incoming=current&&findAnchor(current);
+ if(incoming){
    for(const [slug,a] of tocLinks)if(slug===current)a.setAttribute('aria-current','location');
-   requestAnimationFrame(()=>move(anchors.get(current)));
+   requestAnimationFrame(()=>{if(incoming.isConnected)move(incoming);});
  }
 }
 
