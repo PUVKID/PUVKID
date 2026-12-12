@@ -147,7 +147,7 @@ html[lang=en] .cover-intro h1{font-family:Georgia,serif;font-size:clamp(35px,4.7
 
 /* Home clock, introduction and reading-level shortcuts */
 .flip-hero{
- display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);
+ display:grid;grid-template-columns:minmax(0,3fr) minmax(0,7fr);
  min-width:0;align-items:center;
 }
 .flip-intro{min-width:0;padding:24px 0}
