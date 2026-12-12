@@ -246,6 +246,10 @@ function readingSteps(){
  cards.map(({name,desc,k})=>'<a href="'+link(archive?'Lung-CT-Privacy-Project':project.id,'level','',{level:k})+'"><small>'+t('레벨 ','LEVEL ')+k+'</small><strong>'+name+'</strong><span>'+desc+'</span>'+icon('arrow',16)+'</a>').join('')+
  '</div></section>';
 }
+const lungRound12Guide='Conv1 블러 OK-NG 실험/12차/docs/차수설명.md';
+function isLungRound12Guide(repo,file){
+ return repo==='Lung-CT-Privacy-Project'&&(file===lungRound12Guide||file==='en/docs/lung12.md');
+}
 function overview({files,docs,revisions}){
  const groups=new Map();
  for(const path of files){
@@ -256,9 +260,10 @@ function overview({files,docs,revisions}){
  const quick=[...new Set([otherLang('README.md'),otherLang('docs/RESEARCH_STAGES.md'),otherLang('docs/PAPERS.md')])].filter(k=>Object.hasOwn(index,k));
  $('#content').innerHTML=readingSteps()+storyOverview(revisions)+
  (quick.length?'<section class="reader-quick section"><div class="reader-section-head"><h2>'+t('프로젝트 문서','Project documentation')+'</h2><a class="textlink" href="'+h('docs')+'">'+t('모든 문서','All documents')+' '+icon('arrow',14)+'</a></div><div class="reader-quick-list">'+quick.map(k=>fileRow(k)).join('')+'</div></section>':'')+
- '<div id="special"></div><details class="reader-repository"><summary>'+t('저장소 구성','Repository contents')+' <small>'+number(files.length)+t('개 파일',' files')+'</small></summary><div class="panel"><div class="bar" aria-hidden="true">'+rows.map((r,i)=>'<i style="width:'+r[1]/files.length*100+'%;background:'+catColors[i]+'"></i>').join('')+'</div><div class="legend">'+rows.map((r,i)=>'<span style="--c:'+catColors[i]+'">'+r[0]+' <b>'+number(r[1])+'</b></span>').join('')+'</div><div class="row"><a class="btn" href="'+h('files')+'">'+t('파일 탐색','Browse files')+'</a><a class="btn" href="'+h('compare')+'">'+t('두 파일 비교','Compare files')+'</a></div></div></details>';
+ (project.id==='Lung-CT-Privacy-Project'&&Object.hasOwn(index,lungRound12Guide)?'<p class="story-source"><a class="textlink" href="'+h('doc',otherLang(lungRound12Guide))+'"><span>'+t('12차 블러 성능 그래프','Round 12 blur performance chart')+'</span>'+icon('arrow',14)+'</a></p>':'')+
+ (project.id==='Indoor-Air-Monitor-Project'&&!privateMode?'<div id="special"></div>':'')+'<details class="reader-repository"><summary>'+t('저장소 구성','Repository contents')+' <small>'+number(files.length)+t('개 파일',' files')+'</small></summary><div class="panel"><div class="bar" aria-hidden="true">'+rows.map((r,i)=>'<i style="width:'+r[1]/files.length*100+'%;background:'+catColors[i]+'"></i>').join('')+'</div><div class="legend">'+rows.map((r,i)=>'<span style="--c:'+catColors[i]+'">'+r[0]+' <b>'+number(r[1])+'</b></span>').join('')+'</div><div class="row"><a class="btn" href="'+h('files')+'">'+t('파일 탐색','Browse files')+'</a><a class="btn" href="'+h('compare')+'">'+t('두 파일 비교','Compare files')+'</a></div></div></details>';
  mountStoryExcerpts($('#story-timeline'));
- if(!privateMode)special(project.id,sequence).catch(()=>{if($('#special'))$('#special').textContent=t('데이터 원문은 파일 탐색에서 확인할 수 있습니다.','Open Files for the source data.')});
+ if($('#special'))mountProjectChart(project.id,sequence,$('#special'));
 }
 function storyOverview(revisions){
  const story=typeof projectStories==='undefined'?null:projectStories[project.id];
@@ -285,7 +290,7 @@ function storyOverview(revisions){
    return '<li><span class="story-index" aria-hidden="true">'+String(i+1).padStart(2,'0')+'</span><div>'+
     (item.badge&&item.badge!==heading?'<small class="story-stage">'+esc(item.badge)+'</small>':'')+
     '<h4>'+esc(heading)+'</h4><p class="story-excerpt" data-path="'+esc(path)+'"></p>'+
-    '<a class="textlink" href="'+h('doc',path)+'">'+t('이 차수 읽기','Read this revision')+' '+icon('arrow',14)+'</a>'+
+    '<a class="textlink story-read-link" href="'+h('doc',path)+'"><span>'+t('이 차수 읽기','Read this revision')+'</span>'+icon('arrow',14)+'</a>'+
     (item.paths.length>1?'<details class="story-related"><summary>'+t('관련 문서','Related documents')+' '+number(item.paths.length-1)+'</summary>'+item.paths.slice(1).map(k=>fileRow(k)).join('')+'</details>':'')+
     '</div></li>';
   }).join('')+'</ol></section>':'')+
@@ -589,7 +594,14 @@ async function reader(view,path,seq){
    const text=await contents(file);
    if(seq!==sequence)return;
    loading.remove();
-   if(isMD(file))markdown(text,file,target);
+   if(isMD(file)){
+    markdown(text,file,target);
+    if(!privateMode&&isLungRound12Guide(project.id,file)){
+     const chart=el('section');chart.className='reader-round-chart';chart.id='round-12-results';
+     target.querySelector('.doc-toolbar')?.after(chart);
+     mountProjectChart(project.id,seq,chart);
+    }
+   }
    else if(file.endsWith('.ipynb')){
     const notebook=JSON.parse(text);
     for(const cell of notebook.cells||[]){
@@ -615,24 +627,29 @@ async function reader(view,path,seq){
    loading.querySelector('.retry-doc').onclick=()=>reader(view,path,seq);
  }
 }
-async function special(id,seq){
+function mountProjectChart(repo,seq,slot){
+ special(repo,seq,slot).catch(()=>{
+  if(seq===sequence&&slot.isConnected)slot.textContent=t('결과 그래프를 불러오지 못했습니다. 문서에서 원본 데이터를 확인할 수 있습니다.','The chart could not be loaded. The source data is linked in the document.');
+ });
+}
+async function special(id,seq,slot){
  const air=id==='Indoor-Air-Monitor-Project',ct=id==='Lung-CT-Privacy-Project';
  if(!air&&!ct)return;
- const data=await getJSON(air?'air.json':'lung.json');if(seq!==sequence)return;
- const metrics=air?['CO₂ · ppm','PM2.5 · µg/m³','DHT · °C','DHT · %']:[t('원본 단위 정확도','Source accuracy'),t('원본 단위 AUC','Source AUC'),t('특징 프라이버시','Feature privacy'),t('영상 프라이버시','Photo privacy')];
+ const data=await getJSON(air?'air.json':'lung.json');if(seq!==sequence||!slot.isConnected)return;
+ const metrics=air?['CO₂ · ppm','PM2.5 · µg/m³','DHT · °C','DHT · %']:[t('원본 단위 정확도','Source accuracy'),t('원본 단위 AUC','Source AUC'),t('특징 프라이버시','Feature privacy'),t('영상 프라이버시','Image privacy')];
  const modes=ct?[...new Set(data.map(r=>r.mode))]:[];
  const path=air?'코드/최종/CSV 파이썬 코드/air_log.csv':'Conv1 블러 OK-NG 실험/12차/results/summary.csv';
  const title=air?t('시간별 센서 평균','Hourly sensor means'):t('12차 · 블러 강도별 성능','Round 12 · Blur sensitivity');
- $('#special').innerHTML='<div class="panel"><div class="spread"><h2>'+title+'</h2><span class="caption">'+(air?number(data.count)+t('행',' rows'):data.length+t('개 조건',' conditions'))+'</span></div><div class="controls"><div class="row"><select id="metric" aria-label="'+t('지표','Metric')+'">'+metrics.map(m=>'<option>'+m+'</option>').join('')+'</select>'+(ct?'<select id="mode" aria-label="Training">'+modes.map(m=>'<option value="'+m+'">'+(m==='full_finetune'?t('전체 미세 조정','Full fine-tuning'):t('분리 학습','Split training'))+'</option>').join('')+'</select>':'')+'</div><output class="readout"></output></div><canvas class="chart" id="plot" role="img" aria-label="'+esc(title)+'"></canvas><input id="position" type="range" min="0" aria-label="'+t('데이터 지점','Data point')+'"><div class="spread"><small id="range"></small><a class="textlink" href="'+h('doc',path)+'">'+t('원본 데이터','Source data')+' ↗</a></div></div>';
- const plot=$('#plot'),slider=$('#position'),metric=$('#metric');
+ slot.innerHTML='<div class="panel"><div class="spread"><h2>'+title+'</h2><span class="caption">'+(air?number(data.count)+t('행',' rows'):data.length+t('개 조건',' conditions'))+'</span></div><div class="controls"><div class="row"><select id="metric" aria-label="'+t('지표','Metric')+'">'+metrics.map(m=>'<option>'+m+'</option>').join('')+'</select>'+(ct?'<select id="mode" aria-label="'+t('학습 방식','Training mode')+'">'+modes.map(m=>'<option value="'+m+'">'+(m==='full_finetune'?t('전체 미세 조정','Full fine-tuning'):t('분리 학습','Split training'))+'</option>').join('')+'</select>':'')+'</div><output class="readout"></output></div><canvas class="chart" id="plot" role="img" aria-label="'+esc(title)+'"></canvas><input id="position" type="range" min="0" aria-label="'+t('데이터 지점','Data point')+'"><div class="spread"><small id="range"></small><a class="textlink" href="'+h('doc',path)+'">'+'<span>'+t('원본 데이터','Source data')+'</span>'+icon('ext',14)+'</a></div></div>';
+ const plot=slot.querySelector('#plot'),slider=slot.querySelector('#position'),metric=slot.querySelector('#metric'),mode=slot.querySelector('#mode');
  const draw=()=>{
   const idx=metric.selectedIndex;
-  const rows=air?data.rows.map(r=>[r[0]+':00',r[idx+1]]):data.filter(x=>x.mode===$('#mode').value).sort((a,b)=>+a.sigma- +b.sigma).map(r=>['σ '+r.sigma,Number(r[['source_acc','source_auc','feature_privacy','photo_privacy'][idx]])]);
+  const rows=air?data.rows.map(r=>[r[0]+':00',r[idx+1]]):data.filter(x=>x.mode===mode.value).sort((a,b)=>+a.sigma- +b.sigma).map(r=>['σ '+r.sigma,Number(r[['source_acc','source_auc','feature_privacy','photo_privacy'][idx]])]);
   slider.max=rows.length-1;if(!slider.dataset.ready){slider.value=0;slider.dataset.ready=1}
   const cursor=Math.max(0,Math.min(+slider.value,rows.length-1));
   slider.setAttribute('aria-valuetext',rows[cursor][0]+' · '+(rows[cursor][1]??t('미측정','Unavailable')));
-  $('.readout').textContent=rows[cursor][0]+'   ·   '+(rows[cursor][1]===null?'—':+rows[cursor][1].toFixed(5));
-  $('#range').textContent=rows[0][0]+'  →  '+rows.at(-1)[0];
+  slot.querySelector('.readout').textContent=rows[cursor][0]+'   ·   '+(rows[cursor][1]===null?'—':+rows[cursor][1].toFixed(5));
+  slot.querySelector('#range').textContent=rows[0][0]+'  →  '+rows.at(-1)[0];
   const values=rows.map(x=>x[1]).filter(x=>x!==null);
   const min=ct?0:Math.min(...values),max=ct?Math.max(1,...values):Math.max(...values);
   const d=Math.min(window.devicePixelRatio||1,2),w=plot.clientWidth,y=plot.clientHeight;
@@ -665,7 +682,7 @@ async function special(id,seq){
  }
  plot.onpointerdown=choosePoint;
  plot.onpointermove=event=>{if(event.pointerType==='mouse')choosePoint(event)};
- slider.oninput=metric.onchange=draw;if(ct)$('#mode').onchange=draw;
+ slider.oninput=metric.onchange=draw;if(mode)mode.onchange=draw;
  draw();
 }
 async function render(){

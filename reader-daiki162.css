@@ -333,3 +333,17 @@ main:has(.reader-interface){max-width:1320px}
  }
 }
 @keyframes diagram-edge-travel{from{stroke-dashoffset:0}to{stroke-dashoffset:-48}}
+
+/* Use Korean text metrics on badges and keep arrows attached to UI link labels. */
+.reader-interface :is(.reader-level-choices small,.revision-summary>li>a>small,.story-stage):lang(ko){
+ font:600 .8rem/1.35 Studio,"Malgun Gothic",sans-serif;letter-spacing:0;
+}
+.reader-interface a.textlink:has(>svg){
+ display:inline-flex;align-items:center;gap:5px;max-width:100%;vertical-align:baseline;
+}
+.reader-interface a.textlink>svg{display:block;flex:none}
+.reader-interface .story-read-link{white-space:nowrap}
+.reader-interface .reader-round-chart{margin:0 0 clamp(20px,4vw,38px)}
+.reader-interface .reader-round-chart .controls{display:flex;flex-wrap:wrap;gap:10px 14px}
+.reader-interface .reader-round-chart .controls>.row{flex-wrap:wrap}
+.reader-interface .reader-round-chart .readout{font-variant-numeric:tabular-nums}
