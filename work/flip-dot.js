@@ -12,17 +12,11 @@ const flipDotDigits = [
 ].map(pattern => pattern.replaceAll(' ', ''));
 
 const flipDotLetters = Object.fromEntries(Object.entries({
-  D: '11100 11010 11001 11001 11001 11010 11100',
   E: '11111 11000 11000 11110 11000 11000 11111',
-  K: '11001 11010 11100 11000 11100 11010 11001',
   L: '11000 11000 11000 11000 11000 11000 11111',
-  N: '11001 11101 11101 11011 11011 11001 11001',
   O: '01110 11011 11011 11011 11011 11011 01110',
-  R: '11110 11011 11011 11110 11100 11010 11001',
   S: '01111 11000 11000 01110 00011 00011 11110',
   U: '11011 11011 11011 11011 11011 11011 01110',
-  W: '10001 10001 10001 10101 10101 11111 01010',
-  Y: '11011 11011 01010 00100 00100 00100 00100',
 }).map(([letter, pattern]) => [letter, pattern.replaceAll(' ', '')]));
 
 function mountFlipDot(cover) {
@@ -39,14 +33,9 @@ function mountFlipDot(cover) {
     dark: ['#e3caff', '#ccd9ff', '#b6eaff', '#a1f5ff', '#9dffda'],
     light: ['#42219d', '#243a8e', '#00466f', '#00565e', '#005b46'],
   };
-  const cities = [
-    ['SEOUL', 'Asia/Seoul'], ['LONDON', 'Europe/London'], ['NEW YORK', 'America/New_York'],
-  ].map(([name, timeZone]) => ({
-    name,
-    format: new Intl.DateTimeFormat('en-GB', {
-      timeZone, hourCycle: 'h23', hour: '2-digit', minute: '2-digit', second: '2-digit',
-    }),
-  }));
+  const seoulTime = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Asia/Seoul', hourCycle: 'h23', hour: '2-digit', minute: '2-digit', second: '2-digit',
+  });
   const columnCount = 49;
   const rowCount = 15;
   const cityColumnCount = columnCount * 2 - 1;
@@ -68,7 +57,6 @@ function mountFlipDot(cover) {
   let firstFrame;
   let lastSecond;
   let lastPaint = -Infinity;
-  let city;
   let lastSequence;
   let lastTheme;
   let frame = 0;
@@ -81,22 +69,20 @@ function mountFlipDot(cover) {
     }
   }
 
-  function updateTime(now, elapsed) {
+  function updateTime(now) {
     foreground.fill(0);
     cityForeground.fill(0);
-    city = cities[Math.floor(elapsed / 8) % cities.length];
-    const time = city.format.format(now).replaceAll(':', '');
+    const time = seoulTime.format(now).replaceAll(':', '');
     for (const [index, digit] of [...time].entries()) {
       stamp(flipDotDigits[digit], foreground, columnCount, digitColumns[index], 4);
     }
     for (const separator of [16, 30]) {
       for (const row of [6, 8]) foreground[row * columnCount + separator] = 1;
     }
-    const cityWidth = [...city.name].reduce((width, letter) => width + (letter === ' ' ? 3 : 6), -1);
-    let left = Math.floor((cityColumnCount - cityWidth) / 2);
-    for (const letter of city.name) {
-      if (letter !== ' ') stamp(flipDotLetters[letter], cityForeground, cityColumnCount, left, 0);
-      left += letter === ' ' ? 3 : 6;
+    const city = 'SEOUL';
+    const left = Math.floor((cityColumnCount - (city.length * 6 - 1)) / 2);
+    for (const [index, letter] of [...city].entries()) {
+      stamp(flipDotLetters[letter], cityForeground, cityColumnCount, left + index * 6, 0);
     }
   }
 
@@ -170,7 +156,7 @@ function mountFlipDot(cover) {
     const sequence = Math.floor(elapsed * 24);
     const timeChanged = lastSecond !== second;
     if (timeChanged) {
-      updateTime(now, elapsed);
+      updateTime(now);
       lastSecond = second;
     }
     if (!resized && !timeChanged && lastSequence === sequence && lastTheme === theme) return;
@@ -232,4 +218,75 @@ function mountFlipDot(cover) {
   theme.observe(document.documentElement, {attributeFilter:['data-theme']});
   lifecycle.observe(stage.closest('main'), {childList:true});
   refresh();
+}
+
+const seoulWeatherURL = 'https://api.open-meteo.com/v1/forecast?latitude=37.5665&longitude=126.9780&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m&timezone=Asia%2FSeoul&wind_speed_unit=ms';
+const seoulConditions = [
+  [[0], '맑음', 'Clear'],
+  [[1], '대체로 맑음', 'Mainly clear'],
+  [[2], '구름 조금', 'Partly cloudy'],
+  [[3], '흐림', 'Overcast'],
+  [[45, 48], '안개', 'Fog'],
+  [[51, 53, 55, 56, 57], '이슬비', 'Drizzle'],
+  [[61, 63, 65, 66, 67, 80, 81, 82], '비', 'Rain'],
+  [[71, 73, 75, 77, 85, 86], '눈', 'Snow'],
+  [[95, 96, 99], '뇌우', 'Thunderstorms'],
+];
+let seoulWeatherRequest;
+let seoulWeatherExpires = 0;
+
+function readSeoulWeather() {
+  if (seoulWeatherRequest && Date.now() < seoulWeatherExpires) return seoulWeatherRequest;
+  seoulWeatherExpires = Date.now() + 15 * 60 * 1000;
+  seoulWeatherRequest = fetch(seoulWeatherURL, {signal: AbortSignal.timeout(7000)})
+    .then(async response => {
+      if (!response.ok) throw Error(response.status);
+      const {current} = await response.json();
+      if (!current || !Number.isFinite(current.temperature_2m)) throw Error('Missing current conditions');
+      return current;
+    })
+    .catch(error => {
+      seoulWeatherExpires = Date.now() + 60 * 1000;
+      throw error;
+    });
+  return seoulWeatherRequest;
+}
+
+function mountSeoulWeather(panel, language) {
+  if (!panel) return;
+  const korean = language === 'ko';
+  const formatDate = new Intl.DateTimeFormat(korean ? 'ko-KR' : 'en-GB', {
+    timeZone: 'Asia/Seoul', month: 'short', day: 'numeric', weekday: 'short',
+  });
+  const readings = panel.querySelector('.seoul-readings');
+  const weatherSource = panel.querySelector('.seoul-source');
+  const date = panel.querySelector('time');
+  const number = new Intl.NumberFormat(language, {maximumFractionDigits: 1});
+  const now = new Date();
+  date.dateTime = now.toLocaleDateString('sv-SE', {timeZone: 'Asia/Seoul'});
+  date.textContent = formatDate.format(now);
+  readings.textContent = korean ? '날씨 확인 중' : 'Getting weather';
+  readSeoulWeather().then(current => {
+    if (!panel.isConnected) return;
+    const condition = seoulConditions.find(([codes]) => codes.includes(current.weather_code));
+    const labels = [number.format(current.temperature_2m) + '°C'];
+    if (condition) labels.unshift(condition[korean ? 1 : 2]);
+    for (const [key, label, unit] of [
+      ['apparent_temperature', korean ? '체감' : 'Feels like', '°C'],
+      ['relative_humidity_2m', korean ? '습도' : 'Humidity', '%'],
+      ['wind_speed_10m', korean ? '바람' : 'Wind', ' m/s'],
+    ]) {
+      if (Number.isFinite(current[key])) labels.push(label + ' ' + number.format(current[key]) + unit);
+    }
+    readings.replaceChildren(...labels.map(label => {
+      const span = document.createElement('span');
+      span.textContent = label;
+      return span;
+    }));
+    if (current.time) readings.title = (korean ? '서울 기준 ' : 'Seoul time ') + current.time.replace('T', ' ');
+    weatherSource.hidden = false;
+  }).catch(() => {
+    if (!panel.isConnected) return;
+    readings.textContent = korean ? '날씨를 불러올 수 없습니다' : 'Weather unavailable';
+  });
 }
