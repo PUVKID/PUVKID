@@ -101,6 +101,7 @@ function mountFlipDot(cover) {
   }
 
   function drawBoard(colors, sequence, theme) {
+    const background = theme === 'dark' ? '#ffffff' : '#000000';
     ctx.font = '900 22px Consolas, monospace';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
@@ -109,8 +110,8 @@ function mountFlipDot(cover) {
       for (let col = 0; col < columnCount; col++) {
         const index = row * columnCount + col;
         const edge = Math.min(1, (col + 2) / 6, (columnCount - col + 1) / 6);
-        ctx.globalAlpha = foreground[index] ? 1 : edge * (.095 + .029 * ((col * 3 + row * 5) % 5));
-        ctx.fillStyle = colors[tone(col)];
+        ctx.globalAlpha = foreground[index] ? 1 : edge * (.19 + .025 * ((col * 3 + row * 5) % 5));
+        ctx.fillStyle = foreground[index] ? colors[tone(col)] : background;
         ctx.fillText(symbolAt(index, sequence), 8 + col * 18, 10 + row * 18);
       }
     }
@@ -127,8 +128,8 @@ function mountFlipDot(cover) {
         const y = 271 + row * 9;
         const letter = symbolAt(index + foreground.length, sequence);
         const edge = Math.min(1, (col + 3) / 11, (cityColumnCount - col + 2) / 11);
-        ctx.globalAlpha = cityCell ? 1 : edge * (.06 + .025 * ((col + row * 2) % 5));
-        ctx.fillStyle = cityCell ? '#ffffff' : colors[tone(Math.floor(col / 2))];
+        ctx.globalAlpha = cityCell ? 1 : edge * (.12 + .022 * ((col + row * 2) % 5));
+        ctx.fillStyle = cityCell ? '#ffffff' : background;
         if (cityCell && theme === 'light') ctx.strokeText(letter, x, y);
         ctx.fillText(letter, x, y);
       }
