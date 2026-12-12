@@ -128,8 +128,7 @@ function portfolioIntro(projects){
  [...projects,...projects.slice(0,1)].map(project=>'<p data-project="'+esc(project.id)+'">'+esc(project.title[1])+'</p>').join('')+
  '</div></a></div>'+
  '<div class="seoul-panel"><div aria-hidden="true" class="wave-art"><img src="work/flip-dot.svg?v=166" alt="" width="880" height="330"></div>'+
- '<span class="seoul-matrix-label" aria-hidden="true"></span><div class="sr-only" data-seoul-details></div>'+
- '<a class="seoul-source" href="https://open-meteo.com/en/license" title="Open-Meteo · CC BY 4.0" aria-label="'+t('날씨 데이터 출처 · Open-Meteo','Weather data source · Open-Meteo')+'" hidden>ⓘ</a></div></div>'+
+ '<time class="sr-only" data-seoul-time="'+t('서울 시간','Seoul time')+'"></time></div></div>'+
  '<nav class="flip-levels" aria-label="'+t('읽기 수준','Reading level')+'">'+
  readingLevels.map(([en,ko],i)=>'<a href="'+link('PUVKID','level','',{level:i+1})+'" aria-label="'+t('레벨 ','LEVEL ')+(i+1)+' '+t(ko,en)+'"><small>'+t('레벨','LEVEL')+'</small><span class="level-numeral" aria-hidden="true">'+(i+1)+'</span><strong>'+t(ko,en)+'</strong></a>').join('')+
  '</nav></section>';
@@ -149,7 +148,7 @@ function home(){
  const intro=portfolioIntro(all);
  const title=intro?'<h2 id="projects-title">'+t('프로젝트','Projects')+'</h2>':'<h1 id="projects-title">'+t('프로젝트','Projects')+'</h1>';
  root.innerHTML=intro+'<section class="project-index" aria-labelledby="projects-title"><div class="project-heading"><div class="project-title">'+title+'<span class="count" id="count" role="status"></span></div>'+searchBox(t('프로젝트 · 기술 검색','Search projects and technologies'))+'</div><div class="project-filters"><div class="filters" role="group" aria-label="'+t('프로젝트 분야','Project categories')+'">'+groups.map((name,i)=>'<button type="button" data-group="'+i+'" aria-pressed="'+(i===0)+'">'+esc(name)+'</button>').join('')+'</div></div><div id="results" class="list project-grid"></div></section>';
- mountFlipDot(root.querySelector('.cover162'));
+ mountFlipDot(root.querySelector('.cover162 .wave-art'));
  bindProjectLink(root.querySelector('.flip-project-link'));
  let group=0;
  function show(){
@@ -232,11 +231,11 @@ function showShell(view,sections){
 }
 const catColors=['#108d80','#59b68b','#d9a341','#dc7857','#6389ab','#978ca8'];
 const readingLevels=[
- ['Beginner','입문','무엇을 만들었는지','Purpose and outcome'],
- ['Explorer','탐색','작동 흐름','How it works'],
- ['Practitioner','실습','실행과 결과 확인','Run and inspect'],
- ['Advanced','심화','구현과 설계 근거','Implementation and design'],
- ['Expert','전문','실험 근거와 한계','Evidence and limitations'],
+ ['Beginner','입문자','무엇을 만들었는지','Purpose and outcome'],
+ ['Explorer','초급자','작동 흐름','How it works'],
+ ['Practitioner','중급자','실행과 결과 확인','Run and inspect'],
+ ['Advanced','고급자','구현과 설계 근거','Implementation and design'],
+ ['Expert','전문가','실험 근거와 한계','Evidence and limitations'],
 ];
 function readingSteps(){
  const archive=project.id==='Lung-CT-Study-1-Archive';

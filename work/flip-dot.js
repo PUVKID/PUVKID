@@ -1,6 +1,6 @@
 const flipDotDigits = [
   '01110 11011 11011 11011 11011 11011 01110',
-  '00100 01100 00100 00100 00100 00100 01110',
+  '00110 01110 00110 00110 00110 00110 01111',
   '01110 11011 00011 00110 01100 11000 11111',
   '11110 00011 00011 01110 00011 00011 11110',
   '00011 00111 01111 11011 11111 00011 00011',
@@ -11,348 +11,187 @@ const flipDotDigits = [
   '01110 11011 11011 01111 00011 00011 01110',
 ].map(pattern => pattern.replaceAll(' ', ''));
 
-const flipDotCompactDigits = [
-  '0110 1001 1001 1001 1001 0110',
-  '0010 0110 0010 0010 0010 0111',
-  '1110 0001 0010 0100 1000 1111',
-  '1110 0001 0110 0001 0001 1110',
-  '1001 1001 1111 0001 0001 0001',
-  '1111 1000 1110 0001 0001 1110',
-  '0111 1000 1110 1001 1001 0110',
-  '1111 0001 0010 0100 0100 0100',
-  '0110 1001 0110 1001 1001 0110',
-  '0110 1001 1001 0111 0001 1110',
-].map(pattern => pattern.replaceAll(' ', ''));
-
-function mountFlipDot(cover) {
-  if (!cover) return;
-  const stage = cover.querySelector('.wave-art');
-  const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const image = stage.querySelector('img');
+function mountFlipDot(picture) {
+  if (!picture) return;
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const stage = picture.closest('.flip-hero');
+  const timeLabel = stage.querySelector('[data-seoul-time]');
+  const image = picture.querySelector('img');
   const canvas = document.createElement('canvas');
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
-  const details = cover.querySelector('[data-seoul-details]');
-  const captionText = cover.querySelector('.seoul-matrix-label');
-  const source = cover.querySelector('.seoul-source');
-  const day = new Intl.DateTimeFormat('en-GB', {
-    timeZone: 'Asia/Seoul', weekday: 'long',
-  });
-  const seoulDate = new Intl.DateTimeFormat('sv-SE', {
-    timeZone: 'Asia/Seoul', year: '2-digit', month: '2-digit', day: '2-digit',
-  });
-  const number = new Intl.NumberFormat('en', {maximumFractionDigits: 1});
-  const sample = document.createElement('canvas');
-  const sampleContext = sample.getContext('2d', {willReadFrequently: true});
-  let weather;
-  let weatherReady = false;
   canvas.style.cssText = 'display:block;width:100%;height:100%';
-  const symbols = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
-  const vividSymbols = 'ABDEHKMNOPQRSUVWXYZ02345689';
-  const hues = {
-    dark: ['#f4e2ff', '#e4edff', '#d7f2ff', '#caffff', '#baffea'],
-    light: ['#341580', '#213075', '#003965', '#004752', '#004b3c'],
-  };
+  canvas.width = 880;
+  canvas.height = 330;
+
   const seoulTime = new Intl.DateTimeFormat('en-GB', {
     timeZone: 'Asia/Seoul', hourCycle: 'h23', hour: '2-digit', minute: '2-digit', second: '2-digit',
   });
-  const columnCount = 49;
-  const rowCount = 15;
-  const cityColumnCount = (columnCount - 1) * 3 + 1;
-  const cityRowCount = 11;
-  const digitColumns = [6, 11, 20, 25, 34, 39];
-  const foreground = new Uint8Array(columnCount * rowCount);
-  const neighbors = new Uint8Array(foreground.length);
-  const cells = Array.from({length: foreground.length + cityColumnCount * cityRowCount}, ()=>({
-    character: Math.floor(Math.random() * symbols.length),
-    next: Math.random() * 240,
-    opacity: .29 + Math.random() * .25,
-  }));
-
-  const levels = [...cover.querySelectorAll('.level-numeral')].map(element => {
-    const digit = Number(element.textContent);
+  const tracks = Array.from({length: 13}, (_, track) => (
+    Array.from({length: 26}, (_, point) => ({
+      offset: (point + (track % 3) / 3) / 26,
+      angle: track * (Math.PI * 2 / 13),
+      glyph: (point + track * 3) % 13 === 0 ? String(point % 2) : '',
+    }))
+  )).flat();
+  const palette = ['#755de1', '#7798f0', '#6eb6ee', '#5ccbd6', '#62d9bb'];
+  const lightPalette = ['#6554cc', '#5c73c3', '#3687b5', '#268a9e', '#218775'];
+  const digitsX = [217, 289, 385, 457, 553, 625];
+  const levels = [...stage.closest('.cover162').querySelectorAll('.level-numeral')].map(label => {
+    const digit = Number(label.textContent);
     const canvas = document.createElement('canvas');
     canvas.width = 120;
     canvas.height = 140;
     const context = canvas.getContext('2d');
-    element.replaceChildren(canvas);
-    return {digit, canvas, context};
+    label.replaceChildren(canvas);
+    return {digit,canvas,context};
   });
-  const tone = col => Math.min(4, Math.floor(col / 10));
-  let firstFrame;
+  const clamp = value => Math.min(1, Math.max(0, value));
+  let start;
   let lastPaint = -Infinity;
-  let lastSequence;
-  let lastTheme;
-  let frame = 0;
-  let timer = 0;
-  let lastContent = '';
-
-  function rasterize(text, grid, columns, rows, top, height, maxColumns=columns) {
-    const scale = 4;
-    sample.width = columns * scale;
-    sample.height = height * scale;
-    sampleContext.textBaseline = 'middle';
-    sampleContext.textAlign = 'center';
-    sampleContext.font = '400 ' + (height - .5) * scale + 'px Galmuri, "Segoe UI Emoji", sans-serif';
-    sampleContext.fillText(text, sample.width / 2, sample.height * .53, (maxColumns - 3) * scale);
-    const pixels = sampleContext.getImageData(0, 0, sample.width, sample.height).data;
-    for (let y = 0; y < Math.min(height, rows - top); y++) {
-      for (let x = 0; x < columns; x++) {
-        let alpha = 0;
-        for (let dy = 0; dy < scale; dy++) {
-          for (let dx = 0; dx < scale; dx++) {
-            alpha += pixels[((y * scale + dy) * sample.width + x * scale + dx) * 4 + 3];
-          }
-        }
-        if (alpha >= 1250) grid[(top + y) * columns + x] = 1;
-      }
-    }
-  }
-
-  function updateReadout(now, elapsed) {
-    const time = seoulTime.format(now);
-    const date = seoulDate.format(now).replaceAll('-', '/');
-    const modes = [
-      [time, '🕒 SEOUL', 'time'],
-      [weather ? number.format(weather.temperature_2m) + '°C' : '—', '☁ ' + (weather?.condition || (weatherReady ? 'WEATHER UNAVAILABLE' : 'GETTING WEATHER')), 'weather'],
-      [date, '📅 ' + day.format(now).toUpperCase(), 'date'],
-    ];
-    for (const [key, label, unit, emoji] of [
-      ['apparent_temperature', 'FEELS LIKE', '°C', '🌡'],
-      ['relative_humidity_2m', 'HUMIDITY', '%', '💧'],
-      ['wind_speed_10m', 'WIND', ' M/S', '💨'],
-    ]) {
-      if (Number.isFinite(weather?.[key])) modes.push([number.format(weather[key]) + unit, emoji + ' ' + label, key]);
-    }
-    const [value, caption, kind] = modes[Math.floor(elapsed / 4) % modes.length];
-    const key = value + caption;
-    if (key === lastContent) return false;
-    lastContent = key;
-    foreground.fill(0);
-    const stampSmallDigit=(character,left)=>{
-      const pattern = flipDotCompactDigits[Number(character)];
-      for (const [cell,bit] of [...pattern].entries()) {
-        if(bit==='1')foreground[(5+Math.floor(cell/4))*columnCount+left+cell%4]=1;
-      }
-    };
-    if (kind === 'time') {
-      const digits = time.replaceAll(':', '');
-      for (const [index, digit] of [...digits].entries()) stampSmallDigit(digit,digitColumns[index]);
-      for (const separator of [17, 31]) {
-        for (const row of [6, 8]) foreground[row * columnCount + separator] = 1;
-      }
-    } else if (kind === 'date') {
-      const dateWidth = [...value].reduce((count,char)=>count+(char==='/'?4:5),-1);
-      let column = Math.floor((columnCount-dateWidth)/2);
-      for (const character of value) {
-        if (character === '/') {
-          for (let row = 0; row < 6; row++) {
-            foreground[(5 + row) * columnCount + column + (2-Math.floor(row/2))] = 1;
-          }
-        } else {
-          stampSmallDigit(character,column);
-        }
-        column += character==='/'?4:5;
-      }
-    } else {
-      rasterize(value, foreground, columnCount, rowCount, 4, 8, 36);
-    }
-    softenNeighbors(foreground, neighbors, columnCount);
-    captionText.textContent = caption.replace(/^[^A-Z]+/u,'');
-    details.textContent = value + ' · ' + caption;
-    stage.dataset.readout = kind;
-    return true;
-  }
-
-  function softenNeighbors(mask, output, stride) {
-    output.fill(0);
-    for(let i=0;i<mask.length;i++){
-      if(!mask[i])continue;
-      const col=i%stride;
-      if(col)output[i-1]=1;
-      if(col+1<stride)output[i+1]=1;
-      if(i>=stride)output[i-stride]=1;
-      if(i+stride<output.length)output[i+stride]=1;
-    }
-  }
-
-  function randomCell(index, elapsed) {
-    const cell=cells[index];
-    if(!motion.matches && elapsed>=cell.next){
-      cell.next=elapsed+26+Math.random()*204;
-      cell.character=(cell.character+1+Math.floor(Math.random()*(symbols.length-1)))%symbols.length;
-    }
-    return cell;
-  }
-
-  function drawBoard(colors, elapsed, theme) {
-    const background = theme === 'dark' ? '#ffffff' : '#000000';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    // Values and background share each cell, including their update schedule.
-    for (let row = 0; row < rowCount; row++) {
-      for (let col = 0; col < columnCount; col++) {
-        const index=row*columnCount+col;
-        const active=foreground[index]===1;
-        const cell=randomCell(index,elapsed);
-        const edge=Math.min(1,(col+2)/6,(columnCount-col+1)/6);
-        ctx.font=active?'400 22px Galmuri, monospace':'700 20px Consolas, monospace';
-        ctx.globalAlpha=active?1:edge*cell.opacity*(neighbors[index]?.22:.87);
-        ctx.fillStyle=active?colors[tone(col)]:background;
-        const letter=active?vividSymbols[cell.character%vividSymbols.length]:symbols[cell.character];
-        if(active){
-          ctx.strokeStyle=ctx.fillStyle;
-          ctx.lineWidth=.78;
-          ctx.strokeText(letter,8+col*18,10+row*18);
-        }
-        ctx.fillText(letter,8+col*18,10+row*18);
-      }
-    }
-    ctx.font='900 7px Consolas, monospace';
-    ctx.fillStyle=background;
-    for (let row=0;row<cityRowCount;row++){
-      for(let col=0;col<cityColumnCount;col++){
-        const index=row*cityColumnCount+col;
-        const cell=randomCell(index+foreground.length,elapsed);
-        const edge=Math.min(1,(col+3)/11,(cityColumnCount-col+2)/11);
-        ctx.globalAlpha=edge*cell.opacity*.62;
-        ctx.fillText(symbols[cell.character],8+col*6,268+row*6);
-      }
-    }
-  }
-
-  function symbolAt(index, sequence) {
-    const interval = 1 + index % 3;
-    return symbols[(index * 17 + Math.floor((sequence + index % 11) / interval)) % symbols.length];
-  }
+  let lastSecond;
+  let previous = '';
+  let current = '';
+  let flipAt = 0;
 
   function paint(timestamp) {
-    firstFrame ??= timestamp;
-    const elapsed = (timestamp - firstFrame) / 1000;
+    start ??= timestamp;
+    const elapsed = reducedMotion.matches ? 0 : (timestamp - start) / 1000;
     const pixelRatio = Math.min(devicePixelRatio || 1, 2);
-    const width = Math.max(1, Math.round(stage.clientWidth * pixelRatio));
-    const height = Math.max(1, Math.round(stage.clientHeight * pixelRatio));
-    const resized = canvas.width !== width || canvas.height !== height;
-    if (resized) {
+    const bounds = picture.getBoundingClientRect();
+    const width = Math.max(1, Math.round(bounds.width * pixelRatio));
+    const height = Math.max(1, Math.round(bounds.height * pixelRatio));
+    if (canvas.width !== width || canvas.height !== height) {
       canvas.width = width;
       canvas.height = height;
     }
-    const theme = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
-    const colors = hues[theme];
-    const now = Date.now();
-    const sequence = motion.matches ? 0 : Math.floor(elapsed * 48);
-    const changed = updateReadout(now, elapsed);
-    if (!resized && !changed && lastSequence === sequence && lastTheme === theme) return;
-    lastSequence = sequence;
-    lastTheme = theme;
     ctx.setTransform(width / 880, 0, 0, height / 330, 0, 0);
-    ctx.globalAlpha = 1;
     ctx.clearRect(0, 0, 880, 330);
-    drawBoard(colors, elapsed * 1000, theme);
+    const dark = document.documentElement.dataset.theme === 'dark';
+    const colors = dark ? palette : lightPalette;
+    const now = Date.now();
+    const second = Math.floor(now / 1000);
+    if (lastSecond !== second) {
+      const time = seoulTime.format(now);
+      const digits = time.replaceAll(':', '');
+      timeLabel.textContent = timeLabel.dataset.seoulTime + ' ' + time;
+      timeLabel.dateTime = time + '+09:00';
+      previous = current || digits;
+      current = digits;
+      flipAt = timestamp;
+      lastSecond = second;
+    }
 
-    for (const {digit, canvas, context} of levels) {
-      context.globalAlpha = 1;
-      context.clearRect(0, 0, canvas.width, canvas.height);
-      context.font = '400 19px Galmuri, monospace';
+    // Phase advances inward along curved tracks with a smooth fade at both ends.
+    ctx.font = '12px Consolas, monospace';
+    for (const {offset, angle, glyph} of tracks) {
+      const depth = 1 - (offset + elapsed * .18) % 1;
+      const turn = angle + depth * 3.4;
+      const x = 440 + Math.cos(turn) * 438 * depth;
+      const y = 158 + (Math.sin(turn) * 150 - Math.cos(turn) * 51) * depth;
+      const centerFade = clamp(Math.max(Math.abs(x - 440) - 232, Math.abs(y - 157) - 68) / 25);
+      const trailFade = Math.sin(depth * Math.PI);
+      ctx.globalAlpha = centerFade * trailFade * (.23 + depth * .53);
+      if (ctx.globalAlpha < .016) continue;
+      ctx.fillStyle = colors[Math.min(4, Math.floor(x / 176))];
+      if (glyph && depth > .64) {
+        ctx.fillText(glyph, x, y);
+      } else {
+        ctx.beginPath();
+        ctx.arc(x, y, .58 + depth * 1.59, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    for (let digit = 0; digit < digitsX.length; digit++) {
+      ctx.fillStyle = colors[Math.floor(digit * 5 / 6)];
+      for (let dot = 0; dot < 35; dot++) {
+        const column = dot % 5;
+        const row = Math.floor(dot / 5);
+        const before = flipDotDigits[previous[digit]][dot];
+        const after = flipDotDigits[current[digit]][dot];
+        const progress = reducedMotion.matches || before === after ? 1 : clamp((timestamp - flipAt - column * 17 - row * 9) / 175);
+        const visible = progress < .5 ? before : after;
+        const turn = Math.max(.1, Math.abs(Math.cos(progress * Math.PI)));
+        ctx.globalAlpha = visible === '1' ? 1 : .15;
+        ctx.beginPath();
+        ctx.ellipse(digitsX[digit] + column * 11, 118 + row * 11, 3.55, 3.55 * turn, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    ctx.globalAlpha = .82;
+    ctx.fillStyle = colors[2];
+    for (const x of [357, 525]) {
+      for (const y of [137, 165]) {
+        ctx.beginPath();
+        ctx.arc(x, y, 2.8, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    ctx.globalAlpha = 1;
+    ctx.font = '600 18px Consolas, monospace';
+    ctx.textAlign = 'center';
+    ctx.fillStyle = dark ? '#9baed0' : '#456181';
+    ctx.fillText('SEOUL', 442, 224);
+    ctx.textAlign = 'start';
+    const glyphs = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+    const phase = Math.floor(elapsed * 48);
+    for (const {digit,canvas,context} of levels) {
+      context.clearRect(0,0,canvas.width,canvas.height);
+      context.font = '400 19px Consolas, monospace';
       context.textAlign = 'center';
       context.textBaseline = 'middle';
-      context.fillStyle = colors[digit - 1];
-      drawNumeral(context, digit, 20, 13, 20, 19, sequence, digit);
+      context.fillStyle = colors[digit-1];
+      for (let cell=0;cell<35;cell++) {
+        if (flipDotDigits[digit][cell] !== '1') continue;
+        const seed = cell + digit*37;
+        const interval = 1 + seed%3;
+        const glyph = glyphs[(seed*17+Math.floor((phase+seed%11)/interval))%glyphs.length];
+        context.fillText(glyph,20+(cell%5)*20,13+Math.floor(cell/5)*19);
+      }
     }
   }
 
-  function drawNumeral(context, digit, left, top, stepX, stepY, phase, salt) {
-    const pattern = flipDotDigits[digit];
-    for (let cell = 0; cell < pattern.length; cell++) {
-      if (pattern[cell] !== '1') continue;
-      const x = left + (cell % 5) * stepX;
-      const y = top + Math.floor(cell / 5) * stepY;
-      context.fillText(symbolAt(cell + salt * 37, phase), x, y);
-    }
-  }
-
+  let animationFrame = 0;
+  let timer = 0;
   function draw(timestamp) {
-    frame = 0;
-    if (!stage.isConnected) return;
-    if (timestamp - lastPaint >= 15) {
+    animationFrame = 0;
+    if (!picture.isConnected) return;
+    if (timestamp - lastPaint >= 1000 / 60 - 1) {
       paint(timestamp);
       lastPaint = timestamp;
     }
-    if (motion.matches) timer = setTimeout(refresh, 1000);
-    else frame = requestAnimationFrame(draw);
-  }
-  function refresh() {
-    clearTimeout(timer);
-    if (!frame) frame = requestAnimationFrame(draw);
+    if (reducedMotion.matches) {
+      timer = setTimeout(updateMotion, 1015 - Date.now() % 1000);
+    } else {
+      animationFrame = requestAnimationFrame(draw);
+    }
   }
 
+  function updateMotion() {
+    clearTimeout(timer);
+    cancelAnimationFrame(animationFrame);
+    lastPaint = -Infinity;
+    animationFrame = requestAnimationFrame(draw);
+  }
+
+  const size = new ResizeObserver(updateMotion);
+  const theme = new MutationObserver(updateMotion);
   const lifecycle = new MutationObserver(() => {
     if (stage.isConnected) return;
-    motion.removeEventListener('change', refresh);
+    reducedMotion.removeEventListener('change', updateMotion);
     size.disconnect();
     theme.disconnect();
-    cancelAnimationFrame(frame);
     clearTimeout(timer);
+    cancelAnimationFrame(animationFrame);
     lifecycle.disconnect();
   });
-  const size = new ResizeObserver(refresh);
-  const theme = new MutationObserver(refresh);
+  picture.appendChild(canvas);
   image.style.display = 'none';
-  stage.appendChild(canvas);
-  motion.addEventListener('change', refresh);
-  document.fonts.load('400 17px Galmuri').then(()=>{
-    if(!stage.isConnected)return;
-    lastContent='';
-    lastTheme=undefined;
-    refresh();
-  }).catch(()=>{});
-  size.observe(stage);
-  theme.observe(document.documentElement, {attributeFilter:['data-theme']});
-  lifecycle.observe(stage.closest('main'), {childList:true});
-  refresh();
-  readSeoulWeather().then(current => {
-    if (!stage.isConnected) return;
-    const condition = seoulConditions.find(([codes]) => codes.includes(current.weather_code));
-    weather = {...current, condition: condition?.[1]};
-    weatherReady = true;
-    source.hidden = false;
-    source.title = 'Open-Meteo · CC BY 4.0 · ' + (current.time || '').replace('T', ' ');
-    refresh();
-  }).catch(() => {
-    if (!stage.isConnected) return;
-    weatherReady = true;
-    refresh();
-  });
-}
-
-const seoulWeatherURL = 'https://api.open-meteo.com/v1/forecast?latitude=37.5665&longitude=126.9780&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m&timezone=Asia%2FSeoul&wind_speed_unit=ms';
-const seoulConditions = [
-  [[0], 'CLEAR'],
-  [[1], 'MAINLY CLEAR'],
-  [[2], 'PARTLY CLOUDY'],
-  [[3], 'OVERCAST'],
-  [[45, 48], 'FOG'],
-  [[51, 53, 55, 56, 57], 'DRIZZLE'],
-  [[61, 63, 65, 66, 67, 80, 81, 82], 'RAIN'],
-  [[71, 73, 75, 77, 85, 86], 'SNOW'],
-  [[95, 96, 99], 'THUNDERSTORMS'],
-];
-let seoulWeatherRequest;
-let seoulWeatherExpires = 0;
-
-function readSeoulWeather() {
-  if (seoulWeatherRequest && Date.now() < seoulWeatherExpires) return seoulWeatherRequest;
-  seoulWeatherExpires = Date.now() + 15 * 60 * 1000;
-  seoulWeatherRequest = fetch(seoulWeatherURL, {signal: AbortSignal.timeout(7000)})
-    .then(async response => {
-      if (!response.ok) throw Error(response.status);
-      const {current} = await response.json();
-      if (!current || !Number.isFinite(current.temperature_2m)) throw Error('Missing current conditions');
-      return current;
-    })
-    .catch(error => {
-      seoulWeatherExpires = Date.now() + 60 * 1000;
-      throw error;
-    });
-  return seoulWeatherRequest;
+  reducedMotion.addEventListener('change', updateMotion);
+  size.observe(picture);
+  theme.observe(document.documentElement,{attributeFilter:['data-theme']});
+  lifecycle.observe(stage.closest('main'), {childList: true});
+  updateMotion();
 }
