@@ -11,165 +11,191 @@ const flipDotDigits = [
   '01110 11011 11011 01111 00011 00011 01110',
 ].map(pattern => pattern.replaceAll(' ', ''));
 
-function mountFlipDot(picture) {
-  if (!picture) return;
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  const stage = picture.closest('.flip-hero');
-  const pauseButton = stage.querySelector('.flip-pause');
-  const image = picture.querySelector('img');
+function mountFlipDot(stage) {
+  if (!stage) return;
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const image = stage.querySelector('img');
   const canvas = document.createElement('canvas');
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
   canvas.style.cssText = 'display:block;width:100%;height:100%';
-  canvas.width = 880;
-  canvas.height = 330;
-
+  const mosaic = document.createElement('canvas');
+  mosaic.width = 880;
+  mosaic.height = 330;
+  const backdrop = mosaic.getContext('2d');
+  const symbols = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+  const hues = {
+    dark: ['#b29dff', '#a7c0ff', '#8ad3ff', '#75e2eb', '#7af4cf'],
+    light: ['#5543ad', '#395aab', '#1b638e', '#087582', '#08755f'],
+  };
   const cities = [
-    ['SEOUL', 'Asia/Seoul'],
-    ['LONDON', 'Europe/London'],
-    ['NEW YORK', 'America/New_York'],
+    ['SEOUL', 'Asia/Seoul'], ['LONDON', 'Europe/London'], ['NEW YORK', 'America/New_York'],
   ].map(([name, timeZone]) => ({
     name,
-    formatter: new Intl.DateTimeFormat('en-GB', {
+    format: new Intl.DateTimeFormat('en-GB', {
       timeZone, hourCycle: 'h23', hour: '2-digit', minute: '2-digit', second: '2-digit',
     }),
   }));
-  const tracks = Array.from({length: 13}, (_, track) => (
-    Array.from({length: 26}, (_, point) => ({
-      offset: (point + (track % 3) / 3) / 26,
-      angle: track * (Math.PI * 2 / 13),
-      glyph: (point + track * 3) % 13 === 0 ? String(point % 2) : '',
-    }))
-  )).flat();
-  const palette = ['#755de1', '#7798f0', '#6eb6ee', '#5ccbd6', '#62d9bb'];
-  const lightPalette = ['#6554cc', '#5c73c3', '#3687b5', '#268a9e', '#218775'];
-  const digitsX = [217, 289, 385, 457, 553, 625];
-  const clamp = value => Math.min(1, Math.max(0, value));
-  let start;
-  let lastPaint = -Infinity;
+  const columns = [78, 200, 347, 469, 616, 738];
+  const TAU = Math.PI * 2;
+  const flow = Array.from({length: 125}, (_, i) => ({
+    angle: i * 2.399963,
+    phase: i / 125,
+    speed: .19 + (i % 6) * .018,
+    symbol: symbols[i % symbols.length],
+  }));
+  const tone = x => Math.min(4, Math.max(0, Math.floor(x / 176)));
+  const clamp = x => Math.max(0, Math.min(1, x));
+  let firstFrame;
   let lastSecond;
+  let lastMosaic;
+  let lastPaint = -Infinity;
+  let city;
   let previous = '';
   let current = '';
-  let city;
   let flipAt = 0;
+  let frame = 0;
+
+  function drawBackdrop(phase, theme) {
+    const key = phase + theme;
+    if (lastMosaic === key) return;
+    lastMosaic = key;
+    const colors = hues[theme];
+    backdrop.clearRect(0, 0, 880, 330);
+    backdrop.font = '600 13px Consolas, monospace';
+    backdrop.textAlign = 'center';
+    backdrop.textBaseline = 'middle';
+    for (let row = 0; row < 16; row++) {
+      for (let col = 0; col < 43; col++) {
+        const x = 20 + col * 20;
+        const y = 14 + row * 20;
+        const withinClock = x > 63 && x < 840 && y > 58 && y < 239;
+        const edge = Math.min(1, x / 110, (880 - x) / 100, y / 58, (330 - y) / 56);
+        const cluster = Math.sin((col + row * .62) * .74 - phase * .38);
+        const advance = cluster > .74 ? phase : 0;
+        backdrop.globalAlpha = edge * (withinClock ? .065 + cluster * .027 : .24 + cluster * .14);
+        backdrop.fillStyle = colors[tone(x)];
+        backdrop.fillText(symbols[(col * 13 + row * 19 + advance) % symbols.length], x, y);
+      }
+    }
+  }
 
   function paint(timestamp) {
-    start ??= timestamp;
-    const elapsed = (timestamp - start) / 1000;
+    firstFrame ??= timestamp;
+    const elapsed = motion.matches ? 0 : (timestamp - firstFrame) / 1000;
     const pixelRatio = Math.min(devicePixelRatio || 1, 2);
-    const bounds = picture.getBoundingClientRect();
-    const width = Math.max(1, Math.round(bounds.width * pixelRatio));
-    const height = Math.max(1, Math.round(bounds.height * pixelRatio));
+    const width = Math.max(1, Math.round(stage.clientWidth * pixelRatio));
+    const height = Math.max(1, Math.round(stage.clientHeight * pixelRatio));
     if (canvas.width !== width || canvas.height !== height) {
       canvas.width = width;
       canvas.height = height;
     }
     ctx.setTransform(width / 880, 0, 0, height / 330, 0, 0);
+    ctx.globalAlpha = 1;
     ctx.clearRect(0, 0, 880, 330);
-    const dark = document.documentElement.dataset.theme === 'dark';
-    const colors = dark ? palette : lightPalette;
+    const theme = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+    const colors = hues[theme];
     const now = Date.now();
     const second = Math.floor(now / 1000);
     if (lastSecond !== second) {
       city = cities[Math.floor(elapsed / 12) % cities.length];
-      const digits = city.formatter.format(now).replaceAll(':', '');
+      const digits = city.format.format(now).replaceAll(':', '');
       previous = current || digits;
       current = digits;
       flipAt = timestamp;
       lastSecond = second;
     }
 
-    // Phase advances inward along curved tracks with a smooth fade at both ends.
-    ctx.font = '12px Consolas, monospace';
-    for (const {offset, angle, glyph} of tracks) {
-      const depth = 1 - (offset + elapsed * .18) % 1;
-      const turn = angle + depth * 3.4;
-      const x = 440 + Math.cos(turn) * 438 * depth;
-      const y = 158 + (Math.sin(turn) * 150 - Math.cos(turn) * 51) * depth;
-      const centerFade = clamp(Math.max(Math.abs(x - 440) - 232, Math.abs(y - 157) - 68) / 25);
-      const trailFade = Math.sin(depth * Math.PI);
-      ctx.globalAlpha = centerFade * trailFade * (.23 + depth * .53);
-      if (ctx.globalAlpha < .016) continue;
-      ctx.fillStyle = colors[Math.min(4, Math.floor(x / 176))];
-      if (glyph && depth > .64) {
-        ctx.fillText(glyph, x, y);
-      } else {
-        ctx.beginPath();
-        ctx.arc(x, y, .58 + depth * 1.59, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    }
-
-    for (let digit = 0; digit < digitsX.length; digit++) {
-      ctx.fillStyle = colors[Math.floor(digit * 5 / 6)];
-      for (let dot = 0; dot < 35; dot++) {
-        const column = dot % 5;
-        const row = Math.floor(dot / 5);
-        const before = flipDotDigits[previous[digit]][dot];
-        const after = flipDotDigits[current[digit]][dot];
-        const progress = before === after ? 1 : clamp((timestamp - flipAt - column * 17 - row * 9) / 175);
-        const visible = progress < .5 ? before : after;
-        const turn = Math.max(.1, Math.abs(Math.cos(progress * Math.PI)));
-        ctx.globalAlpha = visible === '1' ? 1 : .15;
-        ctx.beginPath();
-        ctx.ellipse(digitsX[digit] + column * 11, 118 + row * 11, 3.55, 3.55 * turn, 0, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    }
-
-    ctx.globalAlpha = .82;
-    ctx.fillStyle = colors[2];
-    for (const x of [357, 525]) {
-      for (const y of [137, 165]) {
-        ctx.beginPath();
-        ctx.arc(x, y, 2.8, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    }
-    ctx.globalAlpha = 1;
-    ctx.font = '600 18px Consolas, monospace';
+    drawBackdrop(Math.floor(elapsed * 6), theme);
+    ctx.drawImage(mosaic, 0, 0);
+    ctx.font = '700 14px Consolas, monospace';
     ctx.textAlign = 'center';
-    ctx.fillStyle = dark ? '#9baed0' : '#456181';
-    ctx.fillText(city.name, 442, 224);
-    ctx.textAlign = 'start';
+    ctx.textBaseline = 'middle';
+    for (const {angle, phase, speed, symbol} of flow) {
+      const depth = 1 - (phase + elapsed * speed) % 1;
+      const turn = angle + depth * 4.7;
+      const x = 440 + Math.cos(turn) * depth * 474;
+      const y = 154 + (Math.sin(turn) * 170 - Math.cos(turn) * 42) * depth;
+      const outsideClock = clamp(Math.max(Math.abs(x - 441) - 375, Math.abs(y - 149) - 92) / 31);
+      ctx.globalAlpha = Math.sin(depth * Math.PI) * (.24 + outsideClock * .76) * depth;
+      if (ctx.globalAlpha < .02) continue;
+      ctx.fillStyle = colors[tone(x)];
+      ctx.fillText(symbol, x, y);
+    }
+
+    ctx.font = '700 20px Consolas, monospace';
+    for (let digit = 0; digit < columns.length; digit++) {
+      const before = flipDotDigits[previous[digit]];
+      const after = flipDotDigits[current[digit]];
+      ctx.fillStyle = colors[Math.floor(digit * 5 / 6)];
+      for (let cell = 0; cell < 35; cell++) {
+        if (before[cell] === '0' && after[cell] === '0') continue;
+        const col = cell % 5;
+        const row = Math.floor(cell / 5);
+        const progress = motion.matches || before[cell] === after[cell] ? 1 :
+          clamp((timestamp - flipAt - col * 19 - row * 12) / 190);
+        if ((progress < .5 ? before : after)[cell] === '0') continue;
+        const x = columns[digit] + col * 19;
+        const y = 78 + row * 23;
+        const symbolIndex = digit * 11 + cell * 17 + Number(current[digit]);
+        const glyph = symbols[symbolIndex % symbols.length];
+        const turn = Math.max(.12, Math.abs(Math.cos(progress * Math.PI)));
+        // Join the bright cells into a readable numeral even when the backing grid is busy.
+        ctx.globalAlpha = .23 * turn;
+        ctx.fillRect(x - 9, y - 11 * turn, 18, 22 * turn);
+        ctx.globalAlpha = .9 + turn * .1;
+        if (turn < .99) {
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.scale(1, turn);
+          ctx.fillText(glyph, 0, 0);
+          ctx.restore();
+        } else {
+          ctx.fillText(glyph, x, y);
+        }
+      }
+    }
+
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = colors[2];
+    ctx.font = '700 21px Consolas, monospace';
+    for (const x of [321, 590]) {
+      ctx.fillText('◆', x, 119);
+      ctx.fillText('◆', x, 176);
+    }
+    ctx.font = '700 20px Consolas, monospace';
+    ctx.fillStyle = theme === 'dark' ? '#c0d2ee' : '#3c5374';
+    ctx.fillText(city.name, 446, 267);
   }
 
-  let animationFrame = 0;
   function draw(timestamp) {
-    animationFrame = 0;
-    if (!picture.isConnected) return;
-    if (timestamp - lastPaint >= 1000 / 60 - 1) {
+    frame = 0;
+    if (!stage.isConnected) return;
+    if (timestamp - lastPaint >= 15) {
       paint(timestamp);
       lastPaint = timestamp;
     }
-    animationFrame = requestAnimationFrame(draw);
+    if (!motion.matches) frame = requestAnimationFrame(draw);
+  }
+  function refresh() {
+    if (!frame) frame = requestAnimationFrame(draw);
   }
 
-  function updateMotion() {
-    cancelAnimationFrame(animationFrame);
-    animationFrame = 0;
-    const reduced = reducedMotion.matches;
-    image.style.display = reduced ? '' : 'none';
-    canvas.style.display = reduced ? 'none' : 'block';
-    if (!reduced && stage.dataset.paused !== 'true') {
-      animationFrame = requestAnimationFrame(draw);
-    }
-  }
-
-  pauseButton.onclick = () => {
-    const paused = stage.dataset.paused !== 'true';
-    stage.dataset.paused = String(paused);
-    pauseButton.setAttribute('aria-pressed', String(paused));
-    updateMotion();
-  };
   const lifecycle = new MutationObserver(() => {
     if (stage.isConnected) return;
-    reducedMotion.removeEventListener('change', updateMotion);
-    cancelAnimationFrame(animationFrame);
+    motion.removeEventListener('change', refresh);
+    size.disconnect();
+    theme.disconnect();
+    cancelAnimationFrame(frame);
     lifecycle.disconnect();
   });
-  picture.appendChild(canvas);
-  reducedMotion.addEventListener('change', updateMotion);
-  lifecycle.observe(stage.closest('main'), {childList: true});
-  updateMotion();
+  const size = new ResizeObserver(refresh);
+  const theme = new MutationObserver(refresh);
+  image.style.display = 'none';
+  stage.appendChild(canvas);
+  motion.addEventListener('change', refresh);
+  size.observe(stage);
+  theme.observe(document.documentElement, {attributeFilter:['data-theme']});
+  lifecycle.observe(stage.closest('main'), {childList:true});
+  refresh();
 }

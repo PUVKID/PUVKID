@@ -1,1 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><defs><linearGradient id="ink" x1="7" y1="49" x2="58" y2="14" gradientUnits="userSpaceOnUse"><stop stop-color="#7058db"/><stop offset=".51" stop-color="#4989eb"/><stop offset="1" stop-color="#12a594"/></linearGradient><linearGradient id="spark" x1="8" y1="47" x2="58" y2="16" gradientUnits="userSpaceOnUse"><stop stop-color="#c8baff"/><stop offset=".68" stop-color="#cae9ff"/><stop offset="1" stop-color="#81ffdf"/></linearGradient></defs><g fill="none" stroke="url(#ink)" stroke-width="3.1" stroke-linecap="round"><path d="M8 35C17 22 28 18 38 22c10 4 12 15 4 21-9 7-22 0-23-10"/><path d="M56 28C47 42 35 46 25 41c-10-4-12-15-3-21 8-6 20 0 22 10"/><path d="M8 43c10 12 26 17 39 5M56 21C46 9 30 6 17 18" opacity=".63" stroke-width="1.55"/></g><style>.shine{stroke-dasharray:14 86;stroke-dashoffset:100;opacity:0;animation:scan 4.6s ease-in-out infinite}@keyframes scan{0%,6%{stroke-dashoffset:100;opacity:0}16%{opacity:1}68%{stroke-dashoffset:0;opacity:.94}86%,100%{stroke-dashoffset:-17;opacity:0}}@media(prefers-reduced-motion:reduce){.shine{animation:none;opacity:0}}</style><path class="shine" d="M8 35C17 22 28 18 38 22c10 4 12 15 4 21-9 7-22 0-23-10" pathLength="100" fill="none" stroke="url(#spark)" stroke-width="2.3" stroke-linecap="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <defs><linearGradient id="edge" x1="7" y1="40" x2="42" y2="6" gradientUnits="userSpaceOnUse">
+    <stop stop-color="#8b71f2"/><stop offset=".55" stop-color="#739ff0"/><stop offset="1" stop-color="#58d6be"/>
+  <animateTransform attributeName="gradientTransform" type="translate" values="-6 5;8 -6;-6 5" dur="4.8s" repeatCount="indefinite"/></linearGradient></defs>
+  <path d="M6 19 22 6h16L22 19H6Zm4 10 16-13h16L26 29H10Zm-4 13 16-13h16L22 42H6Z" stroke="url(#edge)" stroke-width="2.1" stroke-linejoin="miter"/>
+  <path d="m11 37 7-6m13-13 7-6" stroke="url(#edge)" stroke-width="2.1"/>
+  <path d="M6 19 22 6h16L22 19H6Zm4 10 16-13h16L26 29H10Zm-4 13 16-13h16L22 42H6Z"
+    stroke="#c6efff" stroke-width="2.2" pathLength="100" stroke-dasharray="5 95" opacity=".72">
+    <animate attributeName="stroke-dashoffset" from="0" to="-100" dur="3.8s" repeatCount="indefinite"/>
+  </path>
+</svg>

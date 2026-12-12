@@ -92,12 +92,12 @@ function revisionTranslation(file,english){
 function header(){
  const state=params(),p=state.project;
  const nav=privateMode?'':[['',t('프로젝트','Projects')],['papers',t('논문','Publications')],['profile',t('소개','About')]];
- $('header').innerHTML='<div class="wrap"><a class="brand" href="#">'+(disk.logo?'<img src="'+disk.logo+'" alt="">':'<picture><source media="(prefers-reduced-motion: reduce)" srcset="logo-static.svg?v=163b"><img src="logo.svg?v=163b" alt=""></picture>')+'Kwak Yunsuk</a>'+
+ $('header').innerHTML='<div class="wrap"><a class="brand" href="#">'+(disk.logo?'<img src="'+disk.logo+'" alt="">':'<picture><source media="(prefers-reduced-motion: reduce)" srcset="logo-static.svg?v=167"><img src="logo.svg?v=167" alt=""></picture>')+'PUVKID</a>'+
  (privateMode?'':'<nav class="nav">'+nav.map(([k,title])=>'<a class="'+((k==='papers'?state.view==='papers':k==='profile'?p==='PUVKID'&&state.view!=='papers':p!=='PUVKID')?'is':'')+'" href="'+(k?link('PUVKID',k==='profile'?'doc':'papers'):'#')+'">'+title+'</a>').join('')+'</nav>')+
  '<div class="actions"><button class="lang" id="language">'+t('EN','한국어')+'</button><button id="theme" aria-label="'+t('테마 변경','Change theme')+'">'+icon(calcTheme()==='dark'?'sun':'moon')+'</button><a class="btn" href="'+(privateMode?repoURL(disk.project.id):'https://github.com/PUVKID')+'" aria-label="GitHub"><span class="gittext">GitHub</span>'+icon('ext',16)+'</a></div></div>';
  $('#theme').onclick=()=>{const next=calcTheme()==='dark'?'light':'dark';localStorage.setItem('ky-theme',next);document.documentElement.dataset.theme=next;header();$('#theme').focus({preventScroll:true});if($('#plot'))$('#metric').dispatchEvent(new Event('change'))};
  $('#language').onclick=()=>{lang=1-lang;localStorage.setItem('reader-language',t('ko','en'));history.replaceState(null,'','?lang='+t('ko','en')+location.hash);const q=params();if(q.file&&project&&isMD(q.file)&&otherLang(q.file)!==q.file){q.file=otherLang(q.file);history.replaceState(null,'','#'+new URLSearchParams(q))}render()};
- $('footer').innerHTML='<span>© Kwak Yunsuk</span><div class="foot">'+(privateMode?'': '<a href="https://orcid.org/0009-0004-0207-4000">ORCID ↗</a><a href="'+link('PUVKID','papers')+'">'+t('논문','Publications')+'</a>')+'<a href="#top" id="toplink">'+t('맨 위로 ↑','Top ↑')+'</a></div>';
+ $('footer').innerHTML='<span>© PUVKID</span><div class="foot">'+(privateMode?'': '<a href="https://orcid.org/0009-0004-0207-4000">ORCID ↗</a><a href="'+link('PUVKID','papers')+'">'+t('논문','Publications')+'</a>')+'<a href="#top" id="toplink">'+t('맨 위로 ↑','Top ↑')+'</a></div>';
  $('#toplink').onclick=e=>{e.preventDefault();scrollTo(0,0)};
 }
 function searchBox(placeholder){
@@ -118,18 +118,21 @@ const projectCoverImages=new Set(["FlipRing-File-Converter-Project", "Hole-It-Ga
 function coverURL(p){
  return !privateMode&&projectCoverImages.has(p.id)?'work/local/'+encodeURIComponent(p.id)+'.webp':'';
 }
-function portfolioIntro(){
+function portfolioIntro(projects){
  if(privateMode)return '';
+ const stops=projects.flatMap((_,i)=>{
+  const position=i/projects.length;
+  return [position+' '+(position*100)+'%',position+' '+((i+.64)/projects.length*100)+'%'];
+ });
+ const timing=stops.length?'linear('+[...stops,'1 100%'].join(',')+')':'linear';
  return '<section class="cover162" aria-labelledby="portfolio-title">'+
  '<div class="cover-intro"><div class="cover-copy"><h1 id="portfolio-title">'+t('컴퓨터 비전과 소프트웨어','Computer Vision & Software')+'</h1>'+
  '<p>'+t('영상 분석을 연구하고, 도구와 게임을 만듭니다.','I study image analysis and build tools and games.')+'</p></div></div>'+
- '<div class="flip-hero"><div class="flip-intro" lang="en"><h2>Kwak Yunsuk</h2>'+
- '<p class="sr-only">I study computer vision and build software, from research tools to games.</p>'+
- '<div class="flip-intro-window" aria-hidden="true"><div class="flip-intro-track">'+
- ['I study computer vision.','I build tools for research.','I make software and games.','I study computer vision.'].map(line=>'<p>'+line+'</p>').join('')+
+ '<div class="flip-hero"><div class="flip-intro" lang="en"><h2>PUVKID</h2>'+
+ '<div class="flip-intro-window" aria-hidden="true"><div class="flip-intro-track" style="--project-count:'+projects.length+';--project-easing:'+timing+'">'+
+ [...projects,...projects.slice(0,1)].map(project=>'<p>'+esc(project.title[1])+'</p>').join('')+
  '</div></div></div>'+
- '<div aria-hidden="true" class="wave-art"><img src="work/flip-dot.svg?v=166" alt="" width="880" height="330"></div>'+
- '<button class="flip-pause" type="button" aria-label="'+t('홈 애니메이션 일시 정지','Pause home animation')+'" aria-pressed="false"><span aria-hidden="true"></span></button></div>'+
+ '<div aria-hidden="true" class="wave-art"><img src="work/flip-dot.svg?v=166" alt="" width="880" height="330"></div></div>'+
  '<nav class="flip-levels" aria-label="'+t('읽기 수준','Reading level')+'">'+
  ['Beginner','Explorer','Practitioner','Advanced','Expert'].map((label,i)=>'<a href="'+link('PUVKID','level','',{level:i+1})+'" lang="en"><small>LEVEL '+(i+1)+'</small><strong>'+label+'</strong></a>').join('')+
  '</nav></section>';
@@ -141,12 +144,12 @@ function projectRow(p){
 }
 
 function home(){
- project=null;index={};document.title='Kwak Yunsuk · Portfolio';
+ project=null;index={};document.title='PUVKID · Portfolio';
  const all=catalog.filter(p=>p.id!=='PUVKID');
  const groups=[t('전체','All'),...groupNames()];
  const searchView=sequence;
  const matches=makeSearch(all,p=>[p.id,...p.title,...p.intro,...p.tags].join(' '),()=>searchView===sequence);
- const intro=portfolioIntro();
+ const intro=portfolioIntro(all);
  const title=intro?'<h2 id="projects-title">'+t('프로젝트','Projects')+'</h2>':'<h1 id="projects-title">'+t('프로젝트','Projects')+'</h1>';
  root.innerHTML=intro+'<section class="project-index" aria-labelledby="projects-title"><div class="project-heading"><div class="project-title">'+title+'<span class="count" id="count" role="status"></span></div>'+searchBox(t('프로젝트 · 기술 검색','Search projects and technologies'))+'</div><div class="project-filters"><div class="filters" role="group" aria-label="'+t('프로젝트 분야','Project categories')+'">'+groups.map((name,i)=>'<button type="button" data-group="'+i+'" aria-pressed="'+(i===0)+'">'+esc(name)+'</button>').join('')+'</div></div><div id="results" class="list project-grid"></div></section>';
  mountFlipDot(root.querySelector('.cover162 .wave-art'));
@@ -541,7 +544,7 @@ async function render(){
  const q=params();
  const found=catalog.find(p=>p.id===q.project)||(privateMode?disk.project:null);
  if(!found){home();return}
- project=found;document.title=label(project)+' · Kwak Yunsuk';
+ project=found;document.title=label(project)+' · PUVKID';
  root.innerHTML=stateCard(t('프로젝트를 여는 중','Opening project'),t('저장소 목록을 확인하고 있습니다.','Fetching the repository index.'),'loading');
  try{
   const result=await getIndex(found.id);
@@ -569,7 +572,7 @@ document.addEventListener('keydown',event=>{
 });
 window.addEventListener('resize',()=>{if($('#plot'))$('#metric').dispatchEvent(new Event('change'))});
 async function start(){
- catalog=privateMode?[disk.project]:await getJSON('catalog.json');
+ catalog=privateMode?[disk.project]:await getJSON('catalog.json?v=167');
  await render();
 }
 function loadPortfolio(){
