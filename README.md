@@ -18,7 +18,7 @@
 
 
 <details>
-<summary>수준별 설명</summary>
+<summary><strong>수준별 설명</strong></summary>
 
 ### LEVEL 1 - Beginner
 
@@ -57,6 +57,8 @@
 
 <div align="center">
 
+<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## 프로젝트
 
 </div>
@@ -71,17 +73,21 @@
 
 <div align="center">
 
+<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## 통계학습 · 측정 검증
 
 </div>
 
 | 프로젝트 | 연구 내용 |
-|---|---|
+| :--- | :--- |
 | [**Consumer Response Transfer Project**](https://github.com/PUVKID/Consumer-Response-Transfer-Project) | 공개 응답 자료의 지역 간 예측·소량 보정·공유 의향·순서형 측정 검증 |
 
 <a name="computer-vision"></a>
 
 <div align="center">
+
+<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 컴퓨터 비전
 
@@ -89,38 +95,38 @@
 
 <table align="center">
 <thead><tr>
-<th align="left">프로젝트</th>
-<th align="left">접근 방법·주요 내용</th>
+<th align="center">프로젝트</th>
+<th align="center">접근 방법·주요 내용</th>
 </tr></thead>
 <tbody>
 <tr>
-<td align="left"><a name="-lung-ct-privacy-project"></a><a href="https://github.com/PUVKID/Lung-CT-Privacy-Project">Lung CT Privacy Project</a><a id="lung-ct-privacy-project"></a></td>
-<td align="left">영상 분류·프라이버시<br>입력·특징 변환에 따른 폐 CT 분류 성능 비교</td>
+<td align="center"><strong><a name="-lung-ct-privacy-project"></a><a href="https://github.com/PUVKID/Lung-CT-Privacy-Project">Lung CT Privacy Project</a><a id="lung-ct-privacy-project"></a></strong></td>
+<td align="left"><strong>영상 분류·프라이버시</strong><br>입력·특징 변환에 따른 폐 CT 분류 성능 비교</td>
 </tr>
 <tr>
-<td align="left"><a name="-camera-module-anomaly-project"></a><a href="https://github.com/PUVKID/Camera-Module-Anomaly-Project">Camera Module Anomaly Project</a><a id="camera-module-anomaly-project"></a></td>
-<td align="left">영상 분류<br>YOLO·ViT·CNN으로 카메라 모듈 정상·불량 분류</td>
+<td align="center"><strong><a name="-camera-module-anomaly-project"></a><a href="https://github.com/PUVKID/Camera-Module-Anomaly-Project">Camera Module Anomaly Project</a><a id="camera-module-anomaly-project"></a></strong></td>
+<td align="left"><strong>영상 분류</strong><br>YOLO·ViT·CNN으로 카메라 모듈 정상·불량 분류</td>
 </tr>
 
 <tr>
-<td align="left"><a href="https://github.com/PUVKID/CXR-Privacy-Lab">CXR Privacy Lab</a><a id="cxr-privacy-lab"></a></td>
-<td align="left">환자 재식별<br>흉부 X선의 블러·모자이크와 재식별 성능 비교</td>
+<td align="center"><strong><a href="https://github.com/PUVKID/CXR-Privacy-Lab">CXR Privacy Lab</a><a id="cxr-privacy-lab"></a></strong></td>
+<td align="left"><strong>환자 재식별</strong><br>흉부 X선의 블러·모자이크와 재식별 성능 비교</td>
 </tr>
 <tr>
-<td align="left"><a name="-ball-defect-detection-project"></a><a href="https://github.com/PUVKID/Ball-Defect-Detection-Project">Ball Defect Detection Project</a><a id="ball-defect-detection-project"></a></td>
-<td align="left">객체 검출<br>YOLOv8n과 영상 필터로 작은 볼 결함 검출</td>
+<td align="center"><strong><a name="-ball-defect-detection-project"></a><a href="https://github.com/PUVKID/Ball-Defect-Detection-Project">Ball Defect Detection Project</a><a id="ball-defect-detection-project"></a></strong></td>
+<td align="left"><strong>객체 검출</strong><br>YOLOv8n과 영상 필터로 작은 볼 결함 검출</td>
 </tr>
 <tr>
-<td align="left"><a name="-safewalk-project"></a><a href="https://github.com/PUVKID/SafeWalk-Object-Detection-Project">SafeWalk Project</a><a id="safewalk-project"></a></td>
-<td align="left">객체 검출<br>보행환경 데이터 통합과 8개 클래스 탐지</td>
+<td align="center"><strong><a name="-safewalk-project"></a><a href="https://github.com/PUVKID/SafeWalk-Object-Detection-Project">SafeWalk Project</a><a id="safewalk-project"></a></strong></td>
+<td align="left"><strong>객체 검출</strong><br>보행환경 데이터 통합과 8개 클래스 탐지</td>
 </tr>
 <tr>
-<td align="left"><a name="-illegal-dumping-detection-project"></a><a href="https://github.com/PUVKID/Illegal-Dumping-Detection-Project">Illegal Dumping Detection Project</a><a id="illegal-dumping-detection-project"></a></td>
-<td align="left">검출·추적<br>물체 정지 시간과 사람의 이탈에 따른 이벤트 탐지</td>
+<td align="center"><strong><a name="-illegal-dumping-detection-project"></a><a href="https://github.com/PUVKID/Illegal-Dumping-Detection-Project">Illegal Dumping Detection Project</a><a id="illegal-dumping-detection-project"></a></strong></td>
+<td align="left"><strong>검출·추적</strong><br>물체 정지 시간과 사람의 이탈에 따른 이벤트 탐지</td>
 </tr>
 <tr>
-<td align="left"><a name="-camera-module-gap-project"></a><a href="https://github.com/PUVKID/Camera-Module-Gap-Detection-Project">Camera Module Gap Project</a><a id="camera-module-gap-project"></a></td>
-<td align="left">기하 정렬·영상 처리<br>영상 정렬과 영역별 필터로 카메라 모듈 틈 측정</td>
+<td align="center"><strong><a name="-camera-module-gap-project"></a><a href="https://github.com/PUVKID/Camera-Module-Gap-Detection-Project">Camera Module Gap Project</a><a id="camera-module-gap-project"></a></strong></td>
+<td align="left"><strong>기하 정렬·영상 처리</strong><br>영상 정렬과 영역별 필터로 카메라 모듈 틈 측정</td>
 </tr>
 </tbody>
 </table>
@@ -132,23 +138,25 @@
 
 <div align="center">
 
+<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## 비전·언어 연결
 
 </div>
 
 <table align="center">
 <thead><tr>
-<th align="left">프로젝트</th>
-<th align="left">접근 방법·주요 내용</th>
+<th align="center">프로젝트</th>
+<th align="center">접근 방법·주요 내용</th>
 </tr></thead>
 <tbody>
 <tr>
-<td align="left"><a name="-drawing-analysis-project"></a><a href="https://github.com/PUVKID/Drawing-Analysis-Project">Drawing Analysis Project</a><a id="drawing-analysis-project"></a></td>
-<td align="left">탐지 요약·대화<br>YOLO 결과를 GPT 대화와 분석 PDF로 연결</td>
+<td align="center"><strong><a name="-drawing-analysis-project"></a><a href="https://github.com/PUVKID/Drawing-Analysis-Project">Drawing Analysis Project</a><a id="drawing-analysis-project"></a></strong></td>
+<td align="left"><strong>탐지 요약·대화</strong><br>YOLO 결과를 GPT 대화와 분석 PDF로 연결</td>
 </tr>
 <tr>
-<td align="left"><a name="️-art-therapy-dialogue-project"></a><a href="https://github.com/PUVKID/Art-Therapy-Dialogue-Project">Art Therapy Dialogue Project</a><a id="art-therapy-dialogue-project"></a></td>
-<td align="left">대화·평가<br>그림 탐지 요약으로 대화를 구성하고 평가</td>
+<td align="center"><strong><a name="️-art-therapy-dialogue-project"></a><a href="https://github.com/PUVKID/Art-Therapy-Dialogue-Project">Art Therapy Dialogue Project</a><a id="art-therapy-dialogue-project"></a></strong></td>
+<td align="left"><strong>대화·평가</strong><br>그림 탐지 요약으로 대화를 구성하고 평가</td>
 </tr>
 </tbody>
 </table>
@@ -160,19 +168,21 @@
 
 <div align="center">
 
+<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## 자연어 처리
 
 </div>
 
 <table align="center">
 <thead><tr>
-<th align="left">프로젝트</th>
-<th align="left">접근 방법·주요 내용</th>
+<th align="center">프로젝트</th>
+<th align="center">접근 방법·주요 내용</th>
 </tr></thead>
 <tbody>
 <tr>
-<td align="left"><a name="-pokémon-brand-analysis-project"></a><a href="https://github.com/PUVKID/Pokemon-Brand-Analysis-Project">Pokémon Brand Analysis Project</a><a id="pokémon-brand-analysis-project"></a></td>
-<td align="left">감성·콘텐츠 분류<br>리뷰·콘텐츠의 분류와 감성 분석</td>
+<td align="center"><strong><a name="-pokémon-brand-analysis-project"></a><a href="https://github.com/PUVKID/Pokemon-Brand-Analysis-Project">Pokémon Brand Analysis Project</a><a id="pokémon-brand-analysis-project"></a></strong></td>
+<td align="left"><strong>감성·콘텐츠 분류</strong><br>리뷰·콘텐츠의 분류와 감성 분석</td>
 </tr>
 </tbody>
 </table>
@@ -185,23 +195,25 @@
 
 <div align="center">
 
+<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## 추천 시스템
 
 </div>
 
 <table align="center">
 <thead><tr>
-<th align="left">프로젝트</th>
-<th align="left">접근 방법·주요 내용</th>
+<th align="center">프로젝트</th>
+<th align="center">접근 방법·주요 내용</th>
 </tr></thead>
 <tbody>
 <tr>
-<td align="left"><a name="️-adhd-play-therapy-project"></a><a href="https://github.com/PUVKID/ADHD-Play-Therapy-Project">ADHD Play Therapy Project</a><a id="adhd-play-therapy-project"></a></td>
-<td align="left">사례 기반 추론<br>유사사례에 따른 놀이치료 콘텐츠 추천 설계</td>
+<td align="center"><strong><a name="️-adhd-play-therapy-project"></a><a href="https://github.com/PUVKID/ADHD-Play-Therapy-Project">ADHD Play Therapy Project</a><a id="adhd-play-therapy-project"></a></strong></td>
+<td align="left"><strong>사례 기반 추론</strong><br>유사사례에 따른 놀이치료 콘텐츠 추천 설계</td>
 </tr>
 <tr>
-<td align="left"><a name="-rating-aware-recommendation-project"></a><a href="https://github.com/PUVKID/Rating-Aware-Recommendation-Project">Rating Aware Recommendation Project</a><a id="rating-aware-recommendation-project"></a></td>
-<td align="left">그래프 신호 처리<br>사용자 평점을 반영한 그래프 필터 추천</td>
+<td align="center"><strong><a name="-rating-aware-recommendation-project"></a><a href="https://github.com/PUVKID/Rating-Aware-Recommendation-Project">Rating Aware Recommendation Project</a><a id="rating-aware-recommendation-project"></a></strong></td>
+<td align="left"><strong>그래프 신호 처리</strong><br>사용자 평점을 반영한 그래프 필터 추천</td>
 </tr>
 </tbody>
 </table>
@@ -213,23 +225,25 @@
 
 <div align="center">
 
+<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## 시계열 예측·모의운용
 
 </div>
 
 <table align="center">
 <thead><tr>
-<th align="left">프로젝트</th>
-<th align="left">접근 방법·주요 내용</th>
+<th align="center">프로젝트</th>
+<th align="center">접근 방법·주요 내용</th>
 </tr></thead>
 <tbody>
 <tr>
-<td align="left"><a name="-upbit-paper-trading-project"></a><a href="https://github.com/PUVKID/Upbit-Paper-Trading-Project">Upbit Paper Trading Project</a><a id="upbit-paper-trading-project"></a></td>
-<td align="left">트리 앙상블<br>XGBoost 예측·모의체결 결과를 보여 주는 대시보드</td>
+<td align="center"><strong><a name="-upbit-paper-trading-project"></a><a href="https://github.com/PUVKID/Upbit-Paper-Trading-Project">Upbit Paper Trading Project</a><a id="upbit-paper-trading-project"></a></strong></td>
+<td align="left"><strong>트리 앙상블</strong><br>XGBoost 예측·모의체결 결과를 보여 주는 대시보드</td>
 </tr>
 <tr>
-<td align="left"><a href="https://github.com/PUVKID/ETF-Project">ETF Project</a><a id="etf-project"></a></td>
-<td align="left">사전학습 시계열 모델<br>Chronos-2 추가 학습과 원화 기준 ETF 모의운용</td>
+<td align="center"><strong><a href="https://github.com/PUVKID/ETF-Project">ETF Project</a><a id="etf-project"></a></strong></td>
+<td align="left"><strong>사전학습 시계열 모델</strong><br>Chronos-2 추가 학습과 원화 기준 ETF 모의운용</td>
 </tr>
 </tbody>
 </table>
@@ -241,19 +255,21 @@
 
 <div align="center">
 
+<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## 임베디드·IoT
 
 </div>
 
 <table align="center">
 <thead><tr>
-<th align="left">프로젝트</th>
-<th align="left">접근 방법·주요 내용</th>
+<th align="center">프로젝트</th>
+<th align="center">접근 방법·주요 내용</th>
 </tr></thead>
 <tbody>
 <tr>
-<td align="left"><a name="-indoor-air-monitor-project"></a><a href="https://github.com/PUVKID/Indoor-Air-Monitor-Project">Indoor Air Monitor Project</a><a id="indoor-air-monitor-project"></a></td>
-<td align="left">센서 통신<br>Arduino 공기질 측정과 Python CSV 기록</td>
+<td align="center"><strong><a name="-indoor-air-monitor-project"></a><a href="https://github.com/PUVKID/Indoor-Air-Monitor-Project">Indoor Air Monitor Project</a><a id="indoor-air-monitor-project"></a></strong></td>
+<td align="left"><strong>센서 통신</strong><br>Arduino 공기질 측정과 Python CSV 기록</td>
 </tr>
 </tbody>
 </table>
@@ -268,23 +284,25 @@
 
 <div align="center">
 
+<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## 데스크톱 소프트웨어
 
 </div>
 
 <table align="center">
 <thead><tr>
-<th align="left">프로젝트</th>
-<th align="left">접근 방법·주요 내용</th>
+<th align="center">프로젝트</th>
+<th align="center">접근 방법·주요 내용</th>
 </tr></thead>
 <tbody>
 <tr>
-<td align="left"><a name="-flipring-project"></a><a href="https://github.com/PUVKID/FlipRing-File-Converter-Project">FlipRing Project</a><a id="flipring-project"></a></td>
-<td align="left">문서 처리<br>파일 변환·PDF 편집·OCR을 제공하는 Windows 앱</td>
+<td align="center"><strong><a name="-flipring-project"></a><a href="https://github.com/PUVKID/FlipRing-File-Converter-Project">FlipRing Project</a><a id="flipring-project"></a></strong></td>
+<td align="left"><strong>문서 처리</strong><br>파일 변환·PDF 편집·OCR을 제공하는 Windows 앱</td>
 </tr>
 <tr>
-<td align="left"><a name="-codex-orbit"></a><a href="https://github.com/PUVKID/Codex-Orbit">Codex Orbit</a><a id="codex-orbit"></a></td>
-<td align="left">바탕화면 위젯·알림<br>로컬 Codex 작업 상태·모델 변경을 보여 주는 Windows 위젯</td>
+<td align="center"><strong><a name="-codex-orbit"></a><a href="https://github.com/PUVKID/Codex-Orbit">Codex Orbit</a><a id="codex-orbit"></a></strong></td>
+<td align="left"><strong>바탕화면 위젯·알림</strong><br>로컬 Codex 작업 상태·모델 변경을 보여 주는 Windows 위젯</td>
 </tr>
 </tbody>
 </table>
@@ -296,19 +314,21 @@
 
 <div align="center">
 
+<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## Android 자동화
 
 </div>
 
 <table align="center">
 <thead><tr>
-<th align="left">프로젝트</th>
-<th align="left">접근 방법·주요 내용</th>
+<th align="center">프로젝트</th>
+<th align="center">접근 방법·주요 내용</th>
 </tr></thead>
 <tbody>
 <tr>
-<td align="left"><a name="-pxe-project"></a><a href="https://github.com/PUVKID/PXE-Touch-Macro-Project">PXE Project</a><a id="pxe-project"></a></td>
-<td align="left">접근성·화면 인식<br>화면 글자·접근성 정보에 따른 조건별 터치 자동화</td>
+<td align="center"><strong><a name="-pxe-project"></a><a href="https://github.com/PUVKID/PXE-Touch-Macro-Project">PXE Project</a><a id="pxe-project"></a></strong></td>
+<td align="left"><strong>접근성·화면 인식</strong><br>화면 글자·접근성 정보에 따른 조건별 터치 자동화</td>
 </tr>
 </tbody>
 </table>
@@ -320,19 +340,21 @@
 
 <div align="center">
 
+<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## 게임 프로그래밍
 
 </div>
 
 <table align="center">
 <thead><tr>
-<th align="left">프로젝트</th>
-<th align="left">접근 방법·주요 내용</th>
+<th align="center">프로젝트</th>
+<th align="center">접근 방법·주요 내용</th>
 </tr></thead>
 <tbody>
 <tr>
-<td align="left"><a name="️-hole-it-project"></a><a href="https://github.com/PUVKID/Hole-It-Game-Project">Hole It Project</a><a id="hole-it-project"></a></td>
-<td align="left">Unity 게임플레이<br>물체를 흡수하며 성장하는 게임</td>
+<td align="center"><strong><a name="️-hole-it-project"></a><a href="https://github.com/PUVKID/Hole-It-Game-Project">Hole It Project</a><a id="hole-it-project"></a></strong></td>
+<td align="left"><strong>Unity 게임플레이</strong><br>물체를 흡수하며 성장하는 게임</td>
 </tr>
 </tbody>
 </table>
@@ -341,6 +363,8 @@
 ---
 
 <div align="center">
+
+<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 기술과 도구
 
@@ -367,6 +391,8 @@
 
 <div align="center">
 
+<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## GitHub 활동
 
 [매일 프로젝트 현황](docs/daily.md) · [자동 게시](docs/자동게시.md)
@@ -392,12 +418,12 @@
 
 <table align="center">
 <thead><tr>
-<th align="left">둘러보기</th>
-<th align="left">내용</th>
+<th align="center">둘러보기</th>
+<th align="center">내용</th>
 </tr></thead>
 <tbody>
 <tr>
-<td align="left">프로필</td>
+<td align="center"><strong>프로필</strong></td>
 <td align="left">이미지 <a href="assets">단단지 배너</a><br>소개 <a href="README.md">소개</a><br>프로젝트 <a href="docs/REVISION_INDEX.md">프로젝트 탐색</a></td>
 </tr>
 </tbody>
@@ -415,8 +441,10 @@
 
 [게시 대기열 · Scheduled publication](docs/queued-publication.md)
 
+<img src="assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## 배경화면 · 6차
 
 | 차수 | 자료 | 설명 | 직전 비교 |
-|---|---|---|---|
-| Shuckle WallPaper 6차 | [Source](assets/wallpaper/6차/) | [LEVEL 1–5](assets/wallpaper/6차/docs/차수설명.md) | [Compare](assets/wallpaper/6차/docs/차수비교.md) |
+| :---: | :---: | :---: | :---: |
+| **Shuckle WallPaper 6차** | [Source](assets/wallpaper/6차/) | [LEVEL 1–5](assets/wallpaper/6차/docs/차수설명.md) | [Compare](assets/wallpaper/6차/docs/차수비교.md) |

@@ -1,4 +1,7 @@
-# 프로필 실제 변경 파일
+# **프로필 실제 변경 파일**
+
+<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 
 **상태:** 수정
 

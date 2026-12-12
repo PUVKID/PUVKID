@@ -6,6 +6,9 @@
 
 # LEVEL 1 - Beginner
 
+<img src="../../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
+
 | Revision | Same-level details |
-|---|---|
-| Shuckle WallPaper 6차 | [LEVEL 1](../round6.md#reading-level-1) |
+| :---: | :---: |
+| **Shuckle WallPaper 6차** | [LEVEL 1](../round6.md#reading-level-1) |

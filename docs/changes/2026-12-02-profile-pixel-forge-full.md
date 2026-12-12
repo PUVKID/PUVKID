@@ -1,6 +1,9 @@
 # 프로필 심벌·연락처 전체 비교
 
-Baseline: `bcf4de76e90295f2f454466d256236e77e314e41`. 이 비교 파일 자체는 제외합니다.
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
+
+**Baseline**: `bcf4de76e90295f2f454466d256236e77e314e41`. 이 비교 파일 자체는 제외합니다.
 
 ~~~~~diff
 diff --git a/assets/readme/icon.svg b/assets/readme/icon.svg

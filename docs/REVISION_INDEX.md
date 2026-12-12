@@ -5,6 +5,7 @@
 <!-- ky-reader:end -->
 
 <a name="️-프로젝트-탐색"></a>
+
 # 프로젝트 탐색
 
 주제별 프로젝트와 **차수별 변경 내용**을 찾아볼 수 있습니다.
@@ -13,8 +14,10 @@
 
 
 | 둘러보기 | 이미지 | 소개 | 프로젝트 |
-| --- | --- | --- | --- |
-| 프로필 | [단단지 배너](../assets) | [소개](../README.md) | [주제별 프로젝트](REVISION_INDEX.md) |
+| :---: | :---: | :---: | :---: |
+| **프로필** | [단단지 배너](../assets) | [소개](../README.md) | [주제별 프로젝트](REVISION_INDEX.md) |
+
+<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 컴퓨터 비전
 
@@ -61,6 +64,8 @@
 **차수별 문서:** [전체 차수](https://github.com/PUVKID/Camera-Module-Gap-Detection-Project/blob/main/docs/REVISION_INDEX.md)
 
 
+<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## 비전·언어 연결
 
 ### [Drawing Analysis Project](https://github.com/PUVKID/Drawing-Analysis-Project)
@@ -76,6 +81,8 @@
 **차수별 문서:** [전체 차수](https://github.com/PUVKID/Art-Therapy-Dialogue-Project/blob/main/docs/REVISION_INDEX.md)
 
 
+<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## 자연어 처리
 
 ### [Pokémon Brand Analysis Project](https://github.com/PUVKID/Pokemon-Brand-Analysis-Project)
@@ -84,6 +91,8 @@
 
 **차수별 문서:** [전체 차수](https://github.com/PUVKID/Pokemon-Brand-Analysis-Project/blob/main/docs/REVISION_INDEX.md)
 
+
+<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 추천 시스템
 
@@ -100,6 +109,8 @@
 **차수별 문서:** [전체 차수](https://github.com/PUVKID/Rating-Aware-Recommendation-Project/blob/main/docs/REVISION_INDEX.md)
 
 
+<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## 시계열 예측·모의운용
 
 ### [Upbit Paper Trading Project](https://github.com/PUVKID/Upbit-Paper-Trading-Project)
@@ -115,6 +126,8 @@
 **차수별 문서:** [전체 차수](https://github.com/PUVKID/ETF-Project/blob/main/3차/docs/REVISION_INDEX.md)
 
 
+<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## 임베디드·IoT
 
 ### [Indoor Air Monitor Project](https://github.com/PUVKID/Indoor-Air-Monitor-Project)
@@ -123,6 +136,8 @@
 
 **차수별 문서:** [전체 차수](https://github.com/PUVKID/Indoor-Air-Monitor-Project/blob/main/docs/REVISION_INDEX.md)
 
+
+<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 데스크톱 소프트웨어
 
@@ -139,6 +154,8 @@
 **차수별 문서:** [전체 차수](https://github.com/PUVKID/Codex-Orbit/blob/main/docs/REVISION_INDEX.md)
 
 
+<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## Android 자동화
 
 ### [PXE Project](https://github.com/PUVKID/PXE-Touch-Macro-Project)
@@ -147,6 +164,8 @@
 
 **차수별 문서:** [전체 차수](https://github.com/PUVKID/PXE-Touch-Macro-Project/blob/main/docs/REVISION_INDEX.md)
 
+
+<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## 게임 프로그래밍
 
@@ -158,5 +177,5 @@
 
 
 | 차수 | 자료 | 설명 | 직전 비교 |
-|---|---|---|---|
-| Shuckle WallPaper 6차 | [자료](../assets/wallpaper/6차/) | [상세](../assets/wallpaper/6차/docs/차수설명.md) | [비교](../assets/wallpaper/6차/docs/차수비교.md) |
+| :---: | :---: | :---: | :---: |
+| **Shuckle WallPaper 6차** | [자료](../assets/wallpaper/6차/) | [상세](../assets/wallpaper/6차/docs/차수설명.md) | [비교](../assets/wallpaper/6차/docs/차수비교.md) |

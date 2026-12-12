@@ -1,6 +1,9 @@
 # Full comparison
 
-Baseline: `b64f282ff6987937ead21842263f7361ae8fa157`. Self excluded.
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
+
+**Baseline**: `b64f282ff6987937ead21842263f7361ae8fa157`. Self excluded.
 
 ~~~~~diff
 diff --git a/.github/publication-calendar.json b/.github/publication-calendar.json

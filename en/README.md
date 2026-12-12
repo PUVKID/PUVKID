@@ -18,7 +18,7 @@
 
 
 <details>
-<summary>About the levels</summary>
+<summary><strong>About the levels</strong></summary>
 
 ### LEVEL 1 - Beginner
 
@@ -57,6 +57,8 @@ I research computer vision and deep learning and build software.
 
 <div align="center">
 
+<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## Project
 
 </div>
@@ -71,17 +73,21 @@ I research computer vision and deep learning and build software.
 
 <div align="center">
 
+<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## Statistical Learning · Measurement Checks
 
 </div>
 
 | Project | Focus |
-|---|---|
+| :--- | :--- |
 | [**Consumer Response Transfer Project**](https://github.com/PUVKID/Consumer-Response-Transfer-Project) | Cross-location prediction, calibration, sharing intentions and ordinal measurement checks on public response data. |
 
 <a name="computer-vision"></a>
 
 <div align="center">
+
+<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## Computer vision
 
@@ -89,37 +95,37 @@ I research computer vision and deep learning and build software.
 
 <table align="center">
 <thead><tr>
-<th align="left">Project</th>
-<th align="left">Approach and key work</th>
+<th align="center">Project</th>
+<th align="center">Approach and key work</th>
 </tr></thead>
 <tbody>
 <tr>
-<td align="left"><a name="-lung-ct-privacy-project"></a><a href="https://github.com/PUVKID/Lung-CT-Privacy-Project/blob/main/en/README.md">Lung CT Privacy Project</a><a id="lung-ct-privacy-project"></a></td>
-<td align="left">Image classification and privacy<br>Compare lung CT classification performance under input and feature transformations</td>
+<td align="center"><strong><a name="-lung-ct-privacy-project"></a><a href="https://github.com/PUVKID/Lung-CT-Privacy-Project/blob/main/en/README.md">Lung CT Privacy Project</a><a id="lung-ct-privacy-project"></a></strong></td>
+<td align="left"><strong>Image classification and privacy</strong><br>Compare lung CT classification performance under input and feature transformations</td>
 </tr>
 <tr>
-<td align="left"><a name="-camera-module-anomaly-project"></a><a href="https://github.com/PUVKID/Camera-Module-Anomaly-Project/blob/main/en/README.md">Camera Module Anomaly Project</a><a id="camera-module-anomaly-project"></a></td>
-<td align="left">Image classification<br>Classify camera modules as normal or defective using YOLO, ViT, and CNN</td>
+<td align="center"><strong><a name="-camera-module-anomaly-project"></a><a href="https://github.com/PUVKID/Camera-Module-Anomaly-Project/blob/main/en/README.md">Camera Module Anomaly Project</a><a id="camera-module-anomaly-project"></a></strong></td>
+<td align="left"><strong>Image classification</strong><br>Classify camera modules as normal or defective using YOLO, ViT, and CNN</td>
 </tr>
 
 <tr>
-<td align="left"><a href="https://github.com/PUVKID/CXR-Privacy-Lab/blob/main/en/README.md">CXR Privacy Lab</a><a id="cxr-privacy-lab"></a></td>
-<td align="left">Patient re-identification<br>Compare patient re-identification under blur and mosaic transformations of chest X-rays</td>
+<td align="center"><strong><a href="https://github.com/PUVKID/CXR-Privacy-Lab/blob/main/en/README.md">CXR Privacy Lab</a><a id="cxr-privacy-lab"></a></strong></td>
+<td align="left"><strong>Patient re-identification</strong><br>Compare patient re-identification under blur and mosaic transformations of chest X-rays</td>
 </tr>
 <tr>
-<td align="left"><a name="-ball-defect-detection-project"></a><a href="https://github.com/PUVKID/Ball-Defect-Detection-Project/blob/main/en/README.md">Ball Defect Detection Project</a><a id="ball-defect-detection-project"></a></td>
-<td align="left">Object detection<br>Detect small ball defects with YOLOv8n and image filters</td>
+<td align="center"><strong><a name="-ball-defect-detection-project"></a><a href="https://github.com/PUVKID/Ball-Defect-Detection-Project/blob/main/en/README.md">Ball Defect Detection Project</a><a id="ball-defect-detection-project"></a></strong></td>
+<td align="left"><strong>Object detection</strong><br>Detect small ball defects with YOLOv8n and image filters</td>
 </tr>
 <tr>
-<td align="left"><a name="-safewalk-project"></a><a href="https://github.com/PUVKID/SafeWalk-Object-Detection-Project/blob/main/en/README.md">SafeWalk Project</a><a id="safewalk-project"></a></td>
-<td align="left">Object detection<br>Integrate pedestrian environment data and detect eight classes</td>
+<td align="center"><strong><a name="-safewalk-project"></a><a href="https://github.com/PUVKID/SafeWalk-Object-Detection-Project/blob/main/en/README.md">SafeWalk Project</a><a id="safewalk-project"></a></strong></td>
+<td align="left"><strong>Object detection</strong><br>Integrate pedestrian environment data and detect eight classes</td>
 </tr>
 <tr>
-<td align="left"><a name="-illegal-dumping-detection-project"></a><a href="https://github.com/PUVKID/Illegal-Dumping-Detection-Project/blob/main/en/README.md">Illegal Dumping Detection Project</a><a id="illegal-dumping-detection-project"></a></td>
-<td align="left">Detection and tracking<br>Detect events using how long an object remains stationary and whether a person leaves</td>
+<td align="center"><strong><a name="-illegal-dumping-detection-project"></a><a href="https://github.com/PUVKID/Illegal-Dumping-Detection-Project/blob/main/en/README.md">Illegal Dumping Detection Project</a><a id="illegal-dumping-detection-project"></a></strong></td>
+<td align="left"><strong>Detection and tracking</strong><br>Detect events using how long an object remains stationary and whether a person leaves</td>
 </tr>
 <tr>
-<td align="left"><a name="-camera-module-gap-project"></a><a href="https://github.com/PUVKID/Camera-Module-Gap-Detection-Project/blob/main/en/README.md">Camera Module Gap Project</a><a id="camera-module-gap-project"></a></td>
+<td align="center"><strong><a name="-camera-module-gap-project"></a><a href="https://github.com/PUVKID/Camera-Module-Gap-Detection-Project/blob/main/en/README.md">Camera Module Gap Project</a><a id="camera-module-gap-project"></a></strong></td>
 <td align="left">Geometric alignment and image processing<br>Measure camera module gaps using image alignment and region-specific filters</td>
 </tr>
 </tbody>
@@ -132,23 +138,25 @@ I research computer vision and deep learning and build software.
 
 <div align="center">
 
+<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## Vision and language
 
 </div>
 
 <table align="center">
 <thead><tr>
-<th align="left">Project</th>
-<th align="left">Approach and key work</th>
+<th align="center">Project</th>
+<th align="center">Approach and key work</th>
 </tr></thead>
 <tbody>
 <tr>
-<td align="left"><a name="-drawing-analysis-project"></a><a href="https://github.com/PUVKID/Drawing-Analysis-Project/blob/main/en/README.md">Drawing Analysis Project</a><a id="drawing-analysis-project"></a></td>
-<td align="left">Detection summaries and dialogue<br>Connect YOLO results to GPT dialogue and an analysis PDF</td>
+<td align="center"><strong><a name="-drawing-analysis-project"></a><a href="https://github.com/PUVKID/Drawing-Analysis-Project/blob/main/en/README.md">Drawing Analysis Project</a><a id="drawing-analysis-project"></a></strong></td>
+<td align="left"><strong>Detection summaries and dialogue</strong><br>Connect YOLO results to GPT dialogue and an analysis PDF</td>
 </tr>
 <tr>
-<td align="left"><a name="️-art-therapy-dialogue-project"></a><a href="https://github.com/PUVKID/Art-Therapy-Dialogue-Project/blob/main/en/README.md">Art Therapy Dialogue Project</a><a id="art-therapy-dialogue-project"></a></td>
-<td align="left">Dialogue and evaluation<br>Build and evaluate dialogue using drawing detection summaries</td>
+<td align="center"><strong><a name="️-art-therapy-dialogue-project"></a><a href="https://github.com/PUVKID/Art-Therapy-Dialogue-Project/blob/main/en/README.md">Art Therapy Dialogue Project</a><a id="art-therapy-dialogue-project"></a></strong></td>
+<td align="left"><strong>Dialogue and evaluation</strong><br>Build and evaluate dialogue using drawing detection summaries</td>
 </tr>
 </tbody>
 </table>
@@ -160,18 +168,20 @@ I research computer vision and deep learning and build software.
 
 <div align="center">
 
+<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## Natural language processing
 
 </div>
 
 <table align="center">
 <thead><tr>
-<th align="left">Project</th>
-<th align="left">Approach and key work</th>
+<th align="center">Project</th>
+<th align="center">Approach and key work</th>
 </tr></thead>
 <tbody>
 <tr>
-<td align="left"><a name="-pokémon-brand-analysis-project"></a><a href="https://github.com/PUVKID/Pokemon-Brand-Analysis-Project/blob/main/en/README.md">Pokémon Brand Analysis Project</a><a id="pokémon-brand-analysis-project"></a></td>
+<td align="center"><strong><a name="-pokémon-brand-analysis-project"></a><a href="https://github.com/PUVKID/Pokemon-Brand-Analysis-Project/blob/main/en/README.md">Pokémon Brand Analysis Project</a><a id="pokémon-brand-analysis-project"></a></strong></td>
 <td align="left">Sentiment and content classification<br>Classify reviews and content and analyze sentiment</td>
 </tr>
 </tbody>
@@ -185,23 +195,25 @@ I research computer vision and deep learning and build software.
 
 <div align="center">
 
+<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## Recommender systems
 
 </div>
 
 <table align="center">
 <thead><tr>
-<th align="left">Project</th>
-<th align="left">Approach and key work</th>
+<th align="center">Project</th>
+<th align="center">Approach and key work</th>
 </tr></thead>
 <tbody>
 <tr>
-<td align="left"><a name="️-adhd-play-therapy-project"></a><a href="https://github.com/PUVKID/ADHD-Play-Therapy-Project/blob/main/en/README.md">ADHD Play Therapy Project</a><a id="adhd-play-therapy-project"></a></td>
-<td align="left">Case-based reasoning<br>Design play therapy content recommendations based on similar cases</td>
+<td align="center"><strong><a name="️-adhd-play-therapy-project"></a><a href="https://github.com/PUVKID/ADHD-Play-Therapy-Project/blob/main/en/README.md">ADHD Play Therapy Project</a><a id="adhd-play-therapy-project"></a></strong></td>
+<td align="left"><strong>Case-based reasoning</strong><br>Design play therapy content recommendations based on similar cases</td>
 </tr>
 <tr>
-<td align="left"><a name="-rating-aware-recommendation-project"></a><a href="https://github.com/PUVKID/Rating-Aware-Recommendation-Project/blob/main/en/README.md">Rating Aware Recommendation Project</a><a id="rating-aware-recommendation-project"></a></td>
-<td align="left">Graph signal processing<br>Graph-filter recommendations incorporating user ratings</td>
+<td align="center"><strong><a name="-rating-aware-recommendation-project"></a><a href="https://github.com/PUVKID/Rating-Aware-Recommendation-Project/blob/main/en/README.md">Rating Aware Recommendation Project</a><a id="rating-aware-recommendation-project"></a></strong></td>
+<td align="left"><strong>Graph signal processing</strong><br>Graph-filter recommendations incorporating user ratings</td>
 </tr>
 </tbody>
 </table>
@@ -213,23 +225,25 @@ I research computer vision and deep learning and build software.
 
 <div align="center">
 
+<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## Time-series forecasting and simulated trading
 
 </div>
 
 <table align="center">
 <thead><tr>
-<th align="left">Project</th>
-<th align="left">Approach and key work</th>
+<th align="center">Project</th>
+<th align="center">Approach and key work</th>
 </tr></thead>
 <tbody>
 <tr>
-<td align="left"><a name="-upbit-paper-trading-project"></a><a href="https://github.com/PUVKID/Upbit-Paper-Trading-Project/blob/main/en/README.md">Upbit Paper Trading Project</a><a id="upbit-paper-trading-project"></a></td>
-<td align="left">Tree ensembles<br>Dashboard displaying XGBoost predictions and simulated executions</td>
+<td align="center"><strong><a name="-upbit-paper-trading-project"></a><a href="https://github.com/PUVKID/Upbit-Paper-Trading-Project/blob/main/en/README.md">Upbit Paper Trading Project</a><a id="upbit-paper-trading-project"></a></strong></td>
+<td align="left"><strong>Tree ensembles</strong><br>Dashboard displaying XGBoost predictions and simulated executions</td>
 </tr>
 <tr>
-<td align="left"><a href="https://github.com/PUVKID/ETF-Project/blob/main/en/README.md">ETF Project</a><a id="etf-project"></a></td>
-<td align="left">Pretrained time-series model<br>Further training of Chronos-2 and simulated ETF trading in Korean won</td>
+<td align="center"><strong><a href="https://github.com/PUVKID/ETF-Project/blob/main/en/README.md">ETF Project</a><a id="etf-project"></a></strong></td>
+<td align="left"><strong>Pretrained time-series model</strong><br>Further training of Chronos-2 and simulated ETF trading in Korean won</td>
 </tr>
 </tbody>
 </table>
@@ -241,19 +255,21 @@ I research computer vision and deep learning and build software.
 
 <div align="center">
 
+<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## Embedded systems and IoT
 
 </div>
 
 <table align="center">
 <thead><tr>
-<th align="left">Project</th>
-<th align="left">Approach and key work</th>
+<th align="center">Project</th>
+<th align="center">Approach and key work</th>
 </tr></thead>
 <tbody>
 <tr>
-<td align="left"><a name="-indoor-air-monitor-project"></a><a href="https://github.com/PUVKID/Indoor-Air-Monitor-Project/blob/main/en/README.md">Indoor Air Monitor Project</a><a id="indoor-air-monitor-project"></a></td>
-<td align="left">Sensor communication<br>Arduino air-quality measurements and Python CSV logging</td>
+<td align="center"><strong><a name="-indoor-air-monitor-project"></a><a href="https://github.com/PUVKID/Indoor-Air-Monitor-Project/blob/main/en/README.md">Indoor Air Monitor Project</a><a id="indoor-air-monitor-project"></a></strong></td>
+<td align="left"><strong>Sensor communication</strong><br>Arduino air-quality measurements and Python CSV logging</td>
 </tr>
 </tbody>
 </table>
@@ -268,23 +284,25 @@ In the [ICT-IndoorAD](https://github.com/ICT-IndoorAD) collaborative project, I 
 
 <div align="center">
 
+<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## Desktop software
 
 </div>
 
 <table align="center">
 <thead><tr>
-<th align="left">Project</th>
-<th align="left">Approach and key work</th>
+<th align="center">Project</th>
+<th align="center">Approach and key work</th>
 </tr></thead>
 <tbody>
 <tr>
-<td align="left"><a name="-flipring-project"></a><a href="https://github.com/PUVKID/FlipRing-File-Converter-Project/blob/main/en/README.md">FlipRing Project</a><a id="flipring-project"></a></td>
-<td align="left">Document processing<br>Windows app offering file conversion, PDF editing, and OCR</td>
+<td align="center"><strong><a name="-flipring-project"></a><a href="https://github.com/PUVKID/FlipRing-File-Converter-Project/blob/main/en/README.md">FlipRing Project</a><a id="flipring-project"></a></strong></td>
+<td align="left"><strong>Document processing</strong><br>Windows app offering file conversion, PDF editing, and OCR</td>
 </tr>
 <tr>
-<td align="left"><a name="-codex-orbit"></a><a href="https://github.com/PUVKID/Codex-Orbit/blob/main/en/README.md">Codex Orbit</a><a id="codex-orbit"></a></td>
-<td align="left">Desktop widget and notifications<br>Windows widget showing local Codex task status and model changes</td>
+<td align="center"><strong><a name="-codex-orbit"></a><a href="https://github.com/PUVKID/Codex-Orbit/blob/main/en/README.md">Codex Orbit</a><a id="codex-orbit"></a></strong></td>
+<td align="left"><strong>Desktop widget and notifications</strong><br>Windows widget showing local Codex task status and model changes</td>
 </tr>
 </tbody>
 </table>
@@ -296,18 +314,20 @@ In the [ICT-IndoorAD](https://github.com/ICT-IndoorAD) collaborative project, I 
 
 <div align="center">
 
+<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## Android automation
 
 </div>
 
 <table align="center">
 <thead><tr>
-<th align="left">Project</th>
-<th align="left">Approach and key work</th>
+<th align="center">Project</th>
+<th align="center">Approach and key work</th>
 </tr></thead>
 <tbody>
 <tr>
-<td align="left"><a name="-pxe-project"></a><a href="https://github.com/PUVKID/PXE-Touch-Macro-Project/blob/main/en/README.md">PXE Project</a><a id="pxe-project"></a></td>
+<td align="center"><strong><a name="-pxe-project"></a><a href="https://github.com/PUVKID/PXE-Touch-Macro-Project/blob/main/en/README.md">PXE Project</a><a id="pxe-project"></a></strong></td>
 <td align="left">Accessibility and screen recognition<br>Conditional touch automation based on screen text and accessibility information</td>
 </tr>
 </tbody>
@@ -320,19 +340,21 @@ In the [ICT-IndoorAD](https://github.com/ICT-IndoorAD) collaborative project, I 
 
 <div align="center">
 
+<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## Game programming
 
 </div>
 
 <table align="center">
 <thead><tr>
-<th align="left">Project</th>
-<th align="left">Approach and key work</th>
+<th align="center">Project</th>
+<th align="center">Approach and key work</th>
 </tr></thead>
 <tbody>
 <tr>
-<td align="left"><a name="️-hole-it-project"></a><a href="https://github.com/PUVKID/Hole-It-Game-Project/blob/main/en/README.md">Hole It Project</a><a id="hole-it-project"></a></td>
-<td align="left">Unity gameplay<br>A game in which the player grows by absorbing objects</td>
+<td align="center"><strong><a name="️-hole-it-project"></a><a href="https://github.com/PUVKID/Hole-It-Game-Project/blob/main/en/README.md">Hole It Project</a><a id="hole-it-project"></a></strong></td>
+<td align="left"><strong>Unity gameplay</strong><br>A game in which the player grows by absorbing objects</td>
 </tr>
 </tbody>
 </table>
@@ -341,6 +363,8 @@ In the [ICT-IndoorAD](https://github.com/ICT-IndoorAD) collaborative project, I 
 ---
 
 <div align="center">
+
+<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
 
 ## Technologies and tools
 
@@ -367,6 +391,8 @@ In the [ICT-IndoorAD](https://github.com/ICT-IndoorAD) collaborative project, I 
 
 <div align="center">
 
+<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## GitHub activity
 
 [Daily project status](docs/daily.md) · [Automation](docs/daily-automation.md)
@@ -392,12 +418,12 @@ In the [ICT-IndoorAD](https://github.com/ICT-IndoorAD) collaborative project, I 
 
 <table align="center">
 <thead><tr>
-<th align="left">Navigation</th>
-<th align="left">Contents</th>
+<th align="center">Navigation</th>
+<th align="center">Contents</th>
 </tr></thead>
 <tbody>
 <tr>
-<td align="left">Profile</td>
+<td align="center"><strong>Profile</strong></td>
 <td align="left">Image <a href="../assets">Shuckle banner</a><br>Introduction <a href="README.md">Introduction</a><br>Project <a href="../docs/REVISION_INDEX.md">Project index (Korean source)</a></td>
 </tr>
 </tbody>
@@ -415,8 +441,10 @@ In the [ICT-IndoorAD](https://github.com/ICT-IndoorAD) collaborative project, I 
 
 [게시 대기열 · Scheduled publication](../docs/queued-publication.md)
 
+<img src="../assets/ky/section.svg" width="46" height="5" alt=""/>
+
 ## Wallpaper · round6
 
 | Revision | Files | Details | Comparison |
-|---|---|---|---|
-| Shuckle WallPaper 6차 | [Source](../assets/wallpaper/6차/) | [LEVEL 1–5](docs/round6.md) | [Compare](../assets/wallpaper/6차/docs/차수비교.md) |
+| :---: | :---: | :---: | :---: |
+| **Shuckle WallPaper 6차** | [Source](../assets/wallpaper/6차/) | [LEVEL 1–5](docs/round6.md) | [Compare](../assets/wallpaper/6차/docs/차수비교.md) |

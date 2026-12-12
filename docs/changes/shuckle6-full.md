@@ -1,75 +1,78 @@
 # 전체 변경 / Full comparison
 
+<img src="../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
+
 Baseline `5ddc03b78b9b52b6b19e9576b7c5daccac326bb0`. Join raw parts in order; SHA-256 `b8469e3bb0cc80f7093fee07e757ec0e46a1789c291cc4131224144b2aa99868`. This generated index and its parts are excluded from their own diff.
 
 | Part | Bytes | SHA-256 |
-|---|---:|---|
-| [part-001.diff](shuckle6-parts/part-001.diff) | 80000 | `12ee8bb0cf15e48a7119edcd4e3ab831123c63b2b9dd87c8f69a102b5ea9de72` |
-| [part-002.diff](shuckle6-parts/part-002.diff) | 80000 | `49514cc3afb3686da1c5d5008f7928e96321956d31fd80a19e561cd50ff54d03` |
-| [part-003.diff](shuckle6-parts/part-003.diff) | 80000 | `9ba5b31a798aa5556a4b6ec6d5ddc1ec76e02e47ee58d00d71711ef0457dc42b` |
-| [part-004.diff](shuckle6-parts/part-004.diff) | 80000 | `cf2d139cb88ea5d6be995da0685e0ce011d2585f0ca689d500234dfc458de5d8` |
-| [part-005.diff](shuckle6-parts/part-005.diff) | 80000 | `4d1479a4e31235c928835c6db0d343c5eecaae317fc10a56cce77213a768fb0e` |
-| [part-006.diff](shuckle6-parts/part-006.diff) | 80000 | `72d08305e5fcab9be8a1a943fd889762d1b7bf1d37159a74d66399e6bde6cca1` |
-| [part-007.diff](shuckle6-parts/part-007.diff) | 80000 | `f41b6f29c84a0f487b3bf0213074e828d393c816ae434f50f1413454fd5f8b68` |
-| [part-008.diff](shuckle6-parts/part-008.diff) | 80000 | `efeb2e0b3e2553c6534214f33ede88884eb89593adb48aa16cab196cdfd1681b` |
-| [part-009.diff](shuckle6-parts/part-009.diff) | 80000 | `380e5d04abee3a0ede128921008e78645e0492dcfb091a1b0c71f9c1c2540df0` |
-| [part-010.diff](shuckle6-parts/part-010.diff) | 80000 | `e74db2e6a1ed934768f2c8023df90432404a73d62d5f94109c03677c60aa36a7` |
-| [part-011.diff](shuckle6-parts/part-011.diff) | 80000 | `5980734a4ae28a1700ac8e189a26d74864f67b8f5e17541dc37b4d1c0eb60bf9` |
-| [part-012.diff](shuckle6-parts/part-012.diff) | 80000 | `5c16e6259ff53cfdc1d44fbf5529adcbb543c609f645d7650fd168fe71d2ef21` |
-| [part-013.diff](shuckle6-parts/part-013.diff) | 80000 | `10dc503ec618a4aa8d89f0e6810c5b85579fe97778dc91b07b3886ab75cb9394` |
-| [part-014.diff](shuckle6-parts/part-014.diff) | 80000 | `10ca005b599075de357576487ac14fc648b469c517dd5c1ac12379e76e2f40e0` |
-| [part-015.diff](shuckle6-parts/part-015.diff) | 80000 | `394b0855660480d8567aaa9c69f93a622be24b9a6265d0272629287e6e981184` |
-| [part-016.diff](shuckle6-parts/part-016.diff) | 80000 | `5036e29b047e2f0a7a945c59ea70101fd498ef922e20ad7207a0b70ac7493bf8` |
-| [part-017.diff](shuckle6-parts/part-017.diff) | 80000 | `fc95103e12de13b8fe52d09922f8ba80b063353f217d3247a35cdc527489dd9a` |
-| [part-018.diff](shuckle6-parts/part-018.diff) | 80000 | `58cb9530f4b38b7bba10faa41c31772d7da3220e9f815eae45e1ecc51436a96a` |
-| [part-019.diff](shuckle6-parts/part-019.diff) | 80000 | `65500d63031ee2c9f4e778cccb9d2364d06c8360a7d42979492296fe4ba15e54` |
-| [part-020.diff](shuckle6-parts/part-020.diff) | 80000 | `1d8a65d6b326cdb3146a49fd68e283da87b4fbf65f1d906e0bb1cdc72486008f` |
-| [part-021.diff](shuckle6-parts/part-021.diff) | 80000 | `c66de657f9bdcb4d38c5de737b34a7b179a36e7fbdadb1d8da1fa96f12a38d7b` |
-| [part-022.diff](shuckle6-parts/part-022.diff) | 80000 | `57227d4a7ac938a6bcb7a20e59860e960470e04117a097d8e525820b9d4483f2` |
-| [part-023.diff](shuckle6-parts/part-023.diff) | 80000 | `0f8d8978794dbfba6f939fd65593daf040228e4bc6926230ae8580fb3699d7eb` |
-| [part-024.diff](shuckle6-parts/part-024.diff) | 80000 | `5d9b9b965ece413582627d1acc4aa7a3401be4ad1f501731fe35c5796fcd4869` |
-| [part-025.diff](shuckle6-parts/part-025.diff) | 80000 | `6ce0eb16b5ea2fa8a566d7e371fda5698629fabfedb2477f48987b78ddafef6d` |
-| [part-026.diff](shuckle6-parts/part-026.diff) | 80000 | `8477705e309e2529d3fb3c1dee98d123d8fbbc8a7ea017faf2a12856429d9584` |
-| [part-027.diff](shuckle6-parts/part-027.diff) | 80000 | `0f7e980e7b056017148da06f1cb6774f74efeef04b2ef62dbc716696d485cfae` |
-| [part-028.diff](shuckle6-parts/part-028.diff) | 80000 | `dacae1a1dc22f704835b6636cd7e89001e3061ae7adaeb2bcb17e41a2133146c` |
-| [part-029.diff](shuckle6-parts/part-029.diff) | 80000 | `1dd0cdd3ed7c3806c201152a4a1a88b09005b49029f0fc00b3304e2bbc428359` |
-| [part-030.diff](shuckle6-parts/part-030.diff) | 80000 | `0f7053228b1d1c34b6a9f6ebb4defdf08b872502318333dda25c54e383c6b3db` |
-| [part-031.diff](shuckle6-parts/part-031.diff) | 80000 | `9d6dd220b7ad484e11007973c5d5326ded25233755d3e19bfa684abc19bf5a43` |
-| [part-032.diff](shuckle6-parts/part-032.diff) | 80000 | `b973ecafcb9bbc3d83a6f1d41c128eb827820dce2ffe16c5e6de72748a43563a` |
-| [part-033.diff](shuckle6-parts/part-033.diff) | 80000 | `5fbead706a08af5de9b6adb9a3d81afadc392a2b2c465869aab54e1e21320b75` |
-| [part-034.diff](shuckle6-parts/part-034.diff) | 80000 | `b2fe8441015d9ab26b6ae738a2d553543a5556f63f8e29e568d796469d9e4f8b` |
-| [part-035.diff](shuckle6-parts/part-035.diff) | 80000 | `8f0891c299af16e77e26f0a6b013ceeaa3455141e9bfd657bce59074122d616a` |
-| [part-036.diff](shuckle6-parts/part-036.diff) | 80000 | `e6477e6995f0a8e2e6322381e8978592b1ff770cd189aac970cee0f5d2a01293` |
-| [part-037.diff](shuckle6-parts/part-037.diff) | 80000 | `29054a4ec0550a8371047a02a6ade6b233a93e818918920b46b061b3d59f7b53` |
-| [part-038.diff](shuckle6-parts/part-038.diff) | 80000 | `c1c2a2d0fd8bd452132639322e672e1dd567baa35b406be4ce5840fab55db304` |
-| [part-039.diff](shuckle6-parts/part-039.diff) | 80000 | `2de55b8d4f209e4c2304e660ec99cea384e5bc4d404dce5c1848aff7de0f923d` |
-| [part-040.diff](shuckle6-parts/part-040.diff) | 80000 | `5c7b2dc563f0e96a0ebb1208470e29299d62e61135fd455d877f9de24b84d7f7` |
-| [part-041.diff](shuckle6-parts/part-041.diff) | 80000 | `e2b53b14e6bbbfd1434acc8cabc5bf08dcd5600c07bec8e1b59178dba97aefc7` |
-| [part-042.diff](shuckle6-parts/part-042.diff) | 80000 | `b646168c520b7a0e81801f1c38d1eaebe7ec498fc1a8c2cddb5f747843df404d` |
-| [part-043.diff](shuckle6-parts/part-043.diff) | 80000 | `96721f2576a4f66f3e7dddbc124d65b8106ca4491579e56a317a9bcfb19744f4` |
-| [part-044.diff](shuckle6-parts/part-044.diff) | 80000 | `136a8737db0b2ca7c2769d832a3f99f61da22235867168776743775d312078d1` |
-| [part-045.diff](shuckle6-parts/part-045.diff) | 80000 | `f884fbb17374001497e2c6ca9a45fd4bbe892427a28ce8c0a8d04279d9521caf` |
-| [part-046.diff](shuckle6-parts/part-046.diff) | 80000 | `88aa00c74c9076d6941ab84befa46829f6227517a6b056c157a50a770c63bf60` |
-| [part-047.diff](shuckle6-parts/part-047.diff) | 80000 | `6dfc41d7247a33043130f2f3f65a91b2fb70c25a1a765901f2dc8be7726dab9c` |
-| [part-048.diff](shuckle6-parts/part-048.diff) | 80000 | `04aea3ef08cae51f39e0fc75ba7e4db8ed69f763ad90ddcfc92cf93b81b8d225` |
-| [part-049.diff](shuckle6-parts/part-049.diff) | 80000 | `bad3b310a3babe342ebd1f74b9bde7ce7f1fdea623e13da34f8d514a3f394172` |
-| [part-050.diff](shuckle6-parts/part-050.diff) | 80000 | `30823b384a64dd44779b1b57708850fd9718a6ce4812f15f2eb730e2ae4b7fa3` |
-| [part-051.diff](shuckle6-parts/part-051.diff) | 80000 | `fcca6c8c3ceb8233111f045d8af5db744d323a1fa40968a7d2b439c9a96ed7fa` |
-| [part-052.diff](shuckle6-parts/part-052.diff) | 80000 | `4947bdf513d843ea240a028071db6597d5bba442d729f9f2f89f654f6f395e3e` |
-| [part-053.diff](shuckle6-parts/part-053.diff) | 80000 | `03d358339d382ee3eb5a33efc71ac2ecb66e8e9a93cc5ff452a3e71d96aa0b04` |
-| [part-054.diff](shuckle6-parts/part-054.diff) | 80000 | `6ce762b2144039b20aa4e8033c0218c736a4a2d891d2a69750f0af4ef4c3170f` |
-| [part-055.diff](shuckle6-parts/part-055.diff) | 80000 | `b852dfb219207bd92b573a1af7ae7c74935a483196ca84963c7c6a531fdd05b5` |
-| [part-056.diff](shuckle6-parts/part-056.diff) | 80000 | `a0d8fefd77badaaf0f27495a31a991674bd8ab65e482de7ed638110c0381f87f` |
-| [part-057.diff](shuckle6-parts/part-057.diff) | 80000 | `791966f7334f3368a9e6db72ea760a544a5de7cb84731f9295d13302546deca8` |
-| [part-058.diff](shuckle6-parts/part-058.diff) | 80000 | `b163c7853cb1b47c649e2be606f8198babaf515521c49e9a2c5b1454424c655e` |
-| [part-059.diff](shuckle6-parts/part-059.diff) | 80000 | `7f9c333d3457ebc4dab847badcbdfd377c14dd765d9d6175dd4b6d3004e43c49` |
-| [part-060.diff](shuckle6-parts/part-060.diff) | 80000 | `93330ae775453f8b96dea3ba9dc961c2d5574a4b83c29e07273da8d196a1fb73` |
-| [part-061.diff](shuckle6-parts/part-061.diff) | 80000 | `6996adbddd2582a7142d420b2ff14c788f989c9020d945e0988a0185e98a3f42` |
-| [part-062.diff](shuckle6-parts/part-062.diff) | 80000 | `bf37560276ce8f7fa29c17c5134d14abbd26a7669c2789717c0d9737be3bca77` |
-| [part-063.diff](shuckle6-parts/part-063.diff) | 79461 | `1d40aae6c207b6af68eeb1bc77f1a2f94a17dbcb2cc490f9e017497f1803b1de` |
+| :--- | ---: | :--- |
+| **[part-001.diff](shuckle6-parts/part-001.diff)** | 80000 | `12ee8bb0cf15e48a7119edcd4e3ab831123c63b2b9dd87c8f69a102b5ea9de72` |
+| **[part-002.diff](shuckle6-parts/part-002.diff)** | 80000 | `49514cc3afb3686da1c5d5008f7928e96321956d31fd80a19e561cd50ff54d03` |
+| **[part-003.diff](shuckle6-parts/part-003.diff)** | 80000 | `9ba5b31a798aa5556a4b6ec6d5ddc1ec76e02e47ee58d00d71711ef0457dc42b` |
+| **[part-004.diff](shuckle6-parts/part-004.diff)** | 80000 | `cf2d139cb88ea5d6be995da0685e0ce011d2585f0ca689d500234dfc458de5d8` |
+| **[part-005.diff](shuckle6-parts/part-005.diff)** | 80000 | `4d1479a4e31235c928835c6db0d343c5eecaae317fc10a56cce77213a768fb0e` |
+| **[part-006.diff](shuckle6-parts/part-006.diff)** | 80000 | `72d08305e5fcab9be8a1a943fd889762d1b7bf1d37159a74d66399e6bde6cca1` |
+| **[part-007.diff](shuckle6-parts/part-007.diff)** | 80000 | `f41b6f29c84a0f487b3bf0213074e828d393c816ae434f50f1413454fd5f8b68` |
+| **[part-008.diff](shuckle6-parts/part-008.diff)** | 80000 | `efeb2e0b3e2553c6534214f33ede88884eb89593adb48aa16cab196cdfd1681b` |
+| **[part-009.diff](shuckle6-parts/part-009.diff)** | 80000 | `380e5d04abee3a0ede128921008e78645e0492dcfb091a1b0c71f9c1c2540df0` |
+| **[part-010.diff](shuckle6-parts/part-010.diff)** | 80000 | `e74db2e6a1ed934768f2c8023df90432404a73d62d5f94109c03677c60aa36a7` |
+| **[part-011.diff](shuckle6-parts/part-011.diff)** | 80000 | `5980734a4ae28a1700ac8e189a26d74864f67b8f5e17541dc37b4d1c0eb60bf9` |
+| **[part-012.diff](shuckle6-parts/part-012.diff)** | 80000 | `5c16e6259ff53cfdc1d44fbf5529adcbb543c609f645d7650fd168fe71d2ef21` |
+| **[part-013.diff](shuckle6-parts/part-013.diff)** | 80000 | `10dc503ec618a4aa8d89f0e6810c5b85579fe97778dc91b07b3886ab75cb9394` |
+| **[part-014.diff](shuckle6-parts/part-014.diff)** | 80000 | `10ca005b599075de357576487ac14fc648b469c517dd5c1ac12379e76e2f40e0` |
+| **[part-015.diff](shuckle6-parts/part-015.diff)** | 80000 | `394b0855660480d8567aaa9c69f93a622be24b9a6265d0272629287e6e981184` |
+| **[part-016.diff](shuckle6-parts/part-016.diff)** | 80000 | `5036e29b047e2f0a7a945c59ea70101fd498ef922e20ad7207a0b70ac7493bf8` |
+| **[part-017.diff](shuckle6-parts/part-017.diff)** | 80000 | `fc95103e12de13b8fe52d09922f8ba80b063353f217d3247a35cdc527489dd9a` |
+| **[part-018.diff](shuckle6-parts/part-018.diff)** | 80000 | `58cb9530f4b38b7bba10faa41c31772d7da3220e9f815eae45e1ecc51436a96a` |
+| **[part-019.diff](shuckle6-parts/part-019.diff)** | 80000 | `65500d63031ee2c9f4e778cccb9d2364d06c8360a7d42979492296fe4ba15e54` |
+| **[part-020.diff](shuckle6-parts/part-020.diff)** | 80000 | `1d8a65d6b326cdb3146a49fd68e283da87b4fbf65f1d906e0bb1cdc72486008f` |
+| **[part-021.diff](shuckle6-parts/part-021.diff)** | 80000 | `c66de657f9bdcb4d38c5de737b34a7b179a36e7fbdadb1d8da1fa96f12a38d7b` |
+| **[part-022.diff](shuckle6-parts/part-022.diff)** | 80000 | `57227d4a7ac938a6bcb7a20e59860e960470e04117a097d8e525820b9d4483f2` |
+| **[part-023.diff](shuckle6-parts/part-023.diff)** | 80000 | `0f8d8978794dbfba6f939fd65593daf040228e4bc6926230ae8580fb3699d7eb` |
+| **[part-024.diff](shuckle6-parts/part-024.diff)** | 80000 | `5d9b9b965ece413582627d1acc4aa7a3401be4ad1f501731fe35c5796fcd4869` |
+| **[part-025.diff](shuckle6-parts/part-025.diff)** | 80000 | `6ce0eb16b5ea2fa8a566d7e371fda5698629fabfedb2477f48987b78ddafef6d` |
+| **[part-026.diff](shuckle6-parts/part-026.diff)** | 80000 | `8477705e309e2529d3fb3c1dee98d123d8fbbc8a7ea017faf2a12856429d9584` |
+| **[part-027.diff](shuckle6-parts/part-027.diff)** | 80000 | `0f7e980e7b056017148da06f1cb6774f74efeef04b2ef62dbc716696d485cfae` |
+| **[part-028.diff](shuckle6-parts/part-028.diff)** | 80000 | `dacae1a1dc22f704835b6636cd7e89001e3061ae7adaeb2bcb17e41a2133146c` |
+| **[part-029.diff](shuckle6-parts/part-029.diff)** | 80000 | `1dd0cdd3ed7c3806c201152a4a1a88b09005b49029f0fc00b3304e2bbc428359` |
+| **[part-030.diff](shuckle6-parts/part-030.diff)** | 80000 | `0f7053228b1d1c34b6a9f6ebb4defdf08b872502318333dda25c54e383c6b3db` |
+| **[part-031.diff](shuckle6-parts/part-031.diff)** | 80000 | `9d6dd220b7ad484e11007973c5d5326ded25233755d3e19bfa684abc19bf5a43` |
+| **[part-032.diff](shuckle6-parts/part-032.diff)** | 80000 | `b973ecafcb9bbc3d83a6f1d41c128eb827820dce2ffe16c5e6de72748a43563a` |
+| **[part-033.diff](shuckle6-parts/part-033.diff)** | 80000 | `5fbead706a08af5de9b6adb9a3d81afadc392a2b2c465869aab54e1e21320b75` |
+| **[part-034.diff](shuckle6-parts/part-034.diff)** | 80000 | `b2fe8441015d9ab26b6ae738a2d553543a5556f63f8e29e568d796469d9e4f8b` |
+| **[part-035.diff](shuckle6-parts/part-035.diff)** | 80000 | `8f0891c299af16e77e26f0a6b013ceeaa3455141e9bfd657bce59074122d616a` |
+| **[part-036.diff](shuckle6-parts/part-036.diff)** | 80000 | `e6477e6995f0a8e2e6322381e8978592b1ff770cd189aac970cee0f5d2a01293` |
+| **[part-037.diff](shuckle6-parts/part-037.diff)** | 80000 | `29054a4ec0550a8371047a02a6ade6b233a93e818918920b46b061b3d59f7b53` |
+| **[part-038.diff](shuckle6-parts/part-038.diff)** | 80000 | `c1c2a2d0fd8bd452132639322e672e1dd567baa35b406be4ce5840fab55db304` |
+| **[part-039.diff](shuckle6-parts/part-039.diff)** | 80000 | `2de55b8d4f209e4c2304e660ec99cea384e5bc4d404dce5c1848aff7de0f923d` |
+| **[part-040.diff](shuckle6-parts/part-040.diff)** | 80000 | `5c7b2dc563f0e96a0ebb1208470e29299d62e61135fd455d877f9de24b84d7f7` |
+| **[part-041.diff](shuckle6-parts/part-041.diff)** | 80000 | `e2b53b14e6bbbfd1434acc8cabc5bf08dcd5600c07bec8e1b59178dba97aefc7` |
+| **[part-042.diff](shuckle6-parts/part-042.diff)** | 80000 | `b646168c520b7a0e81801f1c38d1eaebe7ec498fc1a8c2cddb5f747843df404d` |
+| **[part-043.diff](shuckle6-parts/part-043.diff)** | 80000 | `96721f2576a4f66f3e7dddbc124d65b8106ca4491579e56a317a9bcfb19744f4` |
+| **[part-044.diff](shuckle6-parts/part-044.diff)** | 80000 | `136a8737db0b2ca7c2769d832a3f99f61da22235867168776743775d312078d1` |
+| **[part-045.diff](shuckle6-parts/part-045.diff)** | 80000 | `f884fbb17374001497e2c6ca9a45fd4bbe892427a28ce8c0a8d04279d9521caf` |
+| **[part-046.diff](shuckle6-parts/part-046.diff)** | 80000 | `88aa00c74c9076d6941ab84befa46829f6227517a6b056c157a50a770c63bf60` |
+| **[part-047.diff](shuckle6-parts/part-047.diff)** | 80000 | `6dfc41d7247a33043130f2f3f65a91b2fb70c25a1a765901f2dc8be7726dab9c` |
+| **[part-048.diff](shuckle6-parts/part-048.diff)** | 80000 | `04aea3ef08cae51f39e0fc75ba7e4db8ed69f763ad90ddcfc92cf93b81b8d225` |
+| **[part-049.diff](shuckle6-parts/part-049.diff)** | 80000 | `bad3b310a3babe342ebd1f74b9bde7ce7f1fdea623e13da34f8d514a3f394172` |
+| **[part-050.diff](shuckle6-parts/part-050.diff)** | 80000 | `30823b384a64dd44779b1b57708850fd9718a6ce4812f15f2eb730e2ae4b7fa3` |
+| **[part-051.diff](shuckle6-parts/part-051.diff)** | 80000 | `fcca6c8c3ceb8233111f045d8af5db744d323a1fa40968a7d2b439c9a96ed7fa` |
+| **[part-052.diff](shuckle6-parts/part-052.diff)** | 80000 | `4947bdf513d843ea240a028071db6597d5bba442d729f9f2f89f654f6f395e3e` |
+| **[part-053.diff](shuckle6-parts/part-053.diff)** | 80000 | `03d358339d382ee3eb5a33efc71ac2ecb66e8e9a93cc5ff452a3e71d96aa0b04` |
+| **[part-054.diff](shuckle6-parts/part-054.diff)** | 80000 | `6ce762b2144039b20aa4e8033c0218c736a4a2d891d2a69750f0af4ef4c3170f` |
+| **[part-055.diff](shuckle6-parts/part-055.diff)** | 80000 | `b852dfb219207bd92b573a1af7ae7c74935a483196ca84963c7c6a531fdd05b5` |
+| **[part-056.diff](shuckle6-parts/part-056.diff)** | 80000 | `a0d8fefd77badaaf0f27495a31a991674bd8ab65e482de7ed638110c0381f87f` |
+| **[part-057.diff](shuckle6-parts/part-057.diff)** | 80000 | `791966f7334f3368a9e6db72ea760a544a5de7cb84731f9295d13302546deca8` |
+| **[part-058.diff](shuckle6-parts/part-058.diff)** | 80000 | `b163c7853cb1b47c649e2be606f8198babaf515521c49e9a2c5b1454424c655e` |
+| **[part-059.diff](shuckle6-parts/part-059.diff)** | 80000 | `7f9c333d3457ebc4dab847badcbdfd377c14dd765d9d6175dd4b6d3004e43c49` |
+| **[part-060.diff](shuckle6-parts/part-060.diff)** | 80000 | `93330ae775453f8b96dea3ba9dc961c2d5574a4b83c29e07273da8d196a1fb73` |
+| **[part-061.diff](shuckle6-parts/part-061.diff)** | 80000 | `6996adbddd2582a7142d420b2ff14c788f989c9020d945e0988a0185e98a3f42` |
+| **[part-062.diff](shuckle6-parts/part-062.diff)** | 80000 | `bf37560276ce8f7fa29c17c5134d14abbd26a7669c2789717c0d9737be3bca77` |
+| **[part-063.diff](shuckle6-parts/part-063.diff)** | 79461 | `1d40aae6c207b6af68eeb1bc77f1a2f94a17dbcb2cc490f9e017497f1803b1de` |
 
 | File | Change | Bytes | SHA-256 |
-|---|---|---:|---|
+| :--- | :--- | ---: | :--- |
 | `README.md` | modified | 17854 | `d9dd2c164d6dcd8cc3048d0e0bfcb5a9368e081828c8ac7da2032db1c4fdbc50` |
 | `assets/wallpaper/6차/README.md` | added | 616 | `686ed92782639d17b1a4e5552c3aeb5baa8e1fe4b3c9fdb5f0863f4f5620359a` |
 | `assets/wallpaper/6차/docs/code-map.md` | added | 579 | `285a984bb252a0d4606499314489e07e01a6c4e73c2f77925f83c90bdc9656b6` |

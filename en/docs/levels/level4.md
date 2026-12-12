@@ -6,6 +6,9 @@
 
 # LEVEL 4 - Advanced
 
+<img src="../../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
+
 | Revision | Same-level details |
-|---|---|
-| Shuckle WallPaper 6차 | [LEVEL 4](../round6.md#reading-level-4) |
+| :---: | :---: |
+| **Shuckle WallPaper 6차** | [LEVEL 4](../round6.md#reading-level-4) |

@@ -6,6 +6,9 @@
 
 # LEVEL 5 - Expert
 
+<img src="../../../assets/ky/section.svg" width="46" height="5" alt=""/>
+
+
 | Revision | Same-level details |
-|---|---|
-| Shuckle WallPaper 6차 | [LEVEL 5](../round6.md#reading-level-5) |
+| :---: | :---: |
+| **Shuckle WallPaper 6차** | [LEVEL 5](../round6.md#reading-level-5) |
