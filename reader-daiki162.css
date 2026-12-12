@@ -301,3 +301,14 @@ main:has(.reader-interface){max-width:1320px}
  font:650 clamp(.875rem,1.52vw,1.13rem)/1.1 Studio,"Malgun Gothic",sans-serif;
  letter-spacing:-.015em;color:inherit;
 }
+/* The signal moves along a fixed connector; diagram geometry remains static. */
+@media(prefers-reduced-motion:no-preference){
+ .reader-interface .project-process.expanded svg .diagram-signal{
+  animation:diagram-transfer 1.65s linear infinite;
+ }
+}
+@keyframes diagram-transfer{
+ from{stroke-dashoffset:50;opacity:0}
+ 12%,86%{opacity:.9}
+ to{stroke-dashoffset:-50;opacity:0}
+}
