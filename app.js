@@ -455,17 +455,34 @@ function compare({files}){
  const candidates=textFiles.filter(x=>x.endsWith('/README.md')&&/\d+차/.test(x));
  const base=candidates.at(-2)||textFiles.find(s=>s==='README.md')||textFiles[0];
  $('#left').value=base||'';$('#right').value=candidates.at(-1)||textFiles.find(s=>s!==base)||base||'';
- $('#run').onclick=async()=>{
-  const result=$('#difference'),btn=$('#run');
+ const left=$('#left'),right=$('#right'),btn=$('#run'),result=$('#difference');
+ const repo=project.id;
+ let request=0;
+ const reset=()=>{
+  request++;
+  result.replaceChildren();
+  btn.disabled=!left.value||!right.value;
+ };
+ left.onchange=right.onchange=reset;
+ btn.onclick=async()=>{
+  const source=left.value,target=right.value;
+  if(!source||!target)return;
+  const current=++request;
+  if(source===target){result.textContent=t('같은 파일을 선택했습니다.','The same file is selected.');return}
   btn.disabled=true;result.textContent=t('비교 중…','Comparing…');
   try{
-   const [a,b]=await Promise.all([contents($('#left').value),contents($('#right').value)]);
+   const [a,b]=await Promise.all([contents(source,repo),contents(target,repo)]);
+   if(current!==request||!result.isConnected)return;
+   if(a===b){result.textContent=t('두 파일의 내용이 같습니다.','Both files have identical content.');return}
    const d=Diff.diffLines(a,b,{timeout:1500,maxEditLength:3500});
    if(!d){result.textContent=t('차이가 커서 세부 비교 한도를 넘었습니다.','The differences exceed the in-browser comparison limit.');return}
    const plus=d.filter(k=>k.added).reduce((n,k)=>n+k.count,0),minus=d.filter(k=>k.removed).reduce((n,k)=>n+k.count,0);
    result.innerHTML='<p class="hint">'+t('추가','Added')+' +'+plus+' · '+t('삭제','Removed')+' −'+minus+'</p><pre>'+d.map(x=>'<span class="'+(x.added?'ins':x.removed?'del':'')+'">'+esc(x.value)+'</span>').join('')+'</pre>';
-  }catch{result.textContent=t('파일을 읽지 못했습니다. GitHub 원문을 확인하세요.','Unable to read the selected files.')}
-  finally{btn.disabled=false}
+  }catch{
+   if(current===request&&result.isConnected)result.textContent=t('파일을 읽지 못했습니다. GitHub 원문을 확인하세요.','Unable to read the selected files.');
+  }finally{
+   if(current===request&&btn.isConnected)btn.disabled=false;
+  }
  };
 }
 
@@ -633,7 +650,8 @@ function markdown(text,file,container){
    for(let x=target;x;x=x.parentElement)if(x.tagName==='DETAILS')x.open=true;
    if(anchor){
      const q=params();
-     history.replaceState(history.state,'',link(project.id,q.view||'doc',q.file||'',{level:q.level,anchor}));
+     const next=link(project.id,q.view||'doc',q.file||'',{level:q.level,anchor});
+     if(next!==location.hash)history.pushState(history.state,'',next);
      for(const [slug,a] of tocLinks){if(slug===anchor)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')}
    }
    if(target.matches('h1,h2,h3,h4,h5,h6')){target.tabIndex=-1;target.focus({preventScroll:true})}
