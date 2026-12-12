@@ -31,8 +31,8 @@ function mountFlipDot(stage) {
   canvas.style.cssText = 'display:block;width:100%;height:100%';
   const symbols = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
   const hues = {
-    dark: ['#b29dff', '#a7c0ff', '#8ad3ff', '#75e2eb', '#7af4cf'],
-    light: ['#5543ad', '#395aab', '#1b638e', '#087582', '#08755f'],
+    dark: ['#e0cbff', '#d5e2ff', '#c0ecff', '#a7f5ff', '#9dffe1'],
+    light: ['#422997', '#28468e', '#094c76', '#00565e', '#005848'],
   };
   const seoulTime = new Intl.DateTimeFormat('en-GB', {
     timeZone:'Asia/Seoul', hourCycle:'h23', hour:'2-digit', minute:'2-digit', second:'2-digit',
@@ -46,7 +46,7 @@ function mountFlipDot(stage) {
   const cityForeground = new Uint8Array(cityColumnCount * cityRowCount);
   const matrix = Array.from({length:foreground.length+cityForeground.length},()=>({
     glyph:Math.floor(Math.random()*symbols.length),
-    next:Math.random()*340,
+    next:Math.random()*150,
   }));
   const city = 'SEOUL';
 
@@ -99,7 +99,7 @@ function mountFlipDot(stage) {
     const cell=matrix[index];
     if(!motion.matches&&elapsed>=cell.next){
       cell.glyph=(cell.glyph+1+Math.floor(Math.random()*(symbols.length-1)))%symbols.length;
-      cell.next=elapsed+55+Math.random()*305;
+      cell.next=elapsed+26+Math.random()*148;
     }
     return symbols[cell.glyph];
   }
@@ -116,14 +116,22 @@ function mountFlipDot(stage) {
         const edge = Math.min(1, (col + 2) / 6, (columnCount - col + 1) / 6);
         ctx.globalAlpha = foreground[index] ? 1 : edge * (.41 + .035 * ((col * 3 + row * 5) % 5));
         ctx.fillStyle = foreground[index] ? colors[tone(col)] : background;
-        ctx.fillText(matrixGlyph(index, elapsed), 8 + col * 18, 10 + row * 18);
+        const letter=matrixGlyph(index,elapsed);
+        const x=8+col*18;
+        const y=10+row*18;
+        if(foreground[index]){
+          ctx.strokeStyle=ctx.fillStyle;
+          ctx.lineWidth=.58;
+          ctx.strokeText(letter,x,y);
+        }
+        ctx.fillText(letter,x,y);
       }
     }
 
     // Use the lower fifth for the city, with cells at half the clock pitch.
     ctx.font = '900 11px Consolas, monospace';
-    ctx.strokeStyle = '#27384d';
-    ctx.lineWidth = 2.6;
+    ctx.strokeStyle = theme==='dark'?'#ffffff':'#34475d';
+    ctx.lineWidth = theme==='dark'?.65:1.6;
     for (let row = 0; row < cityRowCount; row++) {
       for (let col = 0; col < cityColumnCount; col++) {
         const index = row * cityColumnCount + col;
@@ -133,8 +141,8 @@ function mountFlipDot(stage) {
         const letter = matrixGlyph(index + foreground.length, elapsed);
         const edge = Math.min(1, (col + 3) / 11, (cityColumnCount - col + 2) / 11);
         ctx.globalAlpha = cityCell ? 1 : edge * (.31 + .033 * ((col + row * 2) % 5));
-        ctx.fillStyle = cityCell ? '#ffffff' : background;
-        if (cityCell && theme === 'light') ctx.strokeText(letter, x, y);
+        ctx.fillStyle = cityCell ? (theme==='dark'?'#ffffff':'#243a52') : background;
+        if (cityCell) ctx.strokeText(letter, x, y);
         ctx.fillText(letter, x, y);
       }
     }
@@ -160,7 +168,7 @@ function mountFlipDot(stage) {
     const colors = hues[theme];
     const now = Date.now();
     const second = Math.floor(now / 1000);
-    const sequence = Math.floor(elapsed * 24);
+    const sequence = Math.floor(elapsed * 48);
     const timeChanged = lastSecond !== second;
     if (timeChanged) {
       updateTime(now);
@@ -198,7 +206,7 @@ function mountFlipDot(stage) {
   function draw(timestamp) {
     frame = 0;
     if (!stage.isConnected) return;
-    if (timestamp - lastPaint >= 25) {
+    if (timestamp - lastPaint >= 16) {
       paint(timestamp);
       lastPaint = timestamp;
     }
