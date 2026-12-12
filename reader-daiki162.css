@@ -312,3 +312,24 @@ main:has(.reader-interface){max-width:1320px}
 
 .diagram-tracer-glow{fill:var(--ri-accent);opacity:.24}
 .diagram-tracer-dot{fill:var(--ri-active)}
+
+.reader-interface .project-process.expanded{position:relative;width:100%;aspect-ratio:540/var(--flow-height);min-width:0}
+.reader-interface .project-process.expanded svg,.reader-interface .title[data-quiet] .project-process.expanded svg{width:100%;height:100%;max-height:none}
+.reader-interface .title[data-quiet] .project-process.expanded{width:min(100%,420px);justify-self:end}
+.diagram-step-labels{position:absolute;inset:0;padding:0;margin:0;list-style:none;pointer-events:none}
+.diagram-step-labels li{
+ position:absolute;inset-inline-start:var(--step-x);inset-block-start:var(--step-y);
+ width:28%;transform:translateX(-50%);text-align:center;
+ display:grid;gap:2px;color:var(--ri-ink);font-size:clamp(9px,1vw,14px);line-height:1.2;
+}
+.diagram-step-labels small{font:600 .65rem/1.1 Consolas,monospace;color:var(--ri-accent)}
+.reader-interface .project-process.expanded svg .diagram-guide{stroke:var(--ri-muted);stroke-opacity:.55;stroke-width:1.6}
+.reader-interface .project-process.expanded svg marker{color:var(--ri-muted)}
+.reader-interface .project-process.expanded svg .diagram-pulse{stroke-dasharray:14 34;stroke-width:2.4}
+@media(prefers-reduced-motion:no-preference){
+ .reader-interface .project-process.expanded svg .diagram-pulse{
+  animation:diagram-edge-travel 1.15s linear infinite;
+  animation-delay:calc(var(--step)*-.17s);
+ }
+}
+@keyframes diagram-edge-travel{from{stroke-dashoffset:0}to{stroke-dashoffset:-48}}

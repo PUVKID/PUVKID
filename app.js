@@ -128,7 +128,7 @@ function portfolioIntro(projects){
  [...projects,...projects.slice(0,1)].map(project=>'<p data-project="'+esc(project.id)+'">'+esc(project.title[1])+'</p>').join('')+
  '</div></a></div>'+
  '<div class="seoul-panel"><div aria-hidden="true" class="wave-art"><img src="work/flip-dot.svg?v=166" alt="" width="880" height="330"></div>'+
- '<div class="sr-only" data-seoul-details></div>'+
+ '<span class="seoul-matrix-label" aria-hidden="true"></span><div class="sr-only" data-seoul-details></div>'+
  '<a class="seoul-source" href="https://open-meteo.com/en/license" title="Open-Meteo · CC BY 4.0" aria-label="'+t('날씨 데이터 출처 · Open-Meteo','Weather data source · Open-Meteo')+'" hidden>ⓘ</a></div></div>'+
  '<nav class="flip-levels" aria-label="'+t('읽기 수준','Reading level')+'">'+
  readingLevels.map(([en,ko],i)=>'<a href="'+link('PUVKID','level','',{level:i+1})+'" aria-label="'+t('레벨 ','LEVEL ')+(i+1)+' '+t(ko,en)+'"><small>'+t('레벨','LEVEL')+'</small><span class="level-numeral" aria-hidden="true">'+(i+1)+'</span><strong>'+t(ko,en)+'</strong></a>').join('')+
@@ -264,7 +264,8 @@ function overview({files,docs,revisions}){
 function storyOverview(revisions){
  const story=typeof projectStories==='undefined'?null:projectStories[project.id];
  if(!story)return '';
- const [,stages,metrics,source='README.md']=story;
+ const [,summaryStages,metrics,source='README.md']=story;
+ const stages=(typeof projectDiagramDetails==='undefined'?null:projectDiagramDetails[project.id])||summaryStages;
  const repo=project.id;
  const usableSource=Object.hasOwn(index,source)?otherLang(source):otherLang('README.md');
  const history=revisions.filter(item=>item.order>=-3&&item.badge!==t('참고','Reference'));
@@ -274,7 +275,7 @@ function storyOverview(revisions){
   metrics.map(([value,ko,en])=>'<div><dt>'+esc(t(ko,en))+'</dt><dd>'+esc(value)+'</dd></div>').join('')+'</dl>'+storyComparison(repo)+'</section>':
   '<p class="story-source"><a class="textlink" href="'+h('doc',usableSource)+'">'+t('연구 설계와 근거 문서','Design and source documentation')+' '+icon('arrow',14)+'</a></p>';
  return '<details class="project-story" open><summary><span><strong>'+t('전체 보기','Full story')+'</strong><small>'+t('작업 흐름과 차수별 기록','Workflow and revision history')+'</small></span></summary><div class="story-body">'+
-  '<ol class="story-flow" aria-label="'+t('작업 흐름','Workflow')+'">'+stages.map(([ko,en],i)=>'<li><span>'+['01','02','03'][i]+'</span><strong>'+esc(t(ko,en))+'</strong></li>').join('')+'</ol>'+
+  '<ol class="story-flow" aria-label="'+t('작업 흐름','Workflow')+'">'+stages.map(([ko,en],i)=>'<li><span>'+String(i+1).padStart(2,'0')+'</span><strong>'+esc(t(ko,en))+'</strong></li>').join('')+'</ol>'+
   results+
   (storyItems.length?'<section class="story-chronology"><div class="reader-section-head"><h3>'+t('시작부터 최신 차수까지','From first revision to latest')+'</h3><a class="textlink" href="'+h('rounds')+'">'+t('차수 검색','Search revisions')+' '+icon('arrow',14)+'</a></div><ol class="story-timeline" id="story-timeline" data-repo="'+esc(repo)+'">'+
   storyItems.map((item,i)=>{

@@ -198,3 +198,11 @@ main:has(.cover162){max-width:1220px;margin-top:0}
 
 .flip-levels .level-numeral{font:800 clamp(27px,4vw,50px)/1 Consolas,monospace;color:var(--accent)}
 .flip-levels .level-numeral:lang(ko){font-family:Consolas,monospace}
+
+/* Readable scene metadata over the lower matrix, independent of the clock mask. */
+.seoul-matrix-label{
+ position:absolute;z-index:1;inset:auto 4% 3.5%;
+ color:var(--ink);font:400 clamp(10px,1.25vw,17px)/1.15 Galmuri,Studio,sans-serif;
+ letter-spacing:.12em;text-align:center;text-shadow:0 0 4px var(--bg),0 0 6px var(--bg);
+ pointer-events:none;
+}
