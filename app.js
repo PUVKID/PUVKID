@@ -244,7 +244,7 @@ function resolveLink(value,file){
 }
 function markdown(text,file,container){
  const node=document.createElement('article');
- text=safePublicText(text).replace(/<!-- language-choice:start -->[\s\S]*?<!-- language-choice:end -->/g,'').replace(/<!-- readme-header32:start -->[\s\S]*?<!-- readme-header32:end -->/g,'');
+ text=safePublicText(text).replace(/<!-- language-choice:start -->([\s\S]*?)<!-- language-choice:end -->/g,(_,x)=>x.includes('|')?x.replace(/^🔵.*$/gm,''):'').replace(/<!-- readme-header32:start -->[\s\S]*?<!-- readme-header32:end -->/g,'');
  node.className='doc';
  const clean=DOMPurify.sanitize(marked.parse(text.replace(/<!-- ky-reader:start -->[\s\S]*?<!-- ky-reader:end -->/g,'')),{
   ALLOWED_TAGS:['h1','h2','h3','h4','h5','h6','a','p','div','span','img','details','summary','strong','b','em','i','s','code','pre','kbd','table','thead','tbody','tr','th','td','ul','ol','li','br','sup','sub','hr','blockquote','small','del','ins'],
@@ -264,6 +264,7 @@ function markdown(text,file,container){
  }
  for(const img of node.querySelectorAll('img')){
   const original=img.getAttribute('src')||'';
+  if(original.endsWith('assets/ky/section.svg')){img.remove();continue}
   if(/assets\/readme\/(flow-|language-|level-|icon\.)/.test(original)){
     if(img.parentElement.tagName==='A'&&!img.parentElement.textContent.trim()&&original.includes('level-'))img.replaceWith(document.createTextNode(img.alt));
     else img.remove();
@@ -277,7 +278,33 @@ function markdown(text,file,container){
   }catch{img.remove()}
  }
  node.querySelectorAll('p').forEach(p=>{if(!p.textContent.trim()&&!p.querySelector('img'))p.remove()});
- node.querySelectorAll('table').forEach(table=>{const box=el('div');box.className='scroll';table.replaceWith(box);box.append(table)});
+ node.querySelectorAll('table').forEach(table=>{
+  const box=el('div');box.className='scroll';table.replaceWith(box);box.append(table);
+  const head=table.tHead?.rows[0]||table.rows[0];if(!head)return;
+  const columns=[...head.cells].map(c=>c.textContent.trim());
+  const rows=[...table.rows].slice(1);
+  const simple=columns.length>1&&rows.length&&rows.every(r=>r.cells.length===columns.length&&[...r.cells].every(c=>c.colSpan===1&&c.rowSpan===1));
+  const title=columns.join(' · ').slice(0,130);
+  box.setAttribute('role','region');box.setAttribute('aria-label',title||t('자료 표','Data table'));box.tabIndex=0;
+  if(!simple)return;
+  const numeric=columns.map((_,i)=>rows.filter(r=>/^[+−<>≈~-]?[0-9][0-9., ]*(?:%|ms|px|s|회|장|건|개|초|MB|GB)?$/.test(r.cells[i].textContent.trim())).length>=rows.length*.7);
+  const compact=columns.length<=3||columns.length<=6&&numeric.filter(Boolean).length<2;
+  table.classList.add(compact?'records':'matrix');
+  for(const row of rows){
+    for(const [i,cell] of [...row.cells].entries()){
+     if(numeric[i])cell.classList.add('num');
+     if(i===0)cell.classList.add('keycell');
+     if(compact&&i>0)cell.setAttribute('data-label',columns[i]);
+    }
+  }
+  if(!compact)head.cells[0].classList.add('keycell');
+ });
+ for(const img of node.querySelectorAll('img')){
+  if(!img.closest('table')&&img.parentElement?.tagName==='P'&&img.parentElement.childElementCount===1&&!img.parentElement.textContent.trim())img.parentElement.classList.add('illustration');
+ }
+ for(const heading of node.querySelectorAll('h2,h3')){
+  if(heading.nextElementSibling?.tagName==='P')heading.nextElementSibling.classList.add('lead');
+ }
  const headings=[...node.querySelectorAll('h2,h3')];
  const toc=el('details','<summary>'+t('문서 목차','Contents')+' · '+headings.length+'</summary>');toc.className='toc';
  for(const item of headings){
