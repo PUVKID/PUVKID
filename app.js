@@ -479,11 +479,47 @@ function markdown(text,file,container){
   }catch{img.remove()}
  }
  node.append(fragment);
+ const levelDocument=/^(?:en\/)?docs\/(?:levels\/level-?|읽기안내\/레벨)[1-5](?:\.en)?\.md$/i.test(file);
+ if(levelDocument){
+   for(const tag of node.querySelectorAll('p,a,h2,h3')){
+     const walker=document.createTreeWalker(tag,NodeFilter.SHOW_TEXT);
+     while(walker.nextNode()){
+       const text=walker.currentNode;
+       if(project.id==='PXE-Touch-Macro-Project'){
+         text.nodeValue=text.nodeValue.replace(/^현재 (?=31차 3\.1\.0은)/,'').replace(/^현재 검사$/,'31차 검증 결과');
+       }
+       if(project.id==='Codex-Orbit'){
+         text.nodeValue=text.nodeValue.replace(/^현재 35차는 /,'35차는 ');
+       }
+       if(project.id==='Upbit-Paper-Trading-Project'){
+         text.nodeValue=text.nodeValue.replace(/^Latest (Round)\s*(\d+)$/i,'$1 $2');
+       }
+     }
+   }
+ }
+ const longRepeats=new Set([
+  '아래는 기존 첫 화면의 실질 구성 전체입니다.',
+  '각 항목의 개념은 이 페이지의 풀이와 연결하고, 실제 표·코드·그림·상세 조건은 원문 공통 근거에서 확인합니다.',
+  '이 문서는 저장소 방문자가 원하는 깊이에서 프로젝트를 읽도록 돕습니다.'
+ ]);
+ for(const paragraph of node.querySelectorAll('p')){
+   if(paragraph.childElementCount===0&&longRepeats.has(paragraph.textContent.trim()))paragraph.remove();
+ }
  const pageTitle=container.querySelector('.doc-name');
- if(!lang){
-   for(const heading of node.querySelectorAll('h1,h2,h3,h4')){
-     const found=heading.textContent.trim().match(/^LEVEL\s+([1-5])\s*[·:–-]\s*(Beginner|Explorer|Practitioner|Advanced|Expert)$/i);
-     if(found)heading.textContent='레벨 '+found[1]+' · '+readingLevels[Number(found[1])-1][1];
+ if(node.lang==='ko'){
+   for(const heading of node.querySelectorAll('h1,h2,h3,h4,details>summary')){
+     const label=/\bLEVEL\s+([1-5])\s*[·:–-]\s*(Beginner|Explorer|Practitioner|Advanced|Expert)\b/gi;
+     const walker=document.createTreeWalker(heading,NodeFilter.SHOW_TEXT);
+     while(walker.nextNode())walker.currentNode.nodeValue=walker.currentNode.nodeValue.replace(label,(_,k)=>'레벨 '+k+' · '+readingLevels[Number(k)-1][1]);
+   }
+   for(const anchor of node.querySelectorAll('a')){
+     const match=anchor.textContent.trim().match(/^LEVEL\s+([1-5])(?:\s*[·:–-]\s*(?:Beginner|Explorer|Practitioner|Advanced|Expert))?$/i);
+     if(match)anchor.textContent='레벨 '+match[1]+(match[0].match(/beginner|explorer|practitioner|advanced|expert/i)?' · '+readingLevels[Number(match[1])-1][1]:'');
+   }
+ }
+ for(const cell of node.querySelectorAll('th,p,li')){
+   if(cell.children.length===0){
+     cell.textContent=cell.textContent.replace(/(\d+)\s+조\s+건(?=\s|$)/g,'$1조건').replace(/정밀\s+도는/g,'정밀도는').replace(/정확\s+도는/g,'정확도는');
    }
  }
  const firstHeading=node.querySelector('h1');
@@ -512,6 +548,7 @@ function markdown(text,file,container){
     }
   }
   if(!compact)head.cells[0].classList.add('keycell');
+  if(node.querySelectorAll('.source-graph').length<2)presentMeasuredTable(box,columns,rows);
  });
  for(const img of node.querySelectorAll('img')){
   if(!img.closest('table')&&img.parentElement?.tagName==='P'&&img.parentElement.childElementCount===1&&!img.parentElement.textContent.trim())img.parentElement.classList.add('illustration');
@@ -584,6 +621,153 @@ function markdown(text,file,container){
    requestAnimationFrame(()=>move(anchors.get(current)));
  }
 }
+
+const englishDocument=file=>/^en\/|\.en\.md$/i.test(file);
+const backgroundRevision=group=>group.order<=-4||/^(?:CHANGELOG|docs\/(?:REVISION_INDEX|VERSIONS))\.md$/i.test(group.key);
+const revisionLabel=group=>group.badge||titleOf(group.paths[0]);
+const levelFragment=/^(?:LEVEL|레벨)\s+([1-5])\b/i;
+
+let readerFactsRequest;
+function readerGuide(container,file,level,seq){
+ const article=container.querySelector('article.doc');
+ if(privateMode||!article)return;
+ const all=sections().revisions.filter(group=>!backgroundRevision(group));
+ const selected=all.findIndex(group=>group.paths.includes(file));
+ const topic=selected<0?readingTopics[project.id]?.[level-1]:null;
+ const projectId=project.id;
+ if(!topic&&selected<0)return;
+ const facts=()=>readerFactsRequest??=getJSON('work/reader-facts.json?v=194').catch(()=>({}));
+ const notesFor=(notes,path)=>lang&&!englishDocument(path)?reviewedEnglishRevisions[projectId]?.[path]:notes[projectId]?.[path];
+ const context=el('section');context.className='reader-journey';
+ const tableFor=(groups,current='')=>{
+    const markup='<div class="journey-scroll" role="region" aria-label="'+t('차수와 근거','Revisions and evidence')+'" tabindex="0"><table><thead><tr><th scope="col">'+t('차수','Revision')+'</th><th scope="col">'+t('변경과 확인','Change and evidence')+'</th></tr></thead><tbody>'+
+     groups.map(group=>{
+      const path=group.paths[0],badge=revisionLabel(group).replace(/(\d+)\s+조\s+건/g,'$1조건'),heading=titleOf(path).replace(/(\d+)\s+조\s+건/g,'$1조건');
+      const plain=/^(?:readme|차수설명|상세설명|개요)(?:\.md)?$/i.test(heading);
+      const source=lang&&!englishDocument(path)?' <small>'+t('한국어 원문','Korean source')+'</small>':'';
+      const active=group.key===current;
+      return '<tr'+(active?' class="journey-current"':'')+'><th scope="row"><a href="'+h('doc',path,{level})+'"'+(active?' aria-current="step"':'')+'>'+esc(badge)+'</a>'+source+'</th><td>'+
+       (!plain&&heading!==badge?'<strong>'+esc(heading)+'</strong>':'')+'<div data-source-note="'+esc(path)+'"></div></td></tr>';
+     }).join('')+'</tbody></table></div>';
+    const sub=el('div',markup);
+    facts().then(notes=>{
+     if(seq!==sequence||!sub.isConnected)return;
+     for(const slot of sub.querySelectorAll('[data-source-note]')){
+      const path=slot.dataset.sourceNote;
+      const record=notesFor(notes,path);
+      if(!record)continue;
+      for(const [i,note] of record.entries()){
+       if(!note||withheld.test(note))continue;
+       const content=el('p');
+       if(i===1)content.append(el('b',t('확인','Evidence')),' ');
+       content.append(note);slot.append(content);
+      }
+     }
+    }).catch(()=>{});
+    return sub;
+ };
+ if(topic){
+    context.innerHTML='<p class="journey-focus">'+esc(t(...topic))+'</p>';
+    const levels=el('nav');levels.className='journey-levels';levels.setAttribute('aria-label',t('읽기 수준','Reading levels'));
+    levels.innerHTML=readingLevels.map(([en,ko],i)=>'<a href="'+h('level','',{level:i+1})+'"'+(i+1===level?' aria-current="page"':'')+'>'+esc(t(ko,en))+'</a>').join('');
+    context.append(levels);
+    if(all.length){
+     const series=el('details');series.className='journey-series';
+     series.innerHTML='<summary>'+t('첫 차수부터 읽기','Start at the first revision')+' <small>'+number(all.length)+'</small></summary>';
+     const start=el('a',t('첫 차수 열기','Open first revision')+' '+icon('arrow',15));
+     start.className='textlink journey-start';start.href=h('doc',all[0].paths[0],{level});
+     series.append(start);
+     series.addEventListener('toggle',()=>{if(series.open&&!series.querySelector('table'))series.append(tableFor(all));});
+     context.append(series);
+    }
+ }else{
+    const active=all[selected];
+    const translation=lang&&!englishDocument(file)?reviewedEnglishRevisions[projectId]?.[file]:null;
+    if(translation){
+     const summary=el('section');summary.className='journey-translation';
+     summary.append(el('h3','English summary'));
+     for(const entry of translation)summary.append(el('p',esc(entry)));
+     context.append(summary);
+    }
+    const activeLevel=level>=1&&level<=5?level:0;
+    const steps=[...article.querySelectorAll('h2,h3,h4,details>summary')].filter(heading=>levelFragment.test(heading.textContent.trim()));
+    const qualifying=new Map();
+    for(const heading of steps){
+     const number=Number(heading.textContent.trim().match(levelFragment)[1]);
+     if(!qualifying.has(number))qualifying.set(number,heading);
+    }
+    if(qualifying.size>1){
+     const levels=el('nav');levels.className='journey-levels';levels.setAttribute('aria-label',t('이 문서의 읽기 수준','Reading levels in this document'));
+     function jump(heading){
+      for(let parent=heading;parent;parent=parent.parentElement)if(parent.tagName==='DETAILS')parent.open=true;
+      heading.tabIndex=-1;heading.focus({preventScroll:true});heading.scrollIntoView({block:'start'});
+     }
+     for(const [i,heading] of qualifying){
+      const [en,ko]=readingLevels[i-1],button=el('button',esc(t(ko,en)));
+      button.type='button';
+      button.onclick=()=>{
+       for(const other of levels.querySelectorAll('button'))other.setAttribute('aria-pressed',String(other===button));
+       jump(heading);
+      };
+      button.setAttribute('aria-pressed',String(activeLevel===i));
+      levels.append(button);
+     }
+     context.append(levels);
+     if(activeLevel&&qualifying.has(activeLevel)){
+      const chosen=qualifying.get(activeLevel);
+      if(chosen.parentElement.tagName==='DETAILS')chosen.parentElement.open=true;
+      const hint=el('a',t('선택한 수준으로 이동','Go to the selected level')+' '+icon('arrow',15));hint.href=h('doc',file,{level:activeLevel,anchor:'user-content-reading-level-'+activeLevel});
+      hint.className='textlink journey-selected';
+      hint.onclick=event=>{event.preventDefault();jump(qualifying.get(activeLevel));};
+      context.append(hint);
+     }
+    }
+    const previous=all[selected-1],next=all[selected+1];
+    const pager=el('nav');pager.className='journey-pager';pager.setAttribute('aria-label',t('이전·다음 차수','Previous and next revisions'));
+    const make=(entry,ko,en)=>entry?'<a href="'+h('doc',entry.paths[0],{level:activeLevel})+'"><small>'+t(ko,en)+'</small><strong>'+esc(revisionLabel(entry))+'</strong></a>':'<span></span>';
+    pager.innerHTML=make(previous,'이전 차수','Previous revision')+make(next,'다음 차수','Next revision');
+    if(previous||next){
+      context.append(pager);
+      const end=pager.cloneNode(true);end.classList.add('journey-footer');
+      article.after(end);
+    }
+    if(activeLevel&&levelPath(activeLevel)){
+     const back=el('a',t('같은 수준의 전체 안내','Project guide at this level'));
+     back.href=h('level','',{level:activeLevel});back.className='textlink journey-selected';context.append(back);
+    }
+    const series=el('details');series.className='journey-series';
+    series.innerHTML='<summary>'+t('전체 차수와 근거','All revisions and evidence')+' <small>'+number(all.length)+'</small></summary>';
+    series.addEventListener('toggle',()=>{if(series.open&&!series.querySelector('table'))series.append(tableFor(all,active.key));});
+    context.append(series);
+ }
+ const wrapper=article.closest('.reader-document');
+ if(wrapper)wrapper.before(context);
+}
+
+function presentMeasuredTable(box,columns,rows){
+ if(rows.length<2||rows.length>8||columns.length<2)return;
+ const metricIndex=columns.findIndex((column,i)=>i>0&&/^(?:accuracy|precision|recall|f1(?: score)?|(?:macro )?auc|map(?:50(?:[–-]95)?)?|missing rate|outlier rate|정확도|정밀도|재현율|누락률|이상치율)(?:\s*(?:\(%\)|%))?$/i.test(column));
+ if(metricIndex<1)return;
+ const values=rows.map(r=>[r.cells[0].textContent.trim(),r.cells[metricIndex].textContent.trim()]);
+ const rated=value=>/^\d{1,3}(?:\.\d+)?\s*%$/.test(value)&&parseFloat(value)<=100;
+ const ratio=value=>/^(?:0(?:\.\d+)?|1(?:\.0+)?)$/.test(value);
+ const percentages=values.every(([,value])=>rated(value));
+ if(!percentages&&!values.every(([,value])=>ratio(value)))return;
+ if(values.some(([label])=>!label||label.length>60)||new Set(values.map(([label])=>label)).size!==values.length)return;
+ const graphic=el('details');graphic.className='source-graph';
+ const chart=el('figure');chart.className='story-chart';
+ chart.append(el('figcaption',esc(columns[metricIndex])));
+ const list=el('ul');
+ for(const [label,value] of values){
+  const item=el('li'),measure=el('meter');
+  measure.max=percentages?100:1;measure.value=parseFloat(value);measure.setAttribute('aria-label',label);
+  item.append(el('b',esc(label)),measure,el('span',esc(value)));list.append(item);
+ }
+ chart.append(list);
+ graphic.append(el('summary',t('그래프로 비교','Compare in a chart')),chart);
+ box.after(graphic);
+}
+
 async function reader(view,path,seq){
  const level=Number(params().level);
  let file=path||otherLang('README.md');
@@ -596,15 +780,17 @@ async function reader(view,path,seq){
    return;
  }
  const name=esc(file),url=github(project.id,file);
- const title=titleOf(file);
+ const fileTitle=titleOf(file).replace(/(\d+)\s+조\s+건/g,'$1조건');
  const levelNames=['',...readingLevels.map(([en,ko])=>t(ko,en))];
  const levelForPath=view==='level'?level:[1,2,3,4,5].find(k=>[levelPath(k),otherLang(levelPath(k)||'',!lang)].includes(path));
+ const title=levelForPath?label(project):fileTitle;
  const round=path?.split('/').find(part=>/^(?:\d+차|v?\d+\.\d+\.\d+)$/.test(part));
  const type=view==='papers'?t('논문','Publications'):round?t('차수별 기록','Revisions'):isMD(file)?t('문서','Document'):t('파일','File');
  const levelLabel=levelNames[levelForPath]?' <b>'+t('레벨 ','Level ')+levelForPath+' · '+levelNames[levelForPath]+'</b>':'';
- const koOnly=lang&&!/^en\/|\.en\.md$/i.test(file)&&(Boolean(levelForPath)||revisionSourcePath.test(file));
+ const koOnly=lang&&!englishDocument(file)&&(Boolean(levelForPath)||sections().revisions.some(group=>group.paths.includes(file)));
  target.dataset.sourceLanguage=koOnly?'ko':(/^en\/|\.en\.md$/i.test(file)?'en':t('ko','en'));
- const englishGuide=Object.hasOwn(index,'en/README.md')?'<a class="textlink" href="'+h('doc','en/README.md')+'">English project guide</a>':'';
+ const guide=level>=1&&level<=5?level:1;
+ const englishGuide=englishDocument(levelPath(guide)||'')?'<a class="textlink" href="'+h('level','',{level:guide})+'">English guide at this level</a>':'';
  target.innerHTML='<div class="spread doc-toolbar"><div><div class="reader-doc-meta">'+(levelLabel||esc(type)+(round?' <b>'+esc(round)+'</b>':''))+'</div><h2 class="doc-name">'+esc(title)+'</h2><div class="crumb"><a href="'+h('files',dirName(file))+'">'+name+'</a></div></div><a class="btn" href="'+url+'">'+t('원문','GitHub')+icon('ext',15)+'</a></div>'+(koOnly?'<p class="reader-language-source" lang="en">Korean source'+(englishGuide?' · '+englishGuide:'')+'</p>':'');
  if(isPic(file)&&!privateMode&&!decorativeArt(file)){target.innerHTML+='<a href="'+esc(imageURL(file))+'"><img class="photo" src="'+esc(imageURL(file))+'" alt="'+esc(fileName(file))+'"></a>';return}
  if(!isText(file)||index[file]>4000000){
@@ -617,6 +803,15 @@ async function reader(view,path,seq){
    loading.remove();
    if(isMD(file)){
     markdown(text,file,target);
+    readerGuide(target,file,Number(levelForPath)||level,seq);
+    if(!privateMode&&levelForPath&&Number(levelForPath)<=5){
+     const chart=storyComparison(project.id);
+     if(chart){
+      const panel=el('details');panel.className='source-graph journey-comparison';
+      panel.innerHTML='<summary>'+t('대표 결과 비교','Compare key results')+'</summary>'+chart;
+      target.querySelector('.reader-journey')?.append(panel);
+     }
+    }
     if(!privateMode&&isLungRound12Guide(project.id,file)){
      const chart=el('section');chart.className='reader-round-chart';chart.id='round-12-results';
      target.querySelector('.doc-toolbar')?.after(chart);

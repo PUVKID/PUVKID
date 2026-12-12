@@ -383,3 +383,552 @@ const projectEpisodes = {
   ]
  ]
 };
+
+const readingTopics = {
+ "Lung-CT-Privacy-Project": [
+  [
+   "폐 CT에서 가리는 부분과 분류에 필요한 단서",
+   "What gets obscured in a lung CT and what classification needs"
+  ],
+  [
+   "블러와 블록이 영상에 남기는 차이",
+   "What blur and block shuffling leave in an image"
+  ],
+  [
+   "같은 시험 표본으로 두 조건 비교",
+   "Comparing two settings on the same test samples"
+  ],
+  [
+   "입력 변환과 중간 특징 변환의 경계",
+   "The boundary between image and feature transformations"
+  ],
+  [
+   "체크포인트·평가 분할·유사도 점수의 재현",
+   "Reproducing checkpoint, split and similarity evaluations"
+  ]
+ ],
+ "Codex-Orbit": [
+  [
+   "작업 중 HUD에서 확인할 수 있는 정보",
+   "What to check on the HUD while you work"
+  ],
+  [
+   "관측한 상태가 Windows 화면에 나타나는 흐름",
+   "How observed changes reach the Windows display"
+  ],
+  [
+   "버전별 실행과 표시 확인",
+   "Checking startup and display by version"
+  ],
+  [
+   "상태 감지·캐시·표시의 연결 부위",
+   "The joins between observation, caching and rendering"
+  ],
+  [
+   "릴리스 빌드와 실행 기록 대조",
+   "Comparing release builds with runtime evidence"
+  ]
+ ],
+ "Ball-Defect-Detection-Project": [
+  [
+   "작은 볼 결함을 사진에서 찾는 이유",
+   "Why tiny ball defects matter in inspection"
+  ],
+  [
+   "원본과 감마 보정이 검출기에 들어가는 과정",
+   "How original and gamma-corrected images reach the detector"
+  ],
+  [
+   "같은 시험의 검출 점수와 중심 기준 비교",
+   "Comparing detection scores and center criteria in one test"
+  ],
+  [
+   "작은 결함을 놓치는 조건과 평가 설계",
+   "Conditions for missed defects and evaluation design"
+  ],
+  [
+   "mAP와 중심 판정의 재현 범위",
+   "Reproducing mAP and the center criterion"
+  ]
+ ],
+ "Indoor-Air-Monitor-Project": [
+  [
+   "LCD와 LED로 확인하는 실내 상태",
+   "Reading the room state on the LCD and LED"
+  ],
+  [
+   "센서 값이 시리얼을 거쳐 CSV로 가는 흐름",
+   "How sensor readings travel over serial into CSV"
+  ],
+  [
+   "센서 연결·수신 포트·CSV 확인",
+   "Checking wiring, the serial port and CSV output"
+  ],
+  [
+   "누락 값을 처리하는 규칙과 표시 간격",
+   "Missing values and display timing"
+  ],
+  [
+   "측정 열·시간·센서 오류 기록 점검",
+   "Auditing fields, timestamps and sensor errors"
+  ]
+ ],
+ "CXR-Privacy-Lab": [
+  [
+   "흉부 X선에서 동일 환자를 구별하는 단서",
+   "Clues that distinguish patients in chest X-rays"
+  ],
+  [
+   "흐림과 픽셀화로 입력이 바뀌는 과정",
+   "How blur and pixelation change the input"
+  ],
+  [
+   "조건별 환자 재식별 결과 비교",
+   "Comparing re-identification under each setting"
+  ],
+  [
+   "원본 표본 수와 반올림 수치의 해석",
+   "Interpreting counts behind rounded scores"
+  ],
+  [
+   "평가 쌍과 변환 조건의 재현",
+   "Reproducing evaluation pairs and transforms"
+  ]
+ ],
+ "Camera-Module-Gap-Detection-Project": [
+  [
+   "사진에서 부품 사이 틈을 읽는 법",
+   "Reading the gap between parts in a photo"
+  ],
+  [
+   "사진 정렬부터 폭 계산까지",
+   "From image alignment to width measurement"
+  ],
+  [
+   "누락률·이상치율·측정 결과 읽기",
+   "Reading missing rates, outliers and measurements"
+  ],
+  [
+   "관심 영역과 필터가 경계에 미치는 영향",
+   "How regions and filters affect edge detection"
+  ],
+  [
+   "측정 조건과 원고의 검증 지표 대조",
+   "Cross-checking measurement conditions against the manuscript"
+  ]
+ ],
+ "Camera-Module-Anomaly-Project": [
+  [
+   "정상 영상과 불량 영상을 구별하는 문제",
+   "Distinguishing normal and defective module images"
+  ],
+  [
+   "세 모델의 입력과 분류 흐름",
+   "Inputs and classification for all three models"
+  ],
+  [
+   "정확도와 처리시간을 같이 비교하는 법",
+   "Reading accuracy alongside latency"
+  ],
+  [
+   "모델 구조와 오차의 관계",
+   "How model structure relates to errors"
+  ],
+  [
+   "원고의 시험 설정과 수치 재현",
+   "Reproducing the manuscript's test conditions and results"
+  ]
+ ],
+ "SafeWalk-Object-Detection-Project": [
+  [
+   "보행 영상에서 찾는 대상",
+   "What the detector looks for in pedestrian scenes"
+  ],
+  [
+   "서로 다른 데이터셋 라벨을 하나로 묶는 법",
+   "How labels are mapped across datasets"
+  ],
+  [
+   "테스트 표본을 떼어 두고 결과 확인",
+   "Keeping a test holdout and checking results"
+  ],
+  [
+   "클래스별 표본과 라벨 경계",
+   "Class-level examples and label boundaries"
+  ],
+  [
+   "데이터 분할과 평가의 재현",
+   "Reproducing the split and evaluation"
+  ]
+ ],
+ "Illegal-Dumping-Detection-Project": [
+  [
+   "다시 확인할 영상 장면을 고르는 기준",
+   "How footage is selected for review"
+  ],
+  [
+   "사람·물체 추적에서 검토 이벤트까지",
+   "From people and object tracks to a review event"
+  ],
+  [
+   "정밀도·재현율로 찾은 장면 확인",
+   "Checking selected scenes with precision and recall"
+  ],
+  [
+   "물체 정지와 사람 이탈을 묶는 조건",
+   "How stops and departures become one event"
+  ],
+  [
+   "이벤트 정의와 평가 범위 대조",
+   "Cross-checking event definitions and evaluation scope"
+  ]
+ ],
+ "Art-Therapy-Dialogue-Project": [
+  [
+   "그림을 바탕으로 어떤 질문을 만드는지",
+   "What kinds of questions a drawing can prompt"
+  ],
+  [
+   "그림 객체 정보가 대화에 들어가는 과정",
+   "How detected objects reach a conversation"
+  ],
+  [
+   "합성 데이터와 응답 평가 조건 확인",
+   "Checking synthetic data and response criteria"
+  ],
+  [
+   "인식 결과를 대화 문맥으로 바꾸는 설계",
+   "Turning detections into dialogue context"
+  ],
+  [
+   "합성 표본 구성과 평가 범위 재현",
+   "Reproducing data construction and evaluation scope"
+  ]
+ ],
+ "Drawing-Analysis-Project": [
+  [
+   "그림을 넣어 분석을 보고 PDF로 남기는 과정",
+   "From submitting a drawing to reading its PDF report"
+  ],
+  [
+   "객체 검출에서 대화·보고서까지",
+   "The flow from detections to dialogue and reports"
+  ],
+  [
+   "예제 입력과 실제 출력 확인",
+   "Checking an example input and its output"
+  ],
+  [
+   "검출·대화·보고서 모듈의 연결",
+   "How detection, dialogue and reporting connect"
+  ],
+  [
+   "합성 데이터 설정과 출력 경로 검토",
+   "Reviewing generation settings and export paths"
+  ]
+ ],
+ "Rating-Aware-Recommendation-Project": [
+  [
+   "평점이 다음 추천을 바꾸는 이유",
+   "Why ratings can change the next recommendation"
+  ],
+  [
+   "평점 그래프에서 추천 순위까지",
+   "From a rating graph to a ranking"
+  ],
+  [
+   "K=5와 K=10의 평가 결과 읽기",
+   "Reading the evaluations at K=5 and K=10"
+  ],
+  [
+   "그래프 필터와 순위 지표의 관계",
+   "How graph filtering relates to ranking metrics"
+  ],
+  [
+   "데이터셋별 순위 평가 조건 대조",
+   "Cross-checking ranking conditions across datasets"
+  ]
+ ],
+ "ADHD-Play-Therapy-Project": [
+  [
+   "비슷한 놀이 사례를 참고해 활동을 제안하는 법",
+   "How a similar play case guides an activity suggestion"
+  ],
+  [
+   "놀이 특징과 반응을 사례로 기록하는 방식",
+   "Encoding play traits and responses as cases"
+  ],
+  [
+   "예시 사례의 검색과 추천 과정 따라가기",
+   "Following retrieval and recommendation in an example"
+  ],
+  [
+   "사례 유사도와 후보 선택 기준",
+   "Similarity and candidate selection criteria"
+  ],
+  [
+   "원고의 방법 설계와 평가 범위 읽기",
+   "Reading the method design and evaluation scope"
+  ]
+ ],
+ "Consumer-Response-Transfer-Project": [
+  [
+   "한 나라의 응답이 다른 나라 예측에 도움이 되는지",
+   "Whether one country's responses help predict another's"
+  ],
+  [
+   "전이·기준 모델의 입력과 비교",
+   "Inputs for transfer and baseline models"
+  ],
+  [
+   "파일럿과 순열 대조의 역할",
+   "What the pilot and permutation control each test"
+  ],
+  [
+   "분할과 대조가 비교 결과에 미치는 영향",
+   "How splits and controls affect the comparison"
+  ],
+  [
+   "외부 예측·순열 평가의 재현 범위",
+   "Reproducing cross-country and permutation evaluations"
+  ]
+ ],
+ "Pokemon-Brand-Analysis-Project": [
+  [
+   "리뷰와 댓글에 나타난 Pokémon 반응",
+   "What reviews and comments say about Pokémon"
+  ],
+  [
+   "리뷰 출처·국가·감성 분류 흐름",
+   "How source, country and sentiment enter the analysis"
+  ],
+  [
+   "조건별 그래프 읽기",
+   "Reading figures across conditions"
+  ],
+  [
+   "표본 출처와 사회적 맥락 구분",
+   "Separating source selection from social context"
+  ],
+  [
+   "수집 범위와 분류 기준 점검",
+   "Checking collection scope and labeling rules"
+  ]
+ ],
+ "FlipRing-File-Converter-Project": [
+  [
+   "파일을 드롭해 변환 작업을 고르는 법",
+   "Choosing a conversion after dropping a file"
+  ],
+  [
+   "파일 유형에서 원형 메뉴·결과 파일까지",
+   "From file type and radial menu to output"
+  ],
+  [
+   "PDF·OCR 작업과 출력 확인",
+   "Checking PDF and OCR operations and outputs"
+  ],
+  [
+   "메뉴 상태와 변환·설치 처리의 경계",
+   "Boundaries between menu, conversion and installation"
+  ],
+  [
+   "회귀 검사와 설치 파일 대조 기준",
+   "Regression and installed-file verification criteria"
+  ]
+ ],
+ "PXE-Touch-Macro-Project": [
+  [
+   "Android 화면에서 지정한 글자에 반응하는 방식",
+   "How a user-defined text trigger reacts on Android"
+  ],
+  [
+   "분석 영역·OCR·조건 실행의 흐름",
+   "From a screen region through OCR to rule evaluation"
+  ],
+  [
+   "대상 화면에서 단축 조작과 반응 확인",
+   "Checking controls and observed reactions on a target screen"
+  ],
+  [
+   "창과 위젯의 가림·지연·복구 조건",
+   "Occlusion, delays and recovery around the overlay"
+  ],
+  [
+   "기기 시험·실제 입력 기록·서명 범위 검토",
+   "Reviewing device tests, input evidence and signing scope"
+  ]
+ ],
+ "AstryxThemeEngine": [
+  [
+   "한 번 고른 색을 여러 화면에서 쓰는 방식",
+   "How one palette carries across interfaces"
+  ],
+  [
+   "HEX 입력이 토큰과 리소스로 바뀌는 순서",
+   "From HEX input to tokens and exports"
+  ],
+  [
+   "테마를 빌드하고 출력 확인하기",
+   "Building a theme and checking the output"
+  ],
+  [
+   "파서와 렌더러의 경계",
+   "The boundary between parser and renderer"
+  ],
+  [
+   "플랫폼별 출력과 시험 결과 대조",
+   "Cross-checking platform exports and tests"
+  ]
+ ],
+ "Hole-It-Game-Project": [
+  [
+   "물건을 삼키고 구멍을 키우는 플레이",
+   "Playing by swallowing objects and growing the hole"
+  ],
+  [
+   "입력·흡수·크기·다음 목표의 순서",
+   "The order of input, absorption, size and next goal"
+  ],
+  [
+   "스테이지 진행과 게임 상태 변화 확인",
+   "Checking stage progression and game state"
+  ],
+  [
+   "충돌·진행·회복 규칙의 연결",
+   "How collision, progression and recovery rules connect"
+  ],
+  [
+   "조건별 플레이·저장·회귀 검사 검토",
+   "Reviewing play, persistence and regression checks"
+  ]
+ ],
+ "Balance-Compass-Project": [
+  [
+   "대시보드에서 확인할 수 있는 분석 결과",
+   "What the analysis dashboard shows"
+  ],
+  [
+   "입력 정리·계산·표시의 연결",
+   "How input preparation, calculation and display connect"
+  ],
+  [
+   "같은 입력으로 결과를 확인하는 과정",
+   "Checking results with the same input"
+  ],
+  [
+   "계산과 화면을 함께 검증하는 방법",
+   "Verifying calculations alongside the interface"
+  ],
+  [
+   "차수별 재현 조건과 회귀 결과 대조",
+   "Comparing reproducibility and regression evidence"
+  ]
+ ],
+ "ETF-Project": [
+  [
+   "예측 오차와 모의 운용 결과를 따로 읽는 법",
+   "Reading forecast error and simulation results separately"
+  ],
+  [
+   "시계열부터 모델 비교와 모의 거래까지",
+   "From time series to model comparison and simulation"
+  ],
+  [
+   "같은 20단계 시험의 MAPE 대조",
+   "Comparing MAPE on the same 20-step test"
+  ],
+  [
+   "예측 분할과 거래 비용의 위치",
+   "Where model splits and trading costs enter"
+  ],
+  [
+   "실험 조건·오차 계산·모의 집계 재현",
+   "Reproducing runs, error calculations and simulation totals"
+  ]
+ ],
+ "Upbit-Paper-Trading-Project": [
+  [
+   "가상자산 방향 예측과 모의 주문의 관계",
+   "How direction forecasts relate to paper orders"
+  ],
+  [
+   "시장 데이터에서 예측·체결까지",
+   "From market data to predictions and simulated fills"
+  ],
+  [
+   "검증 방향 일치율과 표본 확인",
+   "Checking validation agreement and sample size"
+  ],
+  [
+   "입력 무결성·검증 분할·모의 처리",
+   "Input integrity, splits and simulation"
+  ],
+  [
+   "차수별 모델·검증 표본·집계 기준 대조",
+   "Cross-checking models, samples and aggregation by round"
+  ]
+ ],
+ "PUVKID": [
+  [
+   "프로젝트를 고르고 핵심 결과부터 읽는 법",
+   "Choosing a project and finding its main result"
+  ],
+  [
+   "연구·앱·게임의 입력과 결과 둘러보기",
+   "Browsing inputs and outcomes across research, apps and games"
+  ],
+  [
+   "코드·논문·차수 문서로 이어서 읽기",
+   "Following a project into code, papers and revision notes"
+  ],
+  [
+   "프로젝트의 구현과 검증 출처 따라가기",
+   "Tracing implementations and their verification sources"
+  ],
+  [
+   "실험 조건과 원본 자료 대조",
+   "Cross-checking experiment conditions and original material"
+  ]
+ ]
+};
+
+const reviewedEnglishRevisions = {
+ "Lung-CT-Privacy-Project": {
+  "Conv1 블러 OK-NG 실험/6차/README.md": [
+   "Compared strength-specific retraining with a frozen σ0 model on the same 164 case images from round 5.",
+   "At σ4, the frozen model got 82 of 164 right and the strength-specific model got 164 of 164. This was an exploratory reuse of the test set."
+  ],
+  "Conv1 블러 OK-NG 실험/7차/README.md": [
+   "Trained one σ0 model for 100 epochs from ImageNet weights and planned to reuse the selected checkpoint across ten blur strengths.",
+   "This record was written during training. It reports the evaluation plan without a final test score."
+  ]
+ },
+ "PXE-Touch-Macro-Project": {
+  "docs/versions/31차.md": [
+   "Adjusted the crop, scale, and dark-background contrast for small characters and mapped OCR coordinates back to the original screen.",
+   "The round retained the version 30 interface, macro behavior, save format, and OCR model."
+  ]
+ },
+ "Camera-Module-Gap-Detection-Project": {
+  "docs/revisions/initial.md": [
+   "The initial manuscript connected thresholding and image alignment to measuring the gap between camera-module parts.",
+   "Read measurement variability, missing detections, and outliers together. Image similarity measures answer a separate question."
+  ]
+ },
+ "Ball-Defect-Detection-Project": {
+  "docs/revisions/paper-1.md": [
+   "Compared the original inspection images with gamma correction at 0.3 in a single-seed run.",
+   "The manuscript reports 96.53% mAP50–95 for the original and 96.70% for gamma correction in that setting."
+  ],
+  "docs/revisions/paper-2.md": [
+   "The manuscript revision retains the original-versus-gamma comparison for conventional images.",
+   "The recorded single-seed run reports 96.53% and 96.70% mAP50–95, respectively."
+  ],
+  "docs/revisions/paper-3.md": [
+   "The manuscript presents the original-versus-gamma comparison within the ball-defect inspection setup.",
+   "For the recorded single-seed run, the original has 96.53% mAP50–95 and gamma 0.3 has 96.70%."
+  ]
+ }
+};
+
