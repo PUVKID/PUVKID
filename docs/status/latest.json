@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "date_kst": "2026-12-13",
-  "observed_at": "2026-12-13T12:35:38+00:00",
+  "date_kst": "2026-12-14",
+  "observed_at": "2026-12-14T13:17:33+00:00",
   "method": "GitHub REST public metadata and immutable root trees",
   "scope": "Active owned public repositories; forks, archived repositories and profile excluded",
   "limits": "Metadata observation only. No code tests, training, local-drive upload, or manuscript review.",
@@ -108,9 +108,9 @@
     {
       "repository": "PUVKID/Codex-Orbit",
       "default_branch": "main",
-      "head": "1fdc48134d81bd85db7cf5bcf803db98b2558088",
-      "tree": "3a5208bb153aaee5ce295de9af998d9b8b978d94",
-      "commit_url": "https://github.com/PUVKID/Codex-Orbit/commit/1fdc48134d81bd85db7cf5bcf803db98b2558088",
+      "head": "f7f5d1396deb77b4882f0e14706c235ea061b0b4",
+      "tree": "506860c426045878321faef759d6583bd95b319e",
+      "commit_url": "https://github.com/PUVKID/Codex-Orbit/commit/f7f5d1396deb77b4882f0e14706c235ea061b0b4",
       "root_readmes": [
         "README.md"
       ],

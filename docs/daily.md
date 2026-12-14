@@ -2,7 +2,7 @@
 
 **한국어** · [English](../en/docs/daily.md)
 
-**확인 날짜: 2026-12-13 (한국 시간)**
+**확인 날짜: 2026-12-14 (한국 시간)**
 
 GitHub Actions에서 공개 저장소의 최신 커밋·루트 README·차수 폴더를 확인합니다.
 
@@ -15,7 +15,7 @@ GitHub Actions에서 공개 저장소의 최신 커밋·루트 README·차수 �
 | [Ball-Defect-Detection-Project](https://github.com/PUVKID/Ball-Defect-Detection-Project) | [eba0d92](https://github.com/PUVKID/Ball-Defect-Detection-Project/commit/eba0d9264d719093b92a48d3472937436bbcb437) | 최종 | 있음 |
 | [Camera-Module-Anomaly-Project](https://github.com/PUVKID/Camera-Module-Anomaly-Project) | [7ab4405](https://github.com/PUVKID/Camera-Module-Anomaly-Project/commit/7ab4405d4dc762d98a6ffcdfcb1a9e8a9c159a3c) | — | 있음 |
 | [Camera-Module-Gap-Detection-Project](https://github.com/PUVKID/Camera-Module-Gap-Detection-Project) | [411b88d](https://github.com/PUVKID/Camera-Module-Gap-Detection-Project/commit/411b88dd3e11361abe26d313130599e501d57545) | — | 있음 |
-| [Codex-Orbit](https://github.com/PUVKID/Codex-Orbit) | [1fdc481](https://github.com/PUVKID/Codex-Orbit/commit/1fdc48134d81bd85db7cf5bcf803db98b2558088) | — | 있음 |
+| [Codex-Orbit](https://github.com/PUVKID/Codex-Orbit) | [f7f5d13](https://github.com/PUVKID/Codex-Orbit/commit/f7f5d1396deb77b4882f0e14706c235ea061b0b4) | — | 있음 |
 | [Consumer-Response-Transfer-Project](https://github.com/PUVKID/Consumer-Response-Transfer-Project) | [3053645](https://github.com/PUVKID/Consumer-Response-Transfer-Project/commit/30536456c10866399819846d6b220fc8e102828a) | 1차, 2차, 3차, 4차, 5차, 6차, 7차, 8차, 9차, 10차, 11차, 12차, 13차, 14차, 15차, 16차, 17차 | 있음 |
 | [CXR-Privacy-Lab](https://github.com/PUVKID/CXR-Privacy-Lab) | [3d28ae4](https://github.com/PUVKID/CXR-Privacy-Lab/commit/3d28ae4fd33413e18de1718c7b4afbc99ccfab20) | 1차, 2차, 3차, 4차, 5차, 6차, 7차, 8차, 9차, 10차, 13차, 14차, 15차 | 있음 |
 | [Drawing-Analysis-Project](https://github.com/PUVKID/Drawing-Analysis-Project) | [c11afe2](https://github.com/PUVKID/Drawing-Analysis-Project/commit/c11afe26b551009b3248cc5d5cb12b631f40d1c6) | — | 있음 |
