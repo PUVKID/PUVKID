@@ -51,9 +51,9 @@ jobs:
           cargo +1.85.1 test --locked
           cargo +1.85.1 build --release --locked
       - name: Update the public index
-        run: |
-          python3 controller/scripts/fetch_public_portfolio_trees.py site trees
-          controller/scripts/portfolio-index/target/release/portfolio-index site trees
+        env:
+          PORTFOLIO_GITHUB_TOKEN: ${{ github.token }}
+        run: controller/scripts/portfolio-index/target/release/portfolio-index site
       - name: Push only generated index data
         working-directory: site
         id: index

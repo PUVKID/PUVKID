@@ -1,3 +1,5 @@
+mod remote;
+
 use regex::Regex;
 use serde::Deserialize;
 use serde_json::{json, Value};
@@ -119,10 +121,11 @@ fn first_title(document: &str) -> Option<String> {
     None
 }
 
-fn public_title(repo: &str, path: &str) -> Fallible<Option<String>> {
-    let url = format!("https://raw.githubusercontent.com/PUVKID/{repo}/main/{}", url_path(path));
+fn public_title(repo: &str, revision: &str, path: &str) -> Fallible<Option<String>> {
+    let url = format!("https://raw.githubusercontent.com/PUVKID/{repo}/{revision}/{}", url_path(path));
     let output = Command::new("curl")
-        .args(["--fail", "--silent", "--show-error", "--retry", "1", "--max-time", "15", "--max-filesize", "131072"])
+        .env_remove("PORTFOLIO_GITHUB_TOKEN")
+        .args(["-q", "--fail", "--silent", "--show-error", "--retry", "1", "--max-time", "15", "--max-filesize", "131072"])
         .arg(url)
         .output()?;
     if !output.status.success() {
@@ -135,7 +138,7 @@ fn read<T: serde::de::DeserializeOwned>(path: &Path) -> Fallible<T> {
     Ok(serde_json::from_slice(&fs::read(path)?)?)
 }
 
-fn revise(site: &Path, snapshots: &Path) -> Fallible<(usize, usize, usize)> {
+fn revise(site: &Path, snapshots: Option<&Path>) -> Fallible<(usize, usize, usize, usize)> {
     let catalog_path = site.join("catalog.json");
     let mut catalog: Vec<Value> = read(&catalog_path)?;
     if catalog.is_empty() { return Err("The Pages catalog is empty".into()); }
@@ -146,17 +149,45 @@ fn revise(site: &Path, snapshots: &Path) -> Fallible<(usize, usize, usize)> {
     let mut changed = 0;
     let mut added = 0;
     let mut removed = 0;
-    for project in &mut catalog {
+    let mut checked = 0;
+    for project in &catalog {
         let id = project.get("id").and_then(Value::as_str).ok_or("Invalid project ID")?;
         if !SAFE_REPO.is_match(id) || BLOCKED.is_match(id) || !repos.insert(id.to_string()) {
             return Err("Invalid or duplicate project in the approved catalog".into());
         }
+    }
+    let heads = if snapshots.is_none() {
+        let ids: Vec<_> = repos.iter().collect();
+        let mut result = BTreeMap::new();
+        for chunk in ids.chunks(6) {
+            let confirmed = std::thread::scope(|scope| {
+                let threads: Vec<_> = chunk.iter().map(|&id| {
+                    scope.spawn(move || remote::public_head(id).map_err(|e| e.to_string()))
+                }).collect();
+                threads.into_iter().map(|t| t.join().map_err(|_| "Public Git check panicked".to_string())?).collect::<Result<Vec<_>, String>>()
+            })?;
+            result.extend(chunk.iter().copied().zip(confirmed));
+        }
+        result
+    } else {
+        BTreeMap::new()
+    };
+    for project in &mut catalog {
+        let id = project.get("id").and_then(Value::as_str).ok_or("Invalid project ID")?;
+        let revision = heads.get(&id.to_string()).map_or("main", String::as_str);
         let file_path = data.join(format!("{id}.json"));
         let title_path = data.join(format!("{id}.titles.json"));
         let old: Sizes = read(&file_path)?;
         let mut titles: Titles = read(&title_path)?;
-        let snapshot = read(&snapshots.join(format!("{id}.json")))?;
-        let files = index(snapshot, &old).map_err(|e| format!("{id}: {e}"))?;
+        if snapshots.is_none() && project.get("indexedMain").and_then(Value::as_str) == Some(revision) {
+            continue;
+        }
+        checked += 1;
+        let tree = match snapshots {
+            Some(folder) => read(&folder.join(format!("{id}.json")))?,
+            None => remote::snapshot(id, revision)?,
+        };
+        let files = index(tree, &old).map_err(|e| format!("{id}: {e}"))?;
         if files != old {
             changed += 1;
             added += files.keys().filter(|key| !old.contains_key(*key)).count();
@@ -167,7 +198,7 @@ fn revise(site: &Path, snapshots: &Path) -> Fallible<(usize, usize, usize)> {
         titles.retain(|key, title| files.contains_key(key) && !BLOCKED.is_match(title));
         for (path, size) in &files {
             if !old.contains_key(path) && *size <= 131072 && is_document(path) && !INTERNAL.is_match(path) {
-                if let Some(title) = public_title(id, path)? {
+                if let Some(title) = public_title(id, revision, path)? {
                     titles.insert(path.clone(), title);
                 }
             }
@@ -176,6 +207,9 @@ fn revise(site: &Path, snapshots: &Path) -> Fallible<(usize, usize, usize)> {
             output.push((title_path, serde_json::to_vec(&titles)?));
         }
         let row = project.as_object_mut().ok_or("Invalid catalog object")?;
+        if snapshots.is_none() {
+            row.insert("indexedMain".into(), json!(revision));
+        }
         row.insert("files".into(), json!(files.len()));
         row.insert("docs".into(), json!(files.keys().filter(|key| is_document(key)).count()));
         row.insert("size".into(), json!(files.values().sum::<u64>()));
@@ -187,16 +221,19 @@ fn revise(site: &Path, snapshots: &Path) -> Fallible<(usize, usize, usize)> {
     for (file, contents) in output {
         fs::write(file, contents)?;
     }
-    Ok((changed, added, removed))
+    Ok((changed, added, removed, checked))
 }
 
 fn main() -> Fallible<()> {
     let args: Vec<_> = env::args_os().skip(1).collect();
-    let [site, snapshots] = args.as_slice() else {
-        return Err("Usage: portfolio-index SITE SNAPSHOTS".into());
+    let (site, snapshots) = match args.as_slice() {
+        [site] => (Path::new(site), None),
+        [site, snapshots] => (Path::new(site), Some(Path::new(snapshots))),
+        _ => return Err("Usage: portfolio-index SITE [SNAPSHOTS]".into()),
     };
-    let (changed, added, removed) = revise(Path::new(site), Path::new(snapshots))?;
-    println!("Updated index for {changed} repositories, with {added} added and {removed} removed paths");
+    let started = std::time::Instant::now();
+    let (changed, added, removed, checked) = revise(site, snapshots)?;
+    println!("Checked {checked} trees, updated {changed} repositories, added {added} and removed {removed} paths in {:.2}s", started.elapsed().as_secs_f64());
     Ok(())
 }
 
