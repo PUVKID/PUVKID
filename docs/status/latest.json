@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "date_kst": "2026-12-18",
-  "observed_at": "2026-12-18T04:42:11+00:00",
+  "date_kst": "2026-12-19",
+  "observed_at": "2026-12-19T04:34:00+00:00",
   "method": "GitHub REST public metadata and immutable root trees",
   "scope": "Active owned public repositories; forks, archived repositories and profile excluded",
   "limits": "Metadata observation only. No code tests, training, local-drive upload, or manuscript review.",
@@ -312,9 +312,9 @@
     {
       "repository": "PUVKID/PXE-Touch-Macro-Project",
       "default_branch": "main",
-      "head": "f4242a34dc4c717161089266d04553c5f30df990",
-      "tree": "f16ca0cb9a1fbe7c84c53cc6e2ca4219d5ea62b4",
-      "commit_url": "https://github.com/PUVKID/PXE-Touch-Macro-Project/commit/f4242a34dc4c717161089266d04553c5f30df990",
+      "head": "848caad49afd4dd7f5081cf33be29b9c44b736ea",
+      "tree": "c45263e3a775c278cd17071c8ecb976162cff36a",
+      "commit_url": "https://github.com/PUVKID/PXE-Touch-Macro-Project/commit/848caad49afd4dd7f5081cf33be29b9c44b736ea",
       "root_readmes": [
         "README.md"
       ],
@@ -362,6 +362,10 @@
         "42차",
         "43차",
         "44차",
+        "45차",
+        "46차",
+        "47차",
+        "48차",
         "최종"
       ]
     },
