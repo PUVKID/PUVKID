@@ -83,6 +83,7 @@ jobs:
           fi
           mkdir artifact
           git -C site archive "$SOURCE" -- . ':!.github' | tar -x -C artifact
+          controller/scripts/portfolio-index/target/release/portfolio-index --pack artifact
           jq -n --arg source "$SOURCE" '{source_commit:$source}' > artifact/portfolio-deploy.json
           echo "deploy=true" >> "$GITHUB_OUTPUT"
       - name: Prepare the Pages tar and install the locked upload client

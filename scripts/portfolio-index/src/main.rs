@@ -224,12 +224,43 @@ fn revise(site: &Path, snapshots: Option<&Path>) -> Fallible<(usize, usize, usiz
     Ok((changed, added, removed, checked))
 }
 
+// Package the exact file list and headings for each indexed commit in one HTTP response.
+fn pack(site: &Path) -> Fallible<usize> {
+    let catalog: Vec<Value> = read(&site.join("catalog.json"))?;
+    let data = site.join("data");
+    let mut outputs = Vec::with_capacity(catalog.len());
+    for project in &catalog {
+        let id = project.get("id").and_then(Value::as_str).ok_or("Missing project ID")?;
+        let revision = project.get("indexedMain").and_then(Value::as_str).ok_or("Missing indexed commit")?;
+        if !SAFE_REPO.is_match(id) || BLOCKED.is_match(id)
+            || revision.len() != 40 || !revision.bytes().all(|b| b.is_ascii_hexdigit()) {
+            return Err("Invalid project bundle identity".into());
+        }
+        let files: Sizes = read(&data.join(format!("{id}.json")))?;
+        let titles: Titles = read(&data.join(format!("{id}.titles.json")))?;
+        outputs.push((data.join(format!("{id}.bundle.json")), serde_json::to_vec(
+            &json!({"revision": revision, "files": files, "titles": titles})
+        )?));
+    }
+    for (path, bytes) in &outputs {
+        fs::write(path, bytes)?;
+    }
+    Ok(outputs.len())
+}
+
 fn main() -> Fallible<()> {
     let args: Vec<_> = env::args_os().skip(1).collect();
+    if let [flag, site] = args.as_slice() {
+        if flag == "--pack" {
+            let started = std::time::Instant::now();
+            println!("Packaged {} project indexes in {:.3}s", pack(Path::new(site))?, started.elapsed().as_secs_f64());
+            return Ok(());
+        }
+    }
     let (site, snapshots) = match args.as_slice() {
         [site] => (Path::new(site), None),
         [site, snapshots] => (Path::new(site), Some(Path::new(snapshots))),
-        _ => return Err("Usage: portfolio-index SITE [SNAPSHOTS]".into()),
+        _ => return Err("Usage: portfolio-index SITE [SNAPSHOTS] | --pack SITE".into()),
     };
     let started = std::time::Instant::now();
     let (changed, added, removed, checked) = revise(site, snapshots)?;
