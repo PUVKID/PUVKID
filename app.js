@@ -32,6 +32,7 @@ let lang=(new URLSearchParams(location.search).get('lang')||localStorage.getItem
 const t=(a,b)=>lang?b:a;
 let catalog=[],project,index={},sequence=0;
 const cache=new Map(),titles=new Map();
+let indexReadStamp;
 // Correct confirmed splits in visible prose without editing code, paths, or hrefs.
 const splitTerms = [
  '조 건','정밀 도','정확 도','안 내','줄 바꿈','원 자료','런 타임','후 향','플로 팅','버 전','복제 본','원 값',
@@ -82,11 +83,11 @@ const getJSON=async (url,options)=>{const resp=await fetch(url,options);if(!resp
 async function getIndex(id){
  if(privateMode)return disk.files;
  const revision=catalog.find(item=>item.id===id)?.indexedMain;
- const key=id+'@'+revision;
+ const key=id+'@'+revision+'@'+indexReadStamp;
  if(!cache.has(key)){
-   const url='data/'+id+'.bundle.json?rev='+encodeURIComponent(revision||'');
+   const url='data/'+id+'.bundle.json?rev='+encodeURIComponent(revision||'')+'&catalog='+indexReadStamp;
    const load=async retry=>{
-     const data=await getJSON(url+(retry?'&fresh='+Date.now():''),retry?{cache:'no-store'}:undefined);
+     const data=await getJSON(url+(retry?'&fresh='+Date.now():''),{cache:'no-store'});
      if(data.revision!==revision||!data.files||!data.titles)throw Error('Index revision mismatch');
      return data;
    };
@@ -1106,7 +1107,9 @@ document.addEventListener('keydown',event=>{
 });
 window.addEventListener('resize',()=>{if($('#plot'))$('#metric').dispatchEvent(new Event('change'))});
 async function start(){
- catalog=privateMode?[disk.project]:await getJSON('catalog.json?fresh='+Date.now(),{cache:'no-store'});
+ indexReadStamp=Date.now();
+ cache.clear();
+ catalog=privateMode?[disk.project]:await getJSON('catalog.json?fresh='+indexReadStamp,{cache:'no-store'});
  await render();
 }
 function loadPortfolio(){
