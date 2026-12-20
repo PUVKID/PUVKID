@@ -320,6 +320,30 @@
       "date": "2026-12-24",
       "slot": 3,
       "repository": "PUVKID/PXE-Touch-Macro-Project"
+    },
+    {
+      "id": "pxe72-reviewed-source",
+      "date": "2026-12-30",
+      "slot": 1,
+      "repository": "PUVKID/PXE-Touch-Macro-Project"
+    },
+    {
+      "id": "pxe73-reviewed-source",
+      "date": "2026-12-31",
+      "slot": 1,
+      "repository": "PUVKID/PXE-Touch-Macro-Project"
+    },
+    {
+      "id": "pxe75-reviewed-source",
+      "date": "2027-01-01",
+      "slot": 1,
+      "repository": "PUVKID/PXE-Touch-Macro-Project"
+    },
+    {
+      "id": "pxe78-reviewed-source",
+      "date": "2027-01-02",
+      "slot": 1,
+      "repository": "PUVKID/PXE-Touch-Macro-Project"
     }
   ]
 }
