@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "date_kst": "2026-12-20",
-  "observed_at": "2026-12-20T04:21:30+00:00",
+  "date_kst": "2026-12-21",
+  "observed_at": "2026-12-21T04:49:04+00:00",
   "method": "GitHub REST public metadata and immutable root trees",
   "scope": "Active owned public repositories; forks, archived repositories and profile excluded",
   "limits": "Metadata observation only. No code tests, training, local-drive upload, or manuscript review.",
@@ -108,9 +108,9 @@
     {
       "repository": "PUVKID/Codex-Orbit",
       "default_branch": "main",
-      "head": "9ca42e3d6fe57de5e044df9f414a495da85e7d37",
-      "tree": "2be3924c1db7ae988c2d6f10dfd6635051ed65ac",
-      "commit_url": "https://github.com/PUVKID/Codex-Orbit/commit/9ca42e3d6fe57de5e044df9f414a495da85e7d37",
+      "head": "786ed9fd29aa1ea359d388ceb56f214321f8d537",
+      "tree": "a0c5a8da7e7b84a92c3a6dba4b73782ff0d71101",
+      "commit_url": "https://github.com/PUVKID/Codex-Orbit/commit/786ed9fd29aa1ea359d388ceb56f214321f8d537",
       "root_readmes": [
         "README.md"
       ],
@@ -312,9 +312,9 @@
     {
       "repository": "PUVKID/PXE-Touch-Macro-Project",
       "default_branch": "main",
-      "head": "06042a3645838f5484624392c96188bbacb3cd31",
-      "tree": "15a928d9a1a73b347ad9a3a01ce296f6ac0f106c",
-      "commit_url": "https://github.com/PUVKID/PXE-Touch-Macro-Project/commit/06042a3645838f5484624392c96188bbacb3cd31",
+      "head": "cc163f228ec63854440b27f45107407c0bfbb05a",
+      "tree": "eccddce8e636e16906ce713099a08ae19ccdcd12",
+      "commit_url": "https://github.com/PUVKID/PXE-Touch-Macro-Project/commit/cc163f228ec63854440b27f45107407c0bfbb05a",
       "root_readmes": [
         "README.md"
       ],
