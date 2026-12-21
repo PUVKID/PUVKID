@@ -4,19 +4,23 @@ use std::fs;
 use std::io::Write;
 use std::path::PathBuf;
 use std::process::{Command, Stdio};
-use std::sync::atomic::{AtomicUsize, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 use std::time::{SystemTime, UNIX_EPOCH};
 
+static TREE_API_LIMITED: AtomicBool = AtomicBool::new(false);
 static TEMP_ID: AtomicUsize = AtomicUsize::new(0);
 
-fn request(url: &str, token: Option<&str>, maximum: &str) -> Fallible<(u16, Vec<u8>)> {
+fn request(url: &str, token: Option<&str>, maximum: &str, retry: bool) -> Fallible<(u16, Vec<u8>)> {
     let mut command = Command::new("curl");
     command.args([
         "-q", "--proto", "=https", "--silent", "--show-error", "--max-time", "24",
-        "--connect-timeout", "8", "--retry", "1", "--retry-max-time", "25",
+        "--connect-timeout", "8",
         "--max-filesize", maximum, "--write-out", "\n%{http_code}",
         "--user-agent", "PUVKID-Pages-index",
     ]);
+    if retry {
+        command.args(["--retry", "1", "--retry-max-time", "25"]);
+    }
     command.env_remove("PORTFOLIO_GITHUB_TOKEN");
     if token.is_some() {
         command.arg("--header").arg("@-").stdin(Stdio::piped());
@@ -67,7 +71,7 @@ fn advertised_main(mut bytes: &[u8]) -> Fallible<String> {
 
 pub(super) fn public_head(repo: &str) -> Fallible<String> {
     let url = format!("https://github.com/PUVKID/{repo}.git/info/refs?service=git-upload-pack");
-    let (status, data) = request(&url, None, "4194304")?;
+    let (status, data) = request(&url, None, "4194304", true)?;
     if status != 200 { return Err(format!("{repo}: public Git check returned HTTP {status}").into()); }
     advertised_main(&data).map_err(|e| format!("{repo}: {e}").into())
 }
@@ -115,22 +119,34 @@ fn parse_git_tree(data: &[u8]) -> Fallible<Snapshot> {
     Ok(Snapshot { truncated: false, tree })
 }
 
+fn is_rate_limit(status: u16, body: &[u8]) -> bool {
+    status == 429
+        || (status == 403
+            && serde_json::from_slice::<serde_json::Value>(body)
+                .ok()
+                .and_then(|value| value["message"].as_str().map(str::to_ascii_lowercase))
+                .is_some_and(|message| message.contains("rate limit")))
+}
+
 pub(super) fn snapshot(repo: &str, head: &str) -> Fallible<Snapshot> {
     if !is_oid(head) { return Err("Invalid snapshot commit".into()); }
     let token = env::var("PORTFOLIO_GITHUB_TOKEN").ok().filter(|s| {
         !s.is_empty() && s.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'_')
     });
     let url = format!("https://api.github.com/repos/PUVKID/{repo}/git/trees/{head}?recursive=1");
-    for credential in token.as_deref().into_iter().map(Some).chain(std::iter::once(None)) {
-        match request(&url, credential, "33554432") {
-            Ok((200, bytes)) => {
-                let tree: Snapshot = serde_json::from_slice(&bytes)?;
-                if !tree.truncated { return Ok(tree); }
-                eprintln!("{repo}: API tree was truncated");
-                break;
+    if !TREE_API_LIMITED.load(Ordering::Relaxed) {
+        match request(&url, token.as_deref(), "33554432", false) {
+            Ok((200, bytes)) => match serde_json::from_slice::<Snapshot>(&bytes) {
+                Ok(tree) if !tree.truncated => return Ok(tree),
+                Ok(_) => eprintln!("{repo}: API tree was truncated"),
+                Err(_) => eprintln!("{repo}: API returned invalid tree data"),
+            },
+            Ok((status, bytes)) if is_rate_limit(status, &bytes) => {
+                TREE_API_LIMITED.store(true, Ordering::Relaxed);
+                eprintln!("{repo}: tree API rate limited; using Git for the rest of this run");
             }
             Ok((status, _)) => eprintln!("{repo}: tree API returned HTTP {status}"),
-            Err(e) => eprintln!("{repo}: {e}"),
+            Err(error) => eprintln!("{repo}: {error}"),
         }
     }
     eprintln!("{repo}: reading the confirmed public commit through Git");
@@ -141,6 +157,15 @@ pub(super) fn snapshot(repo: &str, head: &str) -> Fallible<Snapshot> {
 mod tests {
     use super::*;
     const A: &str = "05965688184217f87be9cde1c3fbd027d3904134";
+
+    #[test]
+    fn recognizes_quota_responses_without_treating_every_forbidden_response_as_a_limit() {
+        assert!(is_rate_limit(429, b""));
+        assert!(is_rate_limit(403, br#"{"message":"API rate limit exceeded"}"#));
+        assert!(is_rate_limit(403, br#"{"message":"You have exceeded a secondary rate limit"}"#));
+        assert!(!is_rate_limit(403, br#"{"message":"Resource not accessible by integration"}"#));
+        assert!(!is_rate_limit(500, b""));
+    }
 
     #[test]
     fn parses_only_main_from_a_complete_advertisement() {
