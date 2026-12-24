@@ -10,12 +10,21 @@
 <a id="-level-4--advanced"></a>
 <a id="reading-level-5"></a>
 <a id="-level-5--expert"></a>
-<p><a href="https://puvkid.github.io/PUVKID/?lang=ko"><img alt="PUVKID" src="https://raw.githubusercontent.com/PUVKID/PUVKID/main/assets/pages-style/v1/logo.svg" width="38" /></a></p>
+
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="https://puvkid.github.io/PUVKID/logo-static.svg?v=188"><img src="https://puvkid.github.io/PUVKID/logo.svg?v=188" width="36" alt="PUVKID" /></picture>
+
 <h1 id="project-title">PUVKID</h1>
-<p>곽윤석 · 컴퓨터 비전 연구와 소프트웨어</p>
-<p><a href="https://puvkid.github.io/PUVKID/?lang=ko">포트폴리오에서 보기 ↗</a> &nbsp;·&nbsp; <a href="#projects">프로젝트</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=ko#project=PUVKID&amp;view=papers">논문과 게재 정보</a> &nbsp;·&nbsp; <a href="README.md">한국어</a> &nbsp;·&nbsp; <a href="en/README.md">English</a></p>
+
+곽윤석 · 컴퓨터 비전 연구와 소프트웨어
+
+[한국어](README.md) · [English](en/README.md) · [포트폴리오에서 보기 ↗](https://puvkid.github.io/PUVKID/?lang=ko)
+
 <p><a href="https://puvkid.github.io/PUVKID/?lang=ko"><img alt="" width="540" src="https://raw.githubusercontent.com/PUVKID/PUVKID/main/assets/pages-style/v1/profile-matrix.svg" /></a></p>
-<p><strong>읽기 수준</strong> &nbsp; <a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A81.md">1 입문</a> &nbsp;·&nbsp; <a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A82.md">2 초급</a> &nbsp;·&nbsp; <a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A83.md">3 중급</a> &nbsp;·&nbsp; <a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A84.md">4 고급</a> &nbsp;·&nbsp; <a href="docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A85.md">5 전문가</a></p>
+
+**읽기 수준** · [1 입문](docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A81.md) · [2 초급](docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A82.md) · [3 중급](docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A83.md) · [4 고급](docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A84.md) · [5 전문가](docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A85.md)
+
+[프로젝트](#projects) · [논문과 게재 정보](https://puvkid.github.io/PUVKID/?lang=ko#project=PUVKID&view=papers)
+
 <!-- ky-reader:end -->
 
 <p align="center">
@@ -27,27 +36,37 @@
 <details>
 <summary><strong>수준별 설명</strong></summary>
 
-### LEVEL 1 - Beginner
+<a id="level-1---beginner"></a>
+
+### 레벨 1 · 입문
 
 기술 이름보다 <strong>무엇을 만들었고 어떤 순서로 동작하는지</strong>부터 읽습니다.<br>
 낯선 용어는 생활 속 예와 입력·출력으로 풀어 설명합니다.
 
-### LEVEL 2 - Explorer
+<a id="level-2---explorer"></a>
+
+### 레벨 2 · 초급
 
 각 기능을 연결하는 <strong>개념과 처리 흐름</strong>을 살펴봅니다.<br>
 비슷해 보이는 연구도 입력 변환·특징 변환·분류·검출처럼 역할을 나누어 읽습니다.
 
-### LEVEL 3 - Practitioner
+<a id="level-3---practitioner"></a>
+
+### 레벨 3 · 중급
 
 <strong>준비물·실행 순서·설정·결과 확인</strong>을 중심으로 읽습니다.<br>
 코드가 제공된 프로젝트와 논문 중심 연구를 구분하고, 실제로 가능한 범위를 확인합니다.
 
-### LEVEL 4 - Advanced
+<a id="level-4---advanced"></a>
+
+### 레벨 4 · 고급
 
 <strong>모듈 경계·설계 선택·실패 처리·실험 조건</strong>을 살펴봅니다.<br>
 변경하려는 부분이 다른 단계와 결과 해석에 주는 영향을 함께 확인합니다.
 
-### LEVEL 5 - Expert
+<a id="level-5---expert"></a>
+
+### 레벨 5 · 전문가
 
 <strong>평가 프로토콜·측정 근거·재현 조건·한계</strong>를 대조합니다.<br>
 원고의 주장, 공개 코드의 구현, 실제 관측 기록이 같은 범위를 설명하는지 검토합니다.

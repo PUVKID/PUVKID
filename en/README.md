@@ -10,12 +10,21 @@
 <a id="-level-4--advanced"></a>
 <a id="reading-level-5"></a>
 <a id="-level-5--expert"></a>
-<p><a href="https://puvkid.github.io/PUVKID/?lang=en"><img alt="PUVKID" src="https://raw.githubusercontent.com/PUVKID/PUVKID/main/assets/pages-style/v1/logo.svg" width="38" /></a></p>
+
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="https://puvkid.github.io/PUVKID/logo-static.svg?v=188"><img src="https://puvkid.github.io/PUVKID/logo.svg?v=188" width="36" alt="PUVKID" /></picture>
+
 <h1 id="project-title">PUVKID</h1>
-<p>Kwak Yunsuk · Computer vision research and software</p>
-<p><a href="https://puvkid.github.io/PUVKID/?lang=en">Open portfolio ↗</a> &nbsp;·&nbsp; <a href="#projects">Projects</a> &nbsp;·&nbsp; <a href="https://puvkid.github.io/PUVKID/?lang=en#project=PUVKID&amp;view=papers">Publications</a> &nbsp;·&nbsp; <a href="../README.md">한국어</a> &nbsp;·&nbsp; <a href="README.md">English</a></p>
+
+Kwak Yunsuk · Computer vision research and software
+
+[한국어](../README.md) · [English](README.md) · [View portfolio ↗](https://puvkid.github.io/PUVKID/?lang=en)
+
 <p><a href="https://puvkid.github.io/PUVKID/?lang=en"><img alt="" width="540" src="https://raw.githubusercontent.com/PUVKID/PUVKID/main/assets/pages-style/v1/profile-matrix.svg" /></a></p>
-<p><strong>Reading level</strong> &nbsp; <a href="docs/levels/level1.md">1 Beginner</a> &nbsp;·&nbsp; <a href="docs/levels/level2.md">2 Explorer</a> &nbsp;·&nbsp; <a href="docs/levels/level3.md">3 Practitioner</a> &nbsp;·&nbsp; <a href="docs/levels/level4.md">4 Advanced</a> &nbsp;·&nbsp; <a href="docs/levels/level5.md">5 Expert</a></p>
+
+**Reading levels** · [1 Beginner](docs/levels/level1.md) · [2 Explorer](docs/levels/level2.md) · [3 Practitioner](docs/levels/level3.md) · [4 Advanced](docs/levels/level4.md) · [5 Expert](docs/levels/level5.md)
+
+[Projects](#projects) · [Papers and publication status](https://puvkid.github.io/PUVKID/?lang=en#project=PUVKID&view=papers)
+
 <!-- ky-reader:end -->
 
 <p align="center">

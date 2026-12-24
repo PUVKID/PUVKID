@@ -1,5 +1,11 @@
 # 변경 기록
 
+<!-- portfolio-doc-nav:start -->
+
+[프로젝트 개요](README.md) · [포트폴리오에서 보기 ↗](https://puvkid.github.io/PUVKID/?lang=ko#project=PUVKID&view=doc&file=CHANGELOG.md)
+
+<!-- portfolio-doc-nav:end -->
+
 ## 2026-10-28 · 소개와 연구 자료 정리
 
 - **단단지와 친구들 월페이퍼를 프로필 상단에 복원했습니다.**
