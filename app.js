@@ -180,7 +180,7 @@ function portfolioIntro(projects){
  [...projects,...projects.slice(0,1)].map(project=>'<p data-project="'+esc(project.id)+'">'+esc(project.title[1])+'</p>').join('')+
  '</div></a></div>'+
  '<div class="seoul-panel"><div aria-hidden="true" class="wave-art"><img src="work/flip-dot.svg?v=166" alt="" width="880" height="330"></div>'+
- '<div class="seoul-readout"><time data-seoul-time aria-label="'+t('서울 시간','Seoul time')+'"></time><span>'+t('서울','SEOUL')+'</span></div></div></div>'+
+ '<time class="sr-only" data-seoul-time="'+t('서울 시간','Seoul time')+'"></time></div></div>'+
  '<nav class="flip-levels" aria-label="'+t('읽기 수준','Reading level')+'">'+
  readingLevels.map(([en,ko],i)=>'<a href="'+link('PUVKID','level','',{level:i+1})+'" aria-label="'+t('레벨 ','LEVEL ')+(i+1)+' '+t(ko,en)+'"><small>'+t('레벨','LEVEL')+'</small><span class="level-numeral" aria-hidden="true">'+(i+1)+'</span><strong>'+t(ko,en)+'</strong></a>').join('')+
  '</nav></section>';
