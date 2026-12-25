@@ -2,35 +2,35 @@
 
 **한국어** · [English](../en/docs/daily.md)
 
-**확인 날짜: 2026-12-24 (한국 시간)**
+**확인 날짜: 2026-12-25 (한국 시간)**
 
 GitHub Actions에서 공개 저장소의 최신 커밋·루트 README·차수 폴더를 확인합니다.
 
 | 프로젝트 | 확인한 커밋 | 루트 차수 | README |
 |---|---|---|---|
-| [ADHD-Play-Therapy-Project](https://github.com/PUVKID/ADHD-Play-Therapy-Project) | [4b05164](https://github.com/PUVKID/ADHD-Play-Therapy-Project/commit/4b05164db6f2bc34e514f5f1aa659f83ccdd5204) | — | 있음 |
-| [Art-Therapy-Dialogue-Project](https://github.com/PUVKID/Art-Therapy-Dialogue-Project) | [a63b51a](https://github.com/PUVKID/Art-Therapy-Dialogue-Project/commit/a63b51ae5026a013de20be7407285fd1cb044e34) | 4차 | 있음 |
-| [AstryxThemeEngine](https://github.com/PUVKID/AstryxThemeEngine) | [504328d](https://github.com/PUVKID/AstryxThemeEngine/commit/504328d4684e34a3aa64b0a3c28d32bdeb6fc443) | 1차 | 있음 |
-| [Balance-Compass-Project](https://github.com/PUVKID/Balance-Compass-Project) | [e00ffa6](https://github.com/PUVKID/Balance-Compass-Project/commit/e00ffa6d151cd0c5d806b057b88ac2dd4d256717) | 2차, 3차, 4차, 5차, 6차, 7차, 8차, 9차, 10차, 11차, 12차, 13차, 14차, 15차, 16차 | 있음 |
-| [Ball-Defect-Detection-Project](https://github.com/PUVKID/Ball-Defect-Detection-Project) | [eba0d92](https://github.com/PUVKID/Ball-Defect-Detection-Project/commit/eba0d9264d719093b92a48d3472937436bbcb437) | 최종 | 있음 |
-| [Camera-Module-Anomaly-Project](https://github.com/PUVKID/Camera-Module-Anomaly-Project) | [7ab4405](https://github.com/PUVKID/Camera-Module-Anomaly-Project/commit/7ab4405d4dc762d98a6ffcdfcb1a9e8a9c159a3c) | — | 있음 |
-| [Camera-Module-Gap-Detection-Project](https://github.com/PUVKID/Camera-Module-Gap-Detection-Project) | [411b88d](https://github.com/PUVKID/Camera-Module-Gap-Detection-Project/commit/411b88dd3e11361abe26d313130599e501d57545) | — | 있음 |
-| [Codex-Orbit](https://github.com/PUVKID/Codex-Orbit) | [786ed9f](https://github.com/PUVKID/Codex-Orbit/commit/786ed9fd29aa1ea359d388ceb56f214321f8d537) | — | 있음 |
-| [Consumer-Response-Transfer-Project](https://github.com/PUVKID/Consumer-Response-Transfer-Project) | [3053645](https://github.com/PUVKID/Consumer-Response-Transfer-Project/commit/30536456c10866399819846d6b220fc8e102828a) | 1차, 2차, 3차, 4차, 5차, 6차, 7차, 8차, 9차, 10차, 11차, 12차, 13차, 14차, 15차, 16차, 17차 | 있음 |
-| [CXR-Privacy-Lab](https://github.com/PUVKID/CXR-Privacy-Lab) | [3d28ae4](https://github.com/PUVKID/CXR-Privacy-Lab/commit/3d28ae4fd33413e18de1718c7b4afbc99ccfab20) | 1차, 2차, 3차, 4차, 5차, 6차, 7차, 8차, 9차, 10차, 13차, 14차, 15차 | 있음 |
-| [Drawing-Analysis-Project](https://github.com/PUVKID/Drawing-Analysis-Project) | [c11afe2](https://github.com/PUVKID/Drawing-Analysis-Project/commit/c11afe26b551009b3248cc5d5cb12b631f40d1c6) | — | 있음 |
-| [ETF-Project](https://github.com/PUVKID/ETF-Project) | [116c59b](https://github.com/PUVKID/ETF-Project/commit/116c59bab466f6bc28473620ed5712fcb2eb1710) | 1차, 2차, 3차, 4차, 5차, 6차, 7차, 8차, 9차, 최종 | 있음 |
+| [ADHD-Play-Therapy-Project](https://github.com/PUVKID/ADHD-Play-Therapy-Project) | [c7f26ce](https://github.com/PUVKID/ADHD-Play-Therapy-Project/commit/c7f26ce785cac5070af871f72c7df3ec3c4c8dae) | — | 있음 |
+| [Art-Therapy-Dialogue-Project](https://github.com/PUVKID/Art-Therapy-Dialogue-Project) | [3d89d32](https://github.com/PUVKID/Art-Therapy-Dialogue-Project/commit/3d89d32673922eab5639a99f78f4ee4e314f6a09) | 4차 | 있음 |
+| [AstryxThemeEngine](https://github.com/PUVKID/AstryxThemeEngine) | [5e3d790](https://github.com/PUVKID/AstryxThemeEngine/commit/5e3d79041b1ea23da2b0a52e64a29a13a8f4ee15) | 1차 | 있음 |
+| [Balance-Compass-Project](https://github.com/PUVKID/Balance-Compass-Project) | [5c5a142](https://github.com/PUVKID/Balance-Compass-Project/commit/5c5a1421d4b5b6f142d22370520bf13abc66440a) | 2차, 3차, 4차, 5차, 6차, 7차, 8차, 9차, 10차, 11차, 12차, 13차, 14차, 15차, 16차 | 있음 |
+| [Ball-Defect-Detection-Project](https://github.com/PUVKID/Ball-Defect-Detection-Project) | [cd221cc](https://github.com/PUVKID/Ball-Defect-Detection-Project/commit/cd221cc757378e2747b394a68f59ca04018c8db3) | 최종 | 있음 |
+| [Camera-Module-Anomaly-Project](https://github.com/PUVKID/Camera-Module-Anomaly-Project) | [209f5a9](https://github.com/PUVKID/Camera-Module-Anomaly-Project/commit/209f5a94ae19892f9894b00853c2b57f2a76031e) | — | 있음 |
+| [Camera-Module-Gap-Detection-Project](https://github.com/PUVKID/Camera-Module-Gap-Detection-Project) | [6c48118](https://github.com/PUVKID/Camera-Module-Gap-Detection-Project/commit/6c4811896989ce2b4d426369ff8f7318a67da85e) | — | 있음 |
+| [Codex-Orbit](https://github.com/PUVKID/Codex-Orbit) | [c21ea80](https://github.com/PUVKID/Codex-Orbit/commit/c21ea8023c3a95ecceb6ecbc5fc5de2e52822d4e) | — | 있음 |
+| [Consumer-Response-Transfer-Project](https://github.com/PUVKID/Consumer-Response-Transfer-Project) | [a19c26f](https://github.com/PUVKID/Consumer-Response-Transfer-Project/commit/a19c26fb791f4c35b3ad208dc8d7eef14c44b177) | 1차, 2차, 3차, 4차, 5차, 6차, 7차, 8차, 9차, 10차, 11차, 12차, 13차, 14차, 15차, 16차, 17차 | 있음 |
+| [CXR-Privacy-Lab](https://github.com/PUVKID/CXR-Privacy-Lab) | [264a9f7](https://github.com/PUVKID/CXR-Privacy-Lab/commit/264a9f73197699192b765a7d1fd563c7629823e4) | 1차, 2차, 3차, 4차, 5차, 6차, 7차, 8차, 9차, 10차, 13차, 14차, 15차 | 있음 |
+| [Drawing-Analysis-Project](https://github.com/PUVKID/Drawing-Analysis-Project) | [301c526](https://github.com/PUVKID/Drawing-Analysis-Project/commit/301c5263e99470c92dd72a94832f546ce0de20b5) | — | 있음 |
+| [ETF-Project](https://github.com/PUVKID/ETF-Project) | [fff893c](https://github.com/PUVKID/ETF-Project/commit/fff893c826be4b3594c8ebe820d1b8319b771046) | 1차, 2차, 3차, 4차, 5차, 6차, 7차, 8차, 9차, 최종 | 있음 |
 | [Face-Recognition-Benchmark-Project](https://github.com/PUVKID/Face-Recognition-Benchmark-Project) | [206c741](https://github.com/PUVKID/Face-Recognition-Benchmark-Project/commit/206c741740a3461c21d482988cdc9a114d2b5ef7) | — | 있음 |
-| [FlipRing-File-Converter-Project](https://github.com/PUVKID/FlipRing-File-Converter-Project) | [cb8d43e](https://github.com/PUVKID/FlipRing-File-Converter-Project/commit/cb8d43efefafceff531e45f198c03551dee7bf28) | — | 있음 |
-| [Hole-It-Game-Project](https://github.com/PUVKID/Hole-It-Game-Project) | [4add8f3](https://github.com/PUVKID/Hole-It-Game-Project/commit/4add8f309b87075e20801d349e25f558daec51c5) | 1차, 2차, 3차, 4차, 5차, 6차, 7차, 8차, 9차 | 있음 |
-| [Illegal-Dumping-Detection-Project](https://github.com/PUVKID/Illegal-Dumping-Detection-Project) | [8758deb](https://github.com/PUVKID/Illegal-Dumping-Detection-Project/commit/8758deb94f3cecd4971b0d1596e447c68073177b) | 1차, 2차, 5차, 6차, 7차, 8차, 9차, 10차, 11차, 12차, 13차, 14차, 최종 | 있음 |
-| [Indoor-Air-Monitor-Project](https://github.com/PUVKID/Indoor-Air-Monitor-Project) | [355577d](https://github.com/PUVKID/Indoor-Air-Monitor-Project/commit/355577d674077ef2f29e21b94352d462fbb4cfb3) | — | 있음 |
-| [Lung-CT-Privacy-Project](https://github.com/PUVKID/Lung-CT-Privacy-Project) | [c8813e4](https://github.com/PUVKID/Lung-CT-Privacy-Project/commit/c8813e40f94b285d2934ee52eb5fe2426043461f) | 1차 | 있음 |
-| [Pokemon-Brand-Analysis-Project](https://github.com/PUVKID/Pokemon-Brand-Analysis-Project) | [ccf0720](https://github.com/PUVKID/Pokemon-Brand-Analysis-Project/commit/ccf0720efeca6f81a17fe4b262e2b35e8d6b344e) | 1차, 2차 | 있음 |
-| [PXE-Touch-Macro-Project](https://github.com/PUVKID/PXE-Touch-Macro-Project) | [5605425](https://github.com/PUVKID/PXE-Touch-Macro-Project/commit/5605425268882a72b6ea172212b75c6a735d03a6) | 1차, 2차, 3차, 4차, 5차, 6차, 7차, 8차, 9차, 10차, 11차, 12차, 13차, 14차, 15차, 16차, 17차, 18차, 19차, 20차, 21차, 22차, 23차, 24차, 26차, 27차, 28차, 29차, 30차, 31차, 32차, 33차, 34차, 35차, 36차, 37차, 38차, 39차, 40차, 41차, 42차, 43차, 44차, 45차, 46차, 47차, 48차, 49차, 50차, 51차, 52차, 53차, 54차, 55차, 56차, 57차, 58차, 70차, 최종 | 있음 |
-| [Rating-Aware-Recommendation-Project](https://github.com/PUVKID/Rating-Aware-Recommendation-Project) | [e823edb](https://github.com/PUVKID/Rating-Aware-Recommendation-Project/commit/e823edb91c6b0d2fcae1ca94a508364378b1af46) | — | 있음 |
-| [SafeWalk-Object-Detection-Project](https://github.com/PUVKID/SafeWalk-Object-Detection-Project) | [2c74876](https://github.com/PUVKID/SafeWalk-Object-Detection-Project/commit/2c74876a9c944fc3d39a45d6ea655badfe31e484) | — | 있음 |
-| [Upbit-Paper-Trading-Project](https://github.com/PUVKID/Upbit-Paper-Trading-Project) | [a075a78](https://github.com/PUVKID/Upbit-Paper-Trading-Project/commit/a075a78ac57e61d49aa000e1da73fa3ae823159e) | 3차, 4차, 5차, 6차, 7차, 8차, 9차, 10차, 11차, 12차, 13차 | 있음 |
+| [FlipRing-File-Converter-Project](https://github.com/PUVKID/FlipRing-File-Converter-Project) | [4aba0fe](https://github.com/PUVKID/FlipRing-File-Converter-Project/commit/4aba0fe0b9e507437a571056f0539e6cc9c91cb3) | — | 있음 |
+| [Hole-It-Game-Project](https://github.com/PUVKID/Hole-It-Game-Project) | [20e0859](https://github.com/PUVKID/Hole-It-Game-Project/commit/20e0859aa72ef3428f87ae46521be1ae37ba11c3) | 1차, 2차, 3차, 4차, 5차, 6차, 7차, 8차, 9차 | 있음 |
+| [Illegal-Dumping-Detection-Project](https://github.com/PUVKID/Illegal-Dumping-Detection-Project) | [5195ea6](https://github.com/PUVKID/Illegal-Dumping-Detection-Project/commit/5195ea6a397529c20242246fcf761fe4f88274d0) | 1차, 2차, 5차, 6차, 7차, 8차, 9차, 10차, 11차, 12차, 13차, 14차, 최종 | 있음 |
+| [Indoor-Air-Monitor-Project](https://github.com/PUVKID/Indoor-Air-Monitor-Project) | [c4a83ed](https://github.com/PUVKID/Indoor-Air-Monitor-Project/commit/c4a83edab252f1e0a1c944f5923482f47d0b99eb) | — | 있음 |
+| [Lung-CT-Privacy-Project](https://github.com/PUVKID/Lung-CT-Privacy-Project) | [9a7fc12](https://github.com/PUVKID/Lung-CT-Privacy-Project/commit/9a7fc121f33e03a425efa4b8b0f1c8c85ff580c4) | 1차 | 있음 |
+| [Pokemon-Brand-Analysis-Project](https://github.com/PUVKID/Pokemon-Brand-Analysis-Project) | [0135b2d](https://github.com/PUVKID/Pokemon-Brand-Analysis-Project/commit/0135b2d8c670f0984001d42aebaa1cb0a47f0375) | 1차, 2차 | 있음 |
+| [PXE-Touch-Macro-Project](https://github.com/PUVKID/PXE-Touch-Macro-Project) | [f4c07ed](https://github.com/PUVKID/PXE-Touch-Macro-Project/commit/f4c07edbccc7fc7576b0674e19eade500d61d446) | 1차, 2차, 3차, 4차, 5차, 6차, 7차, 8차, 9차, 10차, 11차, 12차, 13차, 14차, 15차, 16차, 17차, 18차, 19차, 20차, 21차, 22차, 23차, 24차, 26차, 27차, 28차, 29차, 30차, 31차, 32차, 33차, 34차, 35차, 36차, 37차, 38차, 39차, 40차, 41차, 42차, 43차, 44차, 45차, 46차, 47차, 48차, 49차, 50차, 51차, 52차, 53차, 54차, 55차, 56차, 57차, 58차, 70차, 80차, 최종 | 있음 |
+| [Rating-Aware-Recommendation-Project](https://github.com/PUVKID/Rating-Aware-Recommendation-Project) | [69e8b43](https://github.com/PUVKID/Rating-Aware-Recommendation-Project/commit/69e8b43cd56c26d5e1ce0a8197d8ea2279d759e5) | — | 있음 |
+| [SafeWalk-Object-Detection-Project](https://github.com/PUVKID/SafeWalk-Object-Detection-Project) | [6dc558e](https://github.com/PUVKID/SafeWalk-Object-Detection-Project/commit/6dc558e89b02dc08f4d6439fb96747494aae8a29) | — | 있음 |
+| [Upbit-Paper-Trading-Project](https://github.com/PUVKID/Upbit-Paper-Trading-Project) | [e814c43](https://github.com/PUVKID/Upbit-Paper-Trading-Project/commit/e814c43eacfab84154c222be5f93d08389f1acc7) | 3차, 4차, 5차, 6차, 7차, 8차, 9차, 10차, 11차, 12차, 13차 | 있음 |
 
 **자동 현황 기록입니다. 코드 검사 통과나 연구 성과를 뜻하지 않습니다.**
 
