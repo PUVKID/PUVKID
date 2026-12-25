@@ -19,17 +19,13 @@
 
 [한국어](README.md) · [English](en/README.md) · [포트폴리오에서 보기 ↗](https://puvkid.github.io/PUVKID/?lang=ko)
 
-<p><a href="https://puvkid.github.io/PUVKID/?lang=ko"><img alt="" width="540" src="https://raw.githubusercontent.com/PUVKID/PUVKID/main/assets/pages-style/v1/profile-matrix.svg" /></a></p>
-
 **읽기 수준** · [1 입문](docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A81.md) · [2 초급](docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A82.md) · [3 중급](docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A83.md) · [4 고급](docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A84.md) · [5 전문가](docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A85.md)
 
 [프로젝트](#projects) · [논문과 게재 정보](https://puvkid.github.io/PUVKID/?lang=ko#project=PUVKID&view=papers)
 
-<!-- ky-reader:end -->
+<p><a href="https://puvkid.github.io/PUVKID/?lang=ko"><img alt="포트폴리오 배너" width="540" src="https://raw.githubusercontent.com/PUVKID/PUVKID/main/assets/pages-style/v1/profile-matrix.svg" /></a></p>
 
-<p align="center">
-  <img src="assets/shuckle-coding-friends.png" alt="코딩하는 단단지와 친구들" width="460" />
-</p>
+<!-- ky-reader:end -->
 
 <a name="-안녕하세요-곽윤석입니다"></a>
 
@@ -73,11 +69,8 @@
 
 </details>
 
-컴퓨터 비전과 딥러닝을 연구하고, 소프트웨어를 만듭니다.
+[ORCID](https://orcid.org/0009-0004-0207-4000) · [GitHub 논문 목록](docs/%EB%85%BC%EB%AC%B8%EB%AA%A9%EB%A1%9D.md)
 
-[ORCID](https://orcid.org/0009-0004-0207-4000) · [논문과 게재 정보](docs/%EB%85%BC%EB%AC%B8%EB%AA%A9%EB%A1%9D.md) · [프로젝트 둘러보기](#projects)
-
-</div>
 
 <a id="projects"></a>
 
@@ -87,7 +80,7 @@
 
 </div>
 
-[컴퓨터 비전](#computer-vision) · [비전·언어 연결](#vision-language) · [자연어 처리](#nlp) · [추천 시스템](#recommenders) · [시계열 예측·모의운용](#time-series) · [임베디드·IoT](#embedded) · [데스크톱 소프트웨어](#desktop) · [Android 자동화](#android) · [게임 프로그래밍](#game)
+[통계학습](#statistical-learning) · [컴퓨터 비전](#computer-vision) · [비전·언어 연결](#vision-language) · [자연어 처리](#nlp) · [추천 시스템](#recommenders) · [시계열 예측·모의운용](#time-series) · [임베디드·IoT](#embedded) · [데스크톱 소프트웨어](#desktop) · [Android 자동화](#android) · [게임 프로그래밍](#game)
 
 <a name="️-컴퓨터-비전"></a>
 <a name="-딥러닝-영상-분류"></a>
@@ -96,6 +89,8 @@
 <a name="-기하-정렬영상-처리"></a>
 
 <div align="center">
+
+<a name="statistical-learning"></a>
 
 ## 통계학습 · 측정 검증
 
@@ -253,6 +248,10 @@
 <td align="left"><strong><a href="https://github.com/PUVKID/ETF-Project">ETF Project</a><a id="etf-project"></a></strong></td>
 <td align="left"><strong>사전학습 시계열 모델</strong><br>Chronos-2 추가 학습과 원화 기준 ETF 모의운용</td>
 </tr>
+<tr>
+<td align="left"><strong><a id="balance-compass"></a><a href="https://github.com/PUVKID/Balance-Compass-Project">Balance Compass</a></strong></td>
+<td align="left">주택 임대료 예측과 불확실성을 반영한 순차 투자 배분</td>
+</tr>
 </tbody>
 </table>
 
@@ -305,6 +304,10 @@
 <tr>
 <td align="left"><strong><a name="-codex-orbit"></a><a href="https://github.com/PUVKID/Codex-Orbit">Codex Orbit</a><a id="codex-orbit"></a></strong></td>
 <td align="left"><strong>바탕화면 위젯·알림</strong><br>로컬 Codex 작업 상태·모델 변경을 보여 주는 Windows 위젯</td>
+</tr>
+<tr>
+<td align="left"><strong><a id="astryx-theme-engine"></a><a href="https://github.com/PUVKID/AstryxThemeEngine">Astryx Theme Engine</a></strong></td>
+<td align="left">Codex와 Antigravity의 테마 제작·미리보기·내보내기</td>
 </tr>
 </tbody>
 </table>
@@ -431,6 +434,10 @@
 [게시 대기열 · Scheduled publication](docs/queued-publication.md)
 
 ## 배경화면 · 6차
+
+<p align="center">
+  <img src="assets/shuckle-coding-friends.png" alt="코딩하는 단단지와 친구들" width="460" />
+</p>
 
 | 차수 | 자료 | 설명 | 직전 비교 |
 | :---: | :---: | :---: | :---: |

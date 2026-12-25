@@ -19,17 +19,13 @@ Kwak Yunsuk · Computer vision research and software
 
 [한국어](../README.md) · [English](README.md) · [View portfolio ↗](https://puvkid.github.io/PUVKID/?lang=en)
 
-<p><a href="https://puvkid.github.io/PUVKID/?lang=en"><img alt="" width="540" src="https://raw.githubusercontent.com/PUVKID/PUVKID/main/assets/pages-style/v1/profile-matrix.svg" /></a></p>
-
 **Reading levels** · [1 Beginner](docs/levels/level1.md) · [2 Explorer](docs/levels/level2.md) · [3 Practitioner](docs/levels/level3.md) · [4 Advanced](docs/levels/level4.md) · [5 Expert](docs/levels/level5.md)
 
 [Projects](#projects) · [Papers and publication status](https://puvkid.github.io/PUVKID/?lang=en#project=PUVKID&view=papers)
 
-<!-- ky-reader:end -->
+<p><a href="https://puvkid.github.io/PUVKID/?lang=en"><img alt="Portfolio banner" width="540" src="https://raw.githubusercontent.com/PUVKID/PUVKID/main/assets/pages-style/v1/profile-matrix.svg" /></a></p>
 
-<p align="center">
-  <img src="../assets/shuckle-coding-friends.png" alt="Shuckle and friends coding" width="460" />
-</p>
+<!-- ky-reader:end -->
 
 <a name="-안녕하세요-곽윤석입니다"></a>
 
@@ -63,21 +59,19 @@ Check whether manuscript claims, public code, and actual observations describe t
 
 </details>
 
-I research computer vision and deep learning and build software.
+[ORCID](https://orcid.org/0009-0004-0207-4000) · [Publication list on GitHub](docs/%EB%85%BC%EB%AC%B8%EB%AA%A9%EB%A1%9D.md)
 
-[ORCID](https://orcid.org/0009-0004-0207-4000) · [Papers and publication information](docs/%EB%85%BC%EB%AC%B8%EB%AA%A9%EB%A1%9D.md) · [Explore projects](#projects)
 
-</div>
-
-<a id="projects"></a>
+<a name="project"></a>
+<a name="projects"></a>
 
 <div align="center">
 
-## Project
+## Projects
 
 </div>
 
-[Computer vision](#computer-vision) · [Vision and language](#vision-language) · [Natural language processing](#nlp) · [Recommender systems](#recommenders) · [Time-series forecasting and simulated trading](#time-series) · [Embedded systems and IoT](#embedded) · [Desktop software](#desktop) · [Android automation](#android) · [Game programming](#game)
+[Statistical learning](#statistical-learning) · [Computer vision](#computer-vision) · [Vision and language](#vision-language) · [Natural language processing](#nlp) · [Recommender systems](#recommenders) · [Time-series forecasting and simulated trading](#time-series) · [Embedded systems and IoT](#embedded) · [Desktop software](#desktop) · [Android automation](#android) · [Game programming](#game)
 
 <a name="️-컴퓨터-비전"></a>
 <a name="-딥러닝-영상-분류"></a>
@@ -87,13 +81,15 @@ I research computer vision and deep learning and build software.
 
 <div align="center">
 
+<a name="statistical-learning"></a>
+
 ## Statistical Learning · Measurement Checks
 
 </div>
 
 | Project | Focus |
 | :--- | :--- |
-| [**Consumer Response Transfer Project**](https://github.com/PUVKID/Consumer-Response-Transfer-Project) | Cross-location prediction, calibration, sharing intentions and ordinal measurement checks on public response data. |
+| [**Consumer Response Transfer Project**](https://github.com/PUVKID/Consumer-Response-Transfer-Project/blob/main/en/README.md) | Cross-location prediction, calibration, sharing intentions and ordinal measurement checks on public response data. |
 
 <a name="computer-vision"></a>
 
@@ -243,6 +239,10 @@ I research computer vision and deep learning and build software.
 <td align="left"><strong><a href="https://github.com/PUVKID/ETF-Project/blob/main/en/README.md">ETF Project</a><a id="etf-project"></a></strong></td>
 <td align="left"><strong>Pretrained time-series model</strong><br>Further training of Chronos-2 and simulated ETF trading in Korean won</td>
 </tr>
+<tr>
+<td align="left"><strong><a id="balance-compass"></a><a href="https://github.com/PUVKID/Balance-Compass-Project/blob/main/en/README.md">Balance Compass</a></strong></td>
+<td align="left">Housing rent forecasting and sequential investment allocation under uncertainty.</td>
+</tr>
 </tbody>
 </table>
 
@@ -295,6 +295,10 @@ In the [ICT-IndoorAD](https://github.com/ICT-IndoorAD) collaborative project, I 
 <tr>
 <td align="left"><strong><a name="-codex-orbit"></a><a href="https://github.com/PUVKID/Codex-Orbit/blob/main/en/README.md">Codex Orbit</a><a id="codex-orbit"></a></strong></td>
 <td align="left"><strong>Desktop widget and notifications</strong><br>Windows widget showing local Codex task status and model changes</td>
+</tr>
+<tr>
+<td align="left"><strong><a id="astryx-theme-engine"></a><a href="https://github.com/PUVKID/AstryxThemeEngine/blob/main/en/README.md">Astryx Theme Engine</a></strong></td>
+<td align="left">Theme design, previews and exports for the Codex and Antigravity interfaces.</td>
 </tr>
 </tbody>
 </table>
@@ -421,6 +425,10 @@ In the [ICT-IndoorAD](https://github.com/ICT-IndoorAD) collaborative project, I 
 [게시 대기열 · Scheduled publication](../docs/queued-publication.md)
 
 ## Wallpaper · round6
+
+<p align="center">
+  <img src="../assets/shuckle-coding-friends.png" alt="Shuckle and friends coding" width="460" />
+</p>
 
 | Revision | Files | Details | Comparison |
 | :---: | :---: | :---: | :---: |
