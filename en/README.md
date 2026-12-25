@@ -19,7 +19,7 @@ Kwak Yunsuk · Computer vision research and software
 
 [한국어](../README.md) · [English](README.md) · [View portfolio ↗](https://puvkid.github.io/PUVKID/?lang=en)
 
-**Reading levels** · [1 Beginner](docs/levels/level1.md) · [2 Explorer](docs/levels/level2.md) · [3 Practitioner](docs/levels/level3.md) · [4 Advanced](docs/levels/level4.md) · [5 Expert](docs/levels/level5.md)
+**Reading levels** · [1 Beginner](docs/읽기안내/레벨1.md) · [2 Explorer](docs/읽기안내/레벨2.md) · [3 Practitioner](docs/읽기안내/레벨3.md) · [4 Advanced](docs/읽기안내/레벨4.md) · [5 Expert](docs/읽기안내/레벨5.md)
 
 [Projects](#projects) · [Papers and publication status](https://puvkid.github.io/PUVKID/?lang=en#project=PUVKID&view=papers)
 
@@ -371,7 +371,7 @@ In the [ICT-IndoorAD](https://github.com/ICT-IndoorAD) collaborative project, I 
 </p>
 <p>
   <a href="https://github.com/PUVKID/Indoor-Air-Monitor-Project/blob/main/en/README.md"><img src="https://img.shields.io/badge/Arduino-00878F?style=for-the-badge&amp;logo=arduino&amp;logoColor=white" alt="Arduino" /></a>
-  <a href="https://github.com/PUVKID/PUVKID"><img src="https://img.shields.io/badge/Git-C05C42?style=for-the-badge&amp;logo=git&amp;logoColor=white" alt="Git" /></a>
+  <a href="https://github.com/PUVKID/PUVKID/blob/main/en/README.md"><img src="https://img.shields.io/badge/Git-C05C42?style=for-the-badge&amp;logo=git&amp;logoColor=white" alt="Git" /></a>
 </p>
 
 </div>
@@ -432,4 +432,4 @@ In the [ICT-IndoorAD](https://github.com/ICT-IndoorAD) collaborative project, I 
 
 | Revision | Files | Details | Comparison |
 | :---: | :---: | :---: | :---: |
-| **Shuckle WallPaper 6차** | [Source](../assets/wallpaper/6차/) | [LEVEL 1–5](docs/round6.md) | [Compare](../assets/wallpaper/6차/docs/차수비교.md) |
+| **Shuckle WallPaper 6차** | [Source](../assets/wallpaper/6차/) | [LEVEL 1–5](docs/round6.md) | [Compare (Korean)](../assets/wallpaper/6차/docs/차수비교.md) |
