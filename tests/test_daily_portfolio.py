@@ -109,6 +109,9 @@ class ReportingTests(unittest.TestCase):
         self.assertIn('[한국어](../../docs/daily.md)', english)
         self.assertIn('코드 검사 통과나 연구 성과를 뜻하지 않습니다', korean)
         self.assertIn('not a code-test or research-performance result', english)
+        self.assertIn('| 2차, 10차, 최종 | 있음 |', korean)
+        self.assertIn('| 2, 10, Final | Present |', english)
+        self.assertEqual(report['projects'][0]['root_round_folders'], ['2차', '10차', '최종'])
         self.assertIn('[' + HEAD[:7] + ']', korean)
 
 

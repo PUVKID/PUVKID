@@ -115,7 +115,11 @@ def markdown(report, english=False):
              '| 프로젝트 | 확인한 커밋 | 루트 차수 | README |'), '|---|---|---|---|']
     for item in report['projects']:
         full = item['repository']; name = full.split('/')[1]
-        rounds = ', '.join(item['root_round_folders']) or ('—')
+        folders = item['root_round_folders']
+        if english:
+            folders = ['Final' if folder in ('최종', 'final') else folder.removesuffix('차')
+                       for folder in folders]
+        rounds = ', '.join(folders) or '—'
         readme = ('Present' if english else '있음') if item['root_readmes'] else ('Not in root' if english else '루트에 없음')
         rows.append(f'| [{name}](https://github.com/{full}) | [{item["head"][:7]}]({item["commit_url"]}) | {rounds} | {readme} |')
     rows += ['', ('**This is an automated metadata check, not a code-test or research-performance result.**'
