@@ -21,7 +21,7 @@
 
 **읽기 수준** · [1 입문](docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A81.md) · [2 초급](docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A82.md) · [3 중급](docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A83.md) · [4 고급](docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A84.md) · [5 전문가](docs/%EC%9D%BD%EA%B8%B0%EC%95%88%EB%82%B4/%EB%A0%88%EB%B2%A85.md)
 
-[프로젝트](#projects) · [논문과 게재 정보](https://puvkid.github.io/PUVKID/?lang=ko#project=PUVKID&view=papers)
+[프로젝트](#projects) · [논문과 게재 정보](docs/논문목록.md) · [포트폴리오에서 논문 보기 ↗](https://puvkid.github.io/PUVKID/?lang=ko#project=PUVKID&view=papers)
 
 <p><a href="https://puvkid.github.io/PUVKID/?lang=ko"><img alt="포트폴리오 배너" width="540" src="https://raw.githubusercontent.com/PUVKID/PUVKID/main/assets/pages-style/v1/profile-matrix.svg" /></a></p>
 

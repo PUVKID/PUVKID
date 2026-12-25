@@ -21,7 +21,7 @@ Kwak Yunsuk · Computer vision research and software
 
 **Reading levels** · [1 Beginner](docs/읽기안내/레벨1.md) · [2 Explorer](docs/읽기안내/레벨2.md) · [3 Practitioner](docs/읽기안내/레벨3.md) · [4 Advanced](docs/읽기안내/레벨4.md) · [5 Expert](docs/읽기안내/레벨5.md)
 
-[Projects](#projects) · [Papers and publication status](https://puvkid.github.io/PUVKID/?lang=en#project=PUVKID&view=papers)
+[Projects](#projects) · [Papers and publication status](docs/논문목록.md) · [View papers on the portfolio ↗](https://puvkid.github.io/PUVKID/?lang=en#project=PUVKID&view=papers)
 
 <p><a href="https://puvkid.github.io/PUVKID/?lang=en"><img alt="Portfolio banner" width="540" src="https://raw.githubusercontent.com/PUVKID/PUVKID/main/assets/pages-style/v1/profile-matrix.svg" /></a></p>
 
