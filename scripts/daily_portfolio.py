@@ -65,7 +65,26 @@ def public_repositories(api):
     raise ValueError('Repository pagination exceeded the checked limit')
 
 
-def collect(api, now):
+def find_english_readme(api, name, entries):
+    """Check only the English subtree pinned by the observed root tree."""
+    english_tree = next((item for item in entries
+                         if item['path'] == 'en' and item['type'] == 'tree'), None)
+    sha = english_tree.get('sha') if english_tree else None
+    if not isinstance(sha, str) or not SHA.fullmatch(sha):
+        return False
+    try:
+        tree = api.get(f'/repos/{OWNER}/{name}/git/trees/{sha}')
+    except (RuntimeError, ValueError):
+        return False
+    if (not isinstance(tree, dict) or tree.get('truncated') is not False
+            or tree.get('sha') != sha or not isinstance(tree.get('tree'), list)):
+        return False
+    return any(isinstance(item, dict) and item.get('path') == 'README.md'
+               and item.get('type') == 'blob' and item.get('mode') == '100644'
+               for item in tree['tree'])
+
+
+def collect(api, now, english_readmes=None):
     projects = []
     for repository in public_repositories(api):
         name = repository['name']
@@ -92,6 +111,8 @@ def collect(api, now):
                          'head': head, 'tree': tree_sha,
                          'commit_url': f'https://github.com/{OWNER}/{name}/commit/{head}',
                          'root_readmes': readmes, 'root_round_folders': rounds})
+        if english_readmes is not None and find_english_readme(api, name, entries):
+            english_readmes.add(f'{OWNER}/{name}')
     if not projects:
         raise ValueError('No public projects found; no report published')
     return {'schema_version': 1,
@@ -103,7 +124,7 @@ def collect(api, now):
             'projects': projects}
 
 
-def markdown(report, english=False):
+def markdown(report, english=False, english_readmes=()):
     date = report['date_kst']
     rows = [('# Daily Project Status' if english else '# 매일 프로젝트 현황'), '',
             ('[한국어](../../docs/daily.md) · **English**' if english else
@@ -121,7 +142,10 @@ def markdown(report, english=False):
                        for folder in folders]
         rounds = ', '.join(folders) or '—'
         readme = ('Present' if english else '있음') if item['root_readmes'] else ('Not in root' if english else '루트에 없음')
-        rows.append(f'| [{name}](https://github.com/{full}) | [{item["head"][:7]}]({item["commit_url"]}) | {rounds} | {readme} |')
+        project_url = f'https://github.com/{full}'
+        if english and full in english_readmes:
+            project_url += f'/blob/{item["head"]}/en/README.md'
+        rows.append(f'| [{name}]({project_url}) | [{item["head"][:7]}]({item["commit_url"]}) | {rounds} | {readme} |')
     rows += ['', ('**This is an automated metadata check, not a code-test or research-performance result.**'
                   if english else '**자동 현황 기록입니다. 코드 검사 통과나 연구 성과를 뜻하지 않습니다.**'), '',
              ('Only root revision folders are listed; nested research rounds are not exhaustively inspected.'
@@ -142,12 +166,13 @@ def run(root, api, now):
             raise ValueError('Existing daily snapshot is invalid')
         print('Daily snapshot already exists; no duplicate publication.')
         return False
-    report = collect(api, now)
+    english_readmes = set()
+    report = collect(api, now, english_readmes)
     data = json.dumps(report, ensure_ascii=False, indent=2) + '\n'
     outputs = {f'docs/status/history/{date}.json': data,
                'docs/status/latest.json': data,
                'docs/daily.md': markdown(report),
-               'en/docs/daily.md': markdown(report, english=True)}
+               'en/docs/daily.md': markdown(report, english=True, english_readmes=english_readmes)}
     # Finish all reads and rendering before touching the report files.
     for relative, text in outputs.items():
         path = root / relative

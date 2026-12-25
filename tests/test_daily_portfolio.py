@@ -53,6 +53,47 @@ class ReportingTests(unittest.TestCase):
         self.assertTrue(api.calls[-1].endswith(TREE))
         self.assertNotIn('secret.env', json.dumps(report))
 
+    def test_english_link_is_pinned_to_a_verified_file(self):
+        class EnglishGitHub(FakeGitHub):
+            english_sha = 'c' * 40
+
+            def get(self, path):
+                if path.endswith(self.english_sha):
+                    self.calls.append(path)
+                    return {'sha': self.english_sha, 'truncated': False,
+                            'tree': [{'path': 'README.md', 'type': 'blob', 'mode': '100644'}]}
+                result = super().get(path)
+                if path.endswith(TREE):
+                    result['tree'].append({'path': 'en', 'type': 'tree', 'sha': self.english_sha})
+                return result
+
+        api = EnglishGitHub()
+        english = set()
+        report = daily.collect(api, NOW, english)
+        self.assertEqual(english, {'PUVKID/Example-Project'})
+        self.assertEqual(report, daily.collect(FakeGitHub(), NOW))
+        self.assertEqual(sum(call.endswith(api.english_sha) for call in api.calls), 1)
+        self.assertIn(f'/blob/{HEAD}/en/README.md)',
+                      daily.markdown(report, english=True, english_readmes=english))
+        self.assertNotIn('/en/README.md)', daily.markdown(report))
+        self.assertIn('[Example-Project](https://github.com/PUVKID/Example-Project)',
+                      daily.markdown(report, english=True))
+
+    def test_optional_english_lookup_failure_preserves_root_link(self):
+        class Unavailable:
+            def get(self, path):
+                raise RuntimeError('GitHub HTTP 503')
+        found = daily.find_english_readme(Unavailable(), 'Example-Project',
+                                        [{'path': 'en', 'type': 'tree', 'sha': 'c' * 40}])
+        self.assertFalse(found)
+
+    def test_optional_english_lookup_rejects_incomplete_trees(self):
+        class Invalid:
+            def get(self, path):
+                return {'sha': 'c' * 40, 'truncated': False}
+        entries = [{'path': 'en', 'type': 'tree', 'sha': 'c' * 40}]
+        self.assertFalse(daily.find_english_readme(Invalid(), 'Example-Project', entries))
+
     def test_first_observation_then_same_day_is_read_only(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

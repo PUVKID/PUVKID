@@ -13,6 +13,8 @@
 
 The saved program observes public repositories and writes a dated record. Your PC can be off. **It does not generate code, perform new experiments or upload local-drive files.**
 
+The English report links to an English README at the observed commit when the English subtree confirms that file. If the English path cannot be confirmed, the project link leads to the repository.
+
 ## Reading Levels
 
 | Level | What happens |
