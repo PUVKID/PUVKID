@@ -424,7 +424,7 @@ In the [ICT-IndoorAD](https://github.com/ICT-IndoorAD) collaborative project, I 
 
 [게시 대기열 · Scheduled publication](../docs/queued-publication.md)
 
-## Wallpaper · round6
+## Wallpaper · Round 6
 
 <p align="center">
   <img src="../assets/shuckle-coding-friends.png" alt="Shuckle and friends coding" width="460" />
@@ -432,4 +432,4 @@ In the [ICT-IndoorAD](https://github.com/ICT-IndoorAD) collaborative project, I 
 
 | Revision | Files | Details | Comparison |
 | :---: | :---: | :---: | :---: |
-| **Shuckle WallPaper 6차** | [Source](../assets/wallpaper/6차/) | [LEVEL 1–5](docs/round6.md) | [Compare](docs/round6-comparison.md) |
+| **Shuckle WallPaper · Round 6** | [Files](docs/round6.md#wallpaper-files) | [LEVEL 1–5](docs/round6.md) | [Compare](docs/round6-comparison.md) |

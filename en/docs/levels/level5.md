@@ -10,4 +10,4 @@
 
 | Revision | Same-level details |
 | :---: | :---: |
-| **Shuckle WallPaper 6차** | [LEVEL 5](../round6.md#reading-level-5) |
+| **Shuckle WallPaper · Round 6** | [Level 5](../round6.md#user-content-reading-level-5) · [한국어](../../../assets/wallpaper/6차/docs/차수설명.md#user-content-reading-level-5) |

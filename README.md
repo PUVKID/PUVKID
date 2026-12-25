@@ -441,4 +441,4 @@
 
 | 차수 | 자료 | 설명 | 직전 비교 |
 | :---: | :---: | :---: | :---: |
-| **Shuckle WallPaper 6차** | [Source](assets/wallpaper/6차/) | [LEVEL 1–5](assets/wallpaper/6차/docs/차수설명.md) | [Compare](assets/wallpaper/6차/docs/차수비교.md) |
+| **Shuckle WallPaper 6차** | [파일 목록](assets/wallpaper/6차/docs/code-map.md) | [읽기 수준 1–5](assets/wallpaper/6차/docs/차수설명.md) | [직전 비교](assets/wallpaper/6차/docs/차수비교.md) |
