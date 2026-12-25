@@ -2,7 +2,7 @@
 
 <!-- portfolio-doc-nav:start -->
 
-[Project overview](../README.md) · [한국어](../../assets/wallpaper/6%EC%B0%A8/docs/%EC%B0%A8%EC%88%98%EC%84%A4%EB%AA%85.md) · [View portfolio ↗](https://puvkid.github.io/PUVKID/?lang=en#project=PUVKID&view=doc&file=en%2Fdocs%2Fround6.md)
+[Project overview](../README.md) · [한국어](../../assets/wallpaper/6%EC%B0%A8/docs/%EC%B0%A8%EC%88%98%EC%84%A4%EB%AA%85.md) · **English** · [Round 6 comparison](round6-comparison.md) · [View portfolio ↗](https://puvkid.github.io/PUVKID/?lang=en#project=PUVKID&view=doc&file=en%2Fdocs%2Fround6.md)
 
 **Reading levels** · [1 Beginner](#user-content-reading-level-1) · [2 Explorer](#user-content-reading-level-2) · [3 Practitioner](#user-content-reading-level-3) · [4 Advanced](#user-content-reading-level-4) · [5 Expert](#user-content-reading-level-5)
 

@@ -269,7 +269,7 @@ Check whether manuscript claims, public code, and actual observations describe t
 </tbody>
 </table>
 
-In the [ICT-IndoorAD](https://github.com/ICT-IndoorAD) collaborative project, I handled Arduino sensor measurements, LCD/LED display, and Python CSV logging. The code is also in the [repository for my contribution](https://github.com/ICT-IndoorAD/Yunsuk-Kwak).
+In the [ICT-IndoorAD](https://github.com/ICT-IndoorAD) collaborative project, I handled Arduino sensor measurements, LCD/LED display, and Python CSV logging. The code is also in the [repository for my contribution (Korean README)](https://github.com/ICT-IndoorAD/Yunsuk-Kwak).
 
 <a name="️-데스크톱-소프트웨어"></a>
 <a name="-qt문서-처리"></a>
@@ -399,7 +399,7 @@ In the [ICT-IndoorAD](https://github.com/ICT-IndoorAD) collaborative project, I 
 
 ---
 
-[Project revisions and documentation (Korean source)](../docs/REVISION_INDEX.md) contain detailed descriptions and changes.
+[Project revisions and documentation](docs/REVISION_INDEX.md) lead to detailed descriptions and change records.
 
 <table align="center">
 <thead><tr>
@@ -409,7 +409,7 @@ In the [ICT-IndoorAD](https://github.com/ICT-IndoorAD) collaborative project, I 
 <tbody>
 <tr>
 <td align="left"><strong>Profile</strong></td>
-<td align="left">Image <a href="../assets">Shuckle banner</a><br>Introduction <a href="README.md">Introduction</a><br>Project <a href="../docs/REVISION_INDEX.md">Project index (Korean source)</a></td>
+<td align="left">Image <a href="../assets">Shuckle banner</a><br>Introduction <a href="README.md">Introduction</a><br>Project <a href="docs/REVISION_INDEX.md">Project index</a></td>
 </tr>
 </tbody>
 </table>
@@ -432,4 +432,4 @@ In the [ICT-IndoorAD](https://github.com/ICT-IndoorAD) collaborative project, I 
 
 | Revision | Files | Details | Comparison |
 | :---: | :---: | :---: | :---: |
-| **Shuckle WallPaper 6차** | [Source](../assets/wallpaper/6차/) | [LEVEL 1–5](docs/round6.md) | [Compare (Korean)](../assets/wallpaper/6차/docs/차수비교.md) |
+| **Shuckle WallPaper 6차** | [Source](../assets/wallpaper/6차/) | [LEVEL 1–5](docs/round6.md) | [Compare](docs/round6-comparison.md) |
