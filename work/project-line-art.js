@@ -47,9 +47,6 @@ const projectDiagramDetails = {
  'FlipRing-File-Converter-Project': [
   ['파일 드래그','Drag a file','track'],['원형 메뉴 호출','Open radial menu','adjust'],['작업 형식 선택','Choose a conversion','scan'],['변환·편집·OCR','Convert, edit or OCR','compute'],['결과 파일 저장','Save the output file','log'],
  ],
- 'PXE-Touch-Macro-Project': [
-  ['Android 화면 캡처','Capture Android screen','screen'],['OCR로 글자 읽기','Read text with OCR','scan'],['찾을 글자·조건 비교','Match text and rules','adjust'],['터치·스크롤 실행','Tap or scroll','track'],['진행·정지 상태 표시','Show progress and controls','signal'],
- ],
  'AstryxThemeEngine': [
   ['HEX 색상 입력','HEX color inputs','adjust'],['Rust로 색상 변환','Transform colors in Rust','compute'],['공통 디자인 토큰','Shared design tokens','layers'],['웹·앱 리소스 출력','Export UI resources','log'],
  ],

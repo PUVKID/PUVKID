@@ -15,7 +15,6 @@ const projectStories = {
  'Consumer-Response-Transfer-Project': ['compare',[['국가별 응답','Responses by country'],['전이 · 기준 모델','Transfer · baselines'],['외부 예측 비교','Cross-country evaluation']],[['72','1차 파일럿 전체 적합','Total fits in the round 1 pilot'],['1,140','4차 순열 대조 적합','Permutation fits in round 4']]],
  'Pokemon-Brand-Analysis-Project': ['branch',[['리뷰 · SNS 댓글','Reviews and comments'],['감성 · 주제 분류','Sentiment and topics'],['국가별 비교','Country comparisons']],[['3','2차 비교 국가','Countries compared in round 2'],['10','조건·국가별 그래프','Condition and country plots']]],
  'FlipRing-File-Converter-Project': ['loop',[['파일 드롭','File drop'],['원형 메뉴 · 변환','Radial menu · conversion'],['변환 파일 · PDF','Converted files · PDF']],[['249','문서에 기록된 회귀 검사','Regression checks documented'],['626','설치 제품 대조 파일','Installed files cross-checked']]],
- 'PXE-Touch-Macro-Project': ['loop',[['Android 화면','Android screen'],['OCR · 조건 판정','OCR · rules'],['터치 · 스크롤','Taps · scrolling']],[['10.2 s → 9.1 s','Android 12 전용 환경, OCR 터치 15회 × 5구간 평균','Android 12 test environment, 15 OCR taps × 5 spans']]],
  'AstryxThemeEngine': ['branch',[['HEX 색상 · 테마','HEX colors and themes'],['Rust 토큰 처리','Rust token processing'],['UI 리소스 출력','UI resource exports']],[['6','Windows release/test 환경의 단위 검사 통과','Unit checks passed in the Windows release/test environment']]],
  'Hole-It-Game-Project': ['loop',[['이동 · 흡수','Move and absorb'],['크기 · 조작 변화','Size and control'],['다음 목표','Next goal']],[['31','누적 출석 주기 · 게임 설정','Cumulative attendance cycle · game setting'],['1,800 s','하트 회복 간격 · 게임 설정','Heart recovery interval · game setting']]],
  'Balance-Compass-Project': ['pipeline',[['분석 입력','Analysis inputs'],['변환 · 계산','Transform and compute'],['대시보드 검증','Dashboard verification']],[['184 → 188','11차 초기 vs 수리 후 회귀 검사','Round 11 regression checks before / after fix']]],
@@ -31,7 +30,6 @@ const storyComparisons = {
  'Camera-Module-Gap-Detection-Project':[['누락률 · 필터 적용 전후','Missing rate before and after filtering'],5,[['적용 전','Before',3.9],['적용 후','After',1.2]],'%'],
  'Camera-Module-Anomaly-Project':[['모델별 처리시간','Latency by model'],30,[['CNN','CNN',22],['ViT','ViT',28],['YOLOv8','YOLOv8',12]],' ms'],
  'Illegal-Dumping-Detection-Project':[['이벤트 검출 평가','Event detection metrics'],100,[['정밀도','Precision',61.36],['재현율','Recall',65.83],['F1','F1',63.52]],'%'],
- 'PXE-Touch-Macro-Project':[['Android 12 전용 환경의 OCR 터치 시간','OCR tap timing in the Android 12 test environment'],12,[['변경 전','Before',10.2],['변경 후','After',9.1]],' s'],
  'Balance-Compass-Project':[['11차 회귀 검사 통과','Round 11 regression checks passed'],200,[['수리 전','Before fixes',184],['수리 후','After fixes',188]],''],
  'ETF-Project':[['초기 20단계 시험 MAPE','MAPE in the initial 20-step test'],1,[['추가 학습','Fine-tuned',.7643],['무변화 예측','No change',.755]],'%'],
 };
@@ -268,20 +266,6 @@ const projectEpisodes = {
   [
    "차수 기록에는 변환 회귀 검사와 설치 파일 대조가 있습니다. 아래 숫자는 해당 검사에서 확인한 범위입니다.",
    "The revision notes record conversion regression checks and comparisons of installed files. The figures give the scope of those checks."
-  ]
- ],
- "PXE-Touch-Macro-Project": [
-  [
-   "Android 화면의 글자를 기준으로 지정한 동작이 이어지게 만들었습니다.",
-   "PXE lets a user tie Android interactions to text recognized on screen."
-  ],
-  [
-   "화면을 읽어 OCR 결과와 조건을 대조하고, 일치할 때 설정한 터치나 스크롤을 실행합니다.",
-   "It reads the screen, compares recognized text with the user’s rules, and performs the configured tap or scroll when the condition is met."
-  ],
-  [
-   "아래 시간은 Android 12 전용 환경에서 OCR 터치 15회를 반복한 구간의 평균입니다. 동작과 검사 조건은 차수별 기록에 있습니다.",
-   "The timing below averages runs of 15 OCR-triggered taps in a dedicated Android 12 environment. Revision notes provide the behavior and test conditions."
   ]
  ],
  "AstryxThemeEngine": [
@@ -737,28 +721,6 @@ const readingTopics = {
    "Regression and installed-file verification criteria"
   ]
  ],
- "PXE-Touch-Macro-Project": [
-  [
-   "Android 화면에서 지정한 글자에 반응하는 방식",
-   "How a user-defined text trigger reacts on Android"
-  ],
-  [
-   "분석 영역·OCR·조건 실행의 흐름",
-   "From a screen region through OCR to rule evaluation"
-  ],
-  [
-   "대상 화면에서 단축 조작과 반응 확인",
-   "Checking controls and observed reactions on a target screen"
-  ],
-  [
-   "창과 위젯의 가림·지연·복구 조건",
-   "Occlusion, delays and recovery around the overlay"
-  ],
-  [
-   "기기 시험·실제 입력 기록·서명 범위 검토",
-   "Reviewing device tests, input evidence and signing scope"
-  ]
- ],
  "AstryxThemeEngine": [
   [
    "한 번 고른 색을 여러 화면에서 쓰는 방식",
@@ -902,12 +864,6 @@ const reviewedEnglishRevisions = {
   "Conv1 블러 OK-NG 실험/7차/README.md": [
    "Trained one σ0 model for 100 epochs from ImageNet weights and planned to reuse the selected checkpoint across ten blur strengths.",
    "This record was written during training. It reports the evaluation plan without a final test score."
-  ]
- },
- "PXE-Touch-Macro-Project": {
-  "docs/versions/31차.md": [
-   "Adjusted the crop, scale, and dark-background contrast for small characters and mapped OCR coordinates back to the original screen.",
-   "The round retained the version 30 interface, macro behavior, save format, and OCR model."
   ]
  },
  "Camera-Module-Gap-Detection-Project": {
