@@ -72,7 +72,7 @@
 [ORCID](https://orcid.org/0009-0004-0207-4000) · [GitHub 논문 목록](docs/%EB%85%BC%EB%AC%B8%EB%AA%A9%EB%A1%9D.md)
 
 
-<a id="projects"></a>
+<div id="projects"></div>
 
 <div align="center">
 
@@ -90,7 +90,7 @@
 
 <div align="center">
 
-<a name="statistical-learning"></a>
+<div id="statistical-learning"></div>
 
 ## 통계학습 · 측정 검증
 
@@ -100,7 +100,7 @@
 | :--- | :--- |
 | [**Consumer Response Transfer Project**](https://github.com/PUVKID/Consumer-Response-Transfer-Project) | 공개 응답 자료의 지역 간 예측·소량 보정·공유 의향·순서형 측정 검증 |
 
-<a name="computer-vision"></a>
+<div id="computer-vision"></div>
 
 <div align="center">
 
@@ -148,7 +148,7 @@
 
 <a name="-컴퓨터-비전자연어-처리-연결"></a>
 <a name="️-검출-결과를-대화로-연결하기"></a>
-<a name="vision-language"></a>
+<div id="vision-language"></div>
 
 <div align="center">
 
@@ -175,7 +175,7 @@
 
 <a name="-자연어-처리"></a>
 <a name="-감성콘텐츠-분류"></a>
-<a name="nlp"></a>
+<div id="nlp"></div>
 
 <div align="center">
 
@@ -199,7 +199,7 @@
 <a name="-추천-시스템"></a>
 <a name="-사례-기반-추론"></a>
 <a name="️-그래프-신호-처리"></a>
-<a name="recommenders"></a>
+<div id="recommenders"></div>
 
 <div align="center">
 
@@ -226,7 +226,7 @@
 
 <a name="-시계열-머신러닝"></a>
 <a name="-트리-앙상블"></a>
-<a name="time-series"></a>
+<div id="time-series"></div>
 
 <div align="center">
 
@@ -257,7 +257,7 @@
 
 <a name="-임베디드iot"></a>
 <a name="-센서-통신"></a>
-<a name="embedded"></a>
+<div id="embedded"></div>
 
 <div align="center">
 
@@ -283,7 +283,7 @@
 <a name="️-데스크톱-소프트웨어"></a>
 <a name="-qt문서-처리"></a>
 <a name="-바탕화면-위젯작업-알림"></a>
-<a name="desktop"></a>
+<div id="desktop"></div>
 
 <div align="center">
 
@@ -314,7 +314,7 @@
 
 <a name="-android-자동화"></a>
 <a name="-접근성화면-인식"></a>
-<a name="android"></a>
+<div id="android"></div>
 
 <div align="center">
 
@@ -337,7 +337,7 @@
 
 <a name="-게임-프로그래밍"></a>
 <a name="️-unity-게임플레이"></a>
-<a name="game"></a>
+<div id="game"></div>
 
 <div align="center">
 
