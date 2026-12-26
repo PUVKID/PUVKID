@@ -80,7 +80,7 @@
 
 </div>
 
-[통계학습](#statistical-learning) · [컴퓨터 비전](#computer-vision) · [비전·언어 연결](#vision-language) · [자연어 처리](#nlp) · [추천 시스템](#recommenders) · [시계열 예측·모의운용](#time-series) · [임베디드·IoT](#embedded) · [데스크톱 소프트웨어](#desktop) · [Android 자동화](#android) · [게임 프로그래밍](#game)
+[통계학습](#statistical-learning) · [컴퓨터 비전](#computer-vision) · [비전·언어 연결](#vision-language) · [자연어 처리](#nlp) · [추천 시스템](#recommenders) · [시계열 예측·모의운용](#time-series) · [임베디드·IoT](#embedded) · [데스크톱 소프트웨어](#desktop) · [게임 프로그래밍](#game)
 
 <a name="️-컴퓨터-비전"></a>
 <a name="-딥러닝-영상-분류"></a>
@@ -312,29 +312,6 @@
 </tbody>
 </table>
 
-<a name="-android-자동화"></a>
-<a name="-접근성화면-인식"></a>
-<div id="android"></div>
-
-<div align="center">
-
-## Android 자동화
-
-</div>
-
-<table align="center">
-<thead><tr>
-<th align="left">프로젝트</th>
-<th align="left">접근 방법·주요 내용</th>
-</tr></thead>
-<tbody>
-<tr>
-<td align="left"><strong><a name="-pxe-project"></a><a href="https://github.com/PUVKID/PXE-Touch-Macro-Project">PXE Project</a><a id="pxe-project"></a></strong></td>
-<td align="left"><strong>접근성·화면 인식</strong><br>화면 글자·접근성 정보에 따른 조건별 터치 자동화</td>
-</tr>
-</tbody>
-</table>
-
 <a name="-게임-프로그래밍"></a>
 <a name="️-unity-게임플레이"></a>
 <div id="game"></div>
@@ -375,7 +352,6 @@
 <p>
   <a href="https://github.com/PUVKID/Hole-It-Game-Project"><img src="https://img.shields.io/badge/C%23-512BD4?style=for-the-badge" alt="C#" /></a>
   <a href="https://github.com/PUVKID/FlipRing-File-Converter-Project"><img src="https://img.shields.io/badge/PySide6-557D70?style=for-the-badge&amp;logo=qt&amp;logoColor=white" alt="PySide6" /></a>
-  <a href="https://github.com/PUVKID/PXE-Touch-Macro-Project"><img src="https://img.shields.io/badge/Android-3D8067?style=for-the-badge&amp;logo=android&amp;logoColor=white" alt="Android" /></a>
   <a href="https://github.com/PUVKID/Hole-It-Game-Project"><img src="https://img.shields.io/badge/Unity-414756?style=for-the-badge&amp;logo=unity&amp;logoColor=white" alt="Unity" /></a>
 </p>
 <p>

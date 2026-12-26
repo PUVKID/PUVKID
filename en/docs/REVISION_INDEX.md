@@ -142,14 +142,6 @@ Designs, previews, and exports themes for the Codex and Antigravity interfaces.
 
 [Revision index (English)](https://github.com/PUVKID/AstryxThemeEngine/blob/main/en/docs/전체차수.md)
 
-## Android automation
-
-### [PXE Project](https://github.com/PUVKID/PXE-Touch-Macro-Project/blob/main/en/README.md)
-
-Automates Android touches using on-screen text and accessibility information.
-
-[Revision index (Korean)](https://github.com/PUVKID/PXE-Touch-Macro-Project/blob/main/docs/REVISION_INDEX.md)
-
 ## Game programming
 
 ### [Hole It Project](https://github.com/PUVKID/Hole-It-Game-Project/blob/main/en/README.md)

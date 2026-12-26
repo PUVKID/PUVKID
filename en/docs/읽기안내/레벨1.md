@@ -128,16 +128,6 @@ Consider record sources, processing status, external-app dependencies, and where
 | <a id="flipring-project"></a>[**FlipRing Project**](https://github.com/PUVKID/FlipRing-File-Converter-Project/blob/main/en/docs/levels/level1.md) ([Korean source](https://github.com/PUVKID/FlipRing-File-Converter-Project/blob/main/docs/읽기안내/레벨1.md))<br>**Document processing** | A Windows app for file conversion, PDF editing, and OCR, which reads text in images.<br>Damaged originals or cases needing confirmation are not automatically treated as successful. |
 | <a id="codex-orbit"></a>[**Codex Orbit**](https://github.com/PUVKID/Codex-Orbit/blob/main/en/docs/levels/level1.md) ([Korean source](https://github.com/PUVKID/Codex-Orbit/blob/main/docs/읽기안내/레벨1.md))<br>**Desktop widget and notifications** | A Windows widget displaying local Codex task status and model changes.<br>Begin by checking what the displayed status actually indicates. |
 
-## Android automation
-
-Programs read a mobile screen and **perform touches according to specified conditions**.
-
-Distinguish recognition, decision, execution, and stopping boundaries and the scope verified on each device.
-
-| Project and category | What this level covers |
-| :--- | :--- |
-| <a id="pxe-project"></a>[**PXE Project**](https://github.com/PUVKID/PXE-Touch-Macro-Project/blob/main/en/docs/levels/level1.md) ([Korean source](https://github.com/PUVKID/PXE-Touch-Macro-Project/blob/main/docs/읽기안내/레벨1.md))<br>**Accessibility and screen recognition** | Conditional touch automation using Android screen text and accessibility information.<br>Reading a screen and successfully performing a touch are separate checks. |
-
 ## Game programming
 
 Implement flows where **game state, rewards, and screens change** in response to player actions.

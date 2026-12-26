@@ -71,7 +71,7 @@ Check whether manuscript claims, public code, and actual observations describe t
 
 </div>
 
-[Statistical learning](#statistical-learning) · [Computer vision](#computer-vision) · [Vision and language](#vision-language) · [Natural language processing](#nlp) · [Recommender systems](#recommenders) · [Time-series forecasting and simulated trading](#time-series) · [Embedded systems and IoT](#embedded) · [Desktop software](#desktop) · [Android automation](#android) · [Game programming](#game)
+[Statistical learning](#statistical-learning) · [Computer vision](#computer-vision) · [Vision and language](#vision-language) · [Natural language processing](#nlp) · [Recommender systems](#recommenders) · [Time-series forecasting and simulated trading](#time-series) · [Embedded systems and IoT](#embedded) · [Desktop software](#desktop) · [Game programming](#game)
 
 <a name="️-컴퓨터-비전"></a>
 <a name="-딥러닝-영상-분류"></a>
@@ -303,29 +303,6 @@ In the [ICT-IndoorAD](https://github.com/ICT-IndoorAD) collaborative project, I 
 </tbody>
 </table>
 
-<a name="-android-자동화"></a>
-<a name="-접근성화면-인식"></a>
-<div id="android"></div>
-
-<div align="center">
-
-## Android automation
-
-</div>
-
-<table align="center">
-<thead><tr>
-<th align="left">Project</th>
-<th align="left">Approach and key work</th>
-</tr></thead>
-<tbody>
-<tr>
-<td align="left"><strong><a name="-pxe-project"></a><a href="https://github.com/PUVKID/PXE-Touch-Macro-Project/blob/main/en/README.md">PXE Project</a><a id="pxe-project"></a></strong></td>
-<td align="left">Accessibility and screen recognition<br>Conditional touch automation based on screen text and accessibility information</td>
-</tr>
-</tbody>
-</table>
-
 <a name="-게임-프로그래밍"></a>
 <a name="️-unity-게임플레이"></a>
 <div id="game"></div>
@@ -366,7 +343,6 @@ In the [ICT-IndoorAD](https://github.com/ICT-IndoorAD) collaborative project, I 
 <p>
   <a href="https://github.com/PUVKID/Hole-It-Game-Project/blob/main/en/README.md"><img src="https://img.shields.io/badge/C%23-512BD4?style=for-the-badge" alt="C#" /></a>
   <a href="https://github.com/PUVKID/FlipRing-File-Converter-Project/blob/main/en/README.md"><img src="https://img.shields.io/badge/PySide6-557D70?style=for-the-badge&amp;logo=qt&amp;logoColor=white" alt="PySide6" /></a>
-  <a href="https://github.com/PUVKID/PXE-Touch-Macro-Project/blob/main/en/README.md"><img src="https://img.shields.io/badge/Android-3D8067?style=for-the-badge&amp;logo=android&amp;logoColor=white" alt="Android" /></a>
   <a href="https://github.com/PUVKID/Hole-It-Game-Project/blob/main/en/README.md"><img src="https://img.shields.io/badge/Unity-414756?style=for-the-badge&amp;logo=unity&amp;logoColor=white" alt="Unity" /></a>
 </p>
 <p>

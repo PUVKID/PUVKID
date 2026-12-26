@@ -126,16 +126,6 @@ Consider record sources, processing status, external dependencies, and user-conf
 | <a id="flipring-project"></a>[**FlipRing Project**](https://github.com/PUVKID/FlipRing-File-Converter-Project/blob/main/en/docs/levels/level4.md) ([Korean source](https://github.com/PUVKID/FlipRing-File-Converter-Project/blob/main/docs/읽기안내/레벨4.md))<br>**Document processing** | A Windows app for conversion, PDF editing, and OCR. Examine conversion-engine selection, document-app integration, waiting/failure handling, save boundaries, and UI connections.<br>Do not turn user confirmation into automatic success. |
 | <a id="codex-orbit"></a>[**Codex Orbit**](https://github.com/PUVKID/Codex-Orbit/blob/main/en/docs/levels/level4.md) ([Korean source](https://github.com/PUVKID/Codex-Orbit/blob/main/docs/읽기안내/레벨4.md))<br>**Desktop widget and notifications** | A Windows widget displaying local Codex task status and model changes. Examine boundaries of local status collection, display, settings, and rendering.<br>Check the source of model-change information and the effects of revision-specific UI changes. |
 
-## Android automation
-
-Programs read a mobile screen and **perform touches according to specified conditions**.
-
-Distinguish recognition, decision, execution, and stopping boundaries, and device-specific verification scope.
-
-| Project and category | What this level covers |
-| :--- | :--- |
-| <a id="pxe-project"></a>[**PXE Project**](https://github.com/PUVKID/PXE-Touch-Macro-Project/blob/main/en/docs/levels/level4.md) ([Korean source](https://github.com/PUVKID/PXE-Touch-Macro-Project/blob/main/docs/읽기안내/레벨4.md))<br>**Accessibility and screen recognition** | Conditional touch automation based on screen text and accessibility information. Trace accessibility/OCR input, condition evaluation, touch execution, scheduling, and state transitions.<br>Check how denied permissions, screen changes, and stop requests affect each stage. |
-
 ## Game programming
 
 Implement flows where **game state, rewards, and screens change** in response to player actions.

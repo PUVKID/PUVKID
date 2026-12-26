@@ -154,14 +154,6 @@
 
 **차수별 문서:** [전체 차수](https://github.com/PUVKID/AstryxThemeEngine/blob/main/docs/전체차수.md)
 
-## Android 자동화
-
-### [PXE Project](https://github.com/PUVKID/PXE-Touch-Macro-Project)
-
-**주요 내용:** 화면 글자·접근성 정보에 따른 조건별 터치 자동화
-
-**차수별 문서:** [전체 차수](https://github.com/PUVKID/PXE-Touch-Macro-Project/blob/main/docs/REVISION_INDEX.md)
-
 ## 게임 프로그래밍
 
 ### [Hole It Project](https://github.com/PUVKID/Hole-It-Game-Project)

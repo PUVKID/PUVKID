@@ -126,16 +126,6 @@ Consider record sources, processing status, external dependencies, and user-conf
 | <a id="flipring-project"></a>[**FlipRing Project**](https://github.com/PUVKID/FlipRing-File-Converter-Project/blob/main/en/docs/levels/level2.md) ([Korean source](https://github.com/PUVKID/FlipRing-File-Converter-Project/blob/main/docs/읽기안내/레벨2.md))<br>**Document processing** | A Windows app for conversion, PDF editing, and OCR. Follow input selection, format-specific conversion, saving, and result checks.<br>Distinguish internal processing from conversions requiring a document application. |
 | <a id="codex-orbit"></a>[**Codex Orbit**](https://github.com/PUVKID/Codex-Orbit/blob/main/en/docs/levels/level2.md) ([Korean source](https://github.com/PUVKID/Codex-Orbit/blob/main/docs/읽기안내/레벨2.md))<br>**Desktop widget and notifications** | A Windows widget displaying local Codex task status and model changes. Understand the connection between reading task records and displaying status.<br>Distinguish observed record status from visual effects. |
 
-## Android automation
-
-Programs read a mobile screen and **perform touches according to specified conditions**.
-
-Distinguish recognition, decision, execution, and stopping boundaries, and device-specific verification scope.
-
-| Project and category | What this level covers |
-| :--- | :--- |
-| <a id="pxe-project"></a>[**PXE Project**](https://github.com/PUVKID/PXE-Touch-Macro-Project/blob/main/en/docs/levels/level2.md) ([Korean source](https://github.com/PUVKID/PXE-Touch-Macro-Project/blob/main/docs/읽기안내/레벨2.md))<br>**Accessibility and screen recognition** | Conditional touch automation based on screen text and accessibility information. Follow recognition, condition evaluation, execution order, and repetition control.<br>Verification on one device does not establish behavior on all devices. |
-
 ## Game programming
 
 Implement flows where **game state, rewards, and screens change** in response to player actions.

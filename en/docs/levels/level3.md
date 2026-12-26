@@ -126,16 +126,6 @@ Consider record sources, processing status, external dependencies, and user-conf
 | <a id="flipring-project"></a>[**FlipRing Project**](https://github.com/PUVKID/FlipRing-File-Converter-Project/blob/main/en/docs/levels/level3.md) ([Korean source](https://github.com/PUVKID/FlipRing-File-Converter-Project/blob/main/docs/읽기안내/레벨3.md))<br>**Document processing** | A Windows app for conversion, PDF editing, and OCR. Check supported formats, environment, output location, and conversion results using revision guides.<br>Distinguish damaged files, pending user confirmation, and failure records. |
 | <a id="codex-orbit"></a>[**Codex Orbit**](https://github.com/PUVKID/Codex-Orbit/blob/main/en/docs/levels/level3.md) ([Korean source](https://github.com/PUVKID/Codex-Orbit/blob/main/docs/읽기안내/레벨3.md))<br>**Desktop widget and notifications** | A Windows widget displaying local Codex task status and model changes. Check environment, startup, status display, and settings using the current revision guide.<br>Distinguish future design plans from implemented screens. |
 
-## Android automation
-
-Programs read a mobile screen and **perform touches according to specified conditions**.
-
-Distinguish recognition, decision, execution, and stopping boundaries, and device-specific verification scope.
-
-| Project and category | What this level covers |
-| :--- | :--- |
-| <a id="pxe-project"></a>[**PXE Project**](https://github.com/PUVKID/PXE-Touch-Macro-Project/blob/main/en/docs/levels/level3.md) ([Korean source](https://github.com/PUVKID/PXE-Touch-Macro-Project/blob/main/docs/읽기안내/레벨3.md))<br>**Accessibility and screen recognition** | Conditional touch automation based on screen text and accessibility information. Check permissions, device settings, rules, start/stop behavior, and result records for each revision.<br>Distinguish tested devices from unverified scope. |
-
 ## Game programming
 
 Implement flows where **game state, rewards, and screens change** in response to player actions.
