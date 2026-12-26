@@ -78,6 +78,18 @@ const fileName=s=>s.split('/').pop();
 const dirName=s=>s.split('/').slice(0,-1).join('/');
 const isMD=s=>/\.(md|mdx|markdown)$/i.test(s);
 const isPic=s=>/\.(png|webp|jpe?g|gif|svg|avif)$/i.test(s);
+function documentImagePath(repo,file,original,files,restricted){
+ if(restricted)return null;
+ const base=new URL(raw(repo,''));
+ const source=new URL(original,raw(repo,file));
+ if(source.origin!==base.origin||source.username||source.password)return null;
+ const prefix=[base.pathname,'/PUVKID/'+repo+'/main/'].find(path=>source.pathname.startsWith(path));
+ if(!prefix)return null;
+ const encoded=source.pathname.slice(prefix.length);
+ if(/%2f|%5c/i.test(encoded))return null;
+ const path=decodeURIComponent(encoded);
+ return Object.hasOwn(files,path)&&isPic(path)?path:null;
+}
 const isText=s=>isMD(s)||/\.(diff|patch|txt|json|csv|tsv|py|html|js|jsx|ts|tsx|c|h|cc|cpp|java|kt|cs|rs|dart|gradle|toml|xml|bat|ini|ps1|sh|yaml|yml|css|ino|r|sql|ipynb|cfg|properties|tex|log)$/i.test(s)||/^(LICENSE|Dockerfile|Makefile|\.gitignore)$/i.test(fileName(s));
 const getJSON=async (url,options)=>{const resp=await fetch(url,options);if(!resp.ok)throw Error(resp.status);return resp.json()};
 async function getIndex(id){
@@ -590,9 +602,8 @@ function markdown(text,file,container,{omitTitle=false}={}){
     continue;
   }
   try{
-   const url=new URL(original,raw(project.id,file));
-   const path=safeDecode(url.pathname.split('/').slice(4).join('/'));
-   if(url.hostname!=='raw.githubusercontent.com'||!url.pathname.startsWith('/PUVKID/'+project.id+'/main/')||!Object.hasOwn(index,path)||!isPic(path)||privateMode){img.remove();continue}
+   const path=documentImagePath(project.id,file,original,index,privateMode);
+   if(path===null||decorativeArt(path)||path.endsWith('assets/ky/section.svg')){img.remove();continue}
    img.loading='lazy';img.src=raw(project.id,path);img.removeAttribute('height');
   }catch{img.remove()}
  }
