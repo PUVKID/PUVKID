@@ -98,9 +98,29 @@ async function getIndex(id){
  titles.set(id,headings);
  return files;
 }
+function nestedRevisionTranslation(file,english){
+ const match=file.match(/^((?:.*\/)?(\d+)차\/)(en\/)?(.+)$/i);
+ if(!match)return '';
+ const [,folder,round,englishFolder,tail]=match;
+ if(english&&englishFolder)return file;
+ let counterpart=tail;
+ if(project.id==='Balance-Compass-Project'){
+  const level=english?tail.match(/^docs\/levels\/level([1-5])\.md$/):tail.match(new RegExp('^round'+round+'-level([1-5])\\.md$'));
+  if(level)counterpart=english?'round'+round+'-level'+level[1]+'.md':'docs/levels/level'+level[1]+'.md';
+ }
+ if(project.id==='ETF-Project'&&folder==='9차/'){
+  const pairs=new Map([['docs/9차 상세.md','docs/reading-levels.md'],['docs/REVISION_INDEX.md','docs/revisions.md']]);
+  counterpart=(english?pairs:new Map([...pairs].map(([ko,en])=>[en,ko]))).get(tail)||tail;
+ }
+ if(!english&&!englishFolder)return '';
+ const path=folder+(english?'en/':'')+counterpart;
+ return Object.hasOwn(index,path)?path:'';
+}
 const otherLang=(file,english=lang)=>{
  const match=file.match(/^(?:en\/docs\/levels\/level|(?:en\/)?docs\/읽기안내\/레벨|docs\/levels\/level-)([1-5])(?:\.en)?\.md$/);
  if(match){const k=match[1];const pair=english?['en/docs/levels/level'+k+'.md','en/docs/읽기안내/레벨'+k+'.md','docs/levels/level-'+k+'.en.md']:['docs/읽기안내/레벨'+k+'.md','docs/levels/level-'+k+'.md'];return pair.find(x=>Object.hasOwn(index,x))||file}
+ const nested=nestedRevisionTranslation(file,english);
+ if(nested)return nested;
  const ko=file.replace(/^en\//,'').replace(/\.en\.md$/,'.md');
  const options=english?['en/'+ko,ko.replace(/\.md$/,'.en.md')]:[ko];
  return options.find(k=>Object.hasOwn(index,k))||revisionTranslation(file,english)||file;
@@ -142,7 +162,11 @@ function header(){
    const q=params();
    if(q.file&&project?.id===q.project&&isMD(q.file)){
      const translated=otherLang(q.file);
-     if(translated!==q.file)url.hash=link(q.project,q.view||'doc',translated,{level:q.level,anchor:q.anchor}).slice(1);
+     if(translated!==q.file){
+       const etfGuide=q.project==='ETF-Project'&&[q.file,translated].includes('9차/en/docs/reading-levels.md');
+       const anchor=etfGuide?q.anchor?.replace(/^(?:user-content-)?(?:reading-)?level-([1-5])$/,'user-content-'+(lang?'':'reading-')+'level-$1'):q.anchor;
+       url.hash=link(q.project,q.view||'doc',translated,{level:q.level,anchor}).slice(1);
+     }
    }
    history.replaceState(history.state,'',url);
    render();
@@ -384,7 +408,7 @@ function mountStoryExcerpts(timeline){
      const fragment=DOMPurify.sanitize(marked.parse(text),{RETURN_DOM_FRAGMENT:true});
      const paragraphs=[...fragment.querySelectorAll('p,ul>li')].map(p=>p.textContent.trim().replace(/\s+/g,' '));
      const excerpt=paragraphs.find(p=>p.length>=30&&p.length<520&&!/^(?:README|GitHub|LEVEL|레벨|원문|이 문서는 저장소)/i.test(p)&&!withheld.test(p));
-     if(timelineLanguage&&!/^en\//.test(path)&&excerpt&&/[가-힣]/.test(excerpt))block.lang='ko';
+     if(timelineLanguage&&!englishDocument(path)&&excerpt&&/[가-힣]/.test(excerpt))block.lang='ko';
      return excerpt?.length>225?excerpt.slice(0,220).replace(/\s+\S*$/,'')+'…':excerpt;
     });
    }).then(excerpt=>{
@@ -749,7 +773,7 @@ function markdown(text,file,container,{omitTitle=false}={}){
  }
 }
 
-const englishDocument=file=>/^en\/|\.en\.md$/i.test(file);
+const englishDocument=file=>/(?:^|\/)en\/|\.en\.md$/i.test(file);
 const backgroundRevision=group=>group.order<=-4||/^(?:CHANGELOG|docs\/(?:REVISION_INDEX|VERSIONS))\.md$/i.test(group.key);
 const revisionLabel=group=>group.badge||titleOf(group.paths[0]);
 const revisionSeries=group=>{
@@ -938,7 +962,7 @@ async function reader(view,path,seq){
  const type=view==='papers'?t('논문','Publications'):round?t('차수별 기록','Revisions'):isMD(file)?t('문서','Document'):t('파일','File');
  const levelLabel=levelNames[levelForPath]?' <b>'+t('레벨 ','Level ')+levelForPath+' · '+levelNames[levelForPath]+'</b>':'';
  const koOnly=lang&&!englishDocument(file)&&(Boolean(levelForPath)||sections().revisions.some(group=>group.paths.includes(file)));
- target.dataset.sourceLanguage=koOnly?'ko':(/^en\/|\.en\.md$/i.test(file)?'en':t('ko','en'));
+ target.dataset.sourceLanguage=koOnly?'ko':(englishDocument(file)?'en':t('ko','en'));
  const guide=level>=1&&level<=5?level:1;
  const englishGuide=englishDocument(levelPath(guide)||'')?'<a class="textlink" href="'+h('level','',{level:guide})+'">English guide at this level</a>':'';
  target.innerHTML='<div class="spread doc-toolbar"><div><div class="reader-doc-meta">'+(levelLabel||esc(type)+(round?' <b>'+esc(round)+'</b>':''))+'</div>'+(view==='papers'?'':'<h2 class="doc-name">'+esc(title)+'</h2>')+'<div class="crumb"><a href="'+h('files',dirName(file))+'">'+name+'</a></div></div><a class="btn" href="'+url+'">'+t('원문','GitHub')+icon('ext',15)+'</a></div>'+(koOnly?'<p class="reader-language-source" lang="en">Korean source'+(englishGuide?' · '+englishGuide:'')+'</p>':'');
