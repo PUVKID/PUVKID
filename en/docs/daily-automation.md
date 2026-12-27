@@ -15,6 +15,8 @@ The saved program observes public repositories and writes a dated record. Your P
 
 The English report links to an English README at the observed commit when the English subtree confirms that file. If the English path cannot be confirmed, the project link leads to the repository.
 
+09:00 and 10:00 Asia/Seoul are the scheduled trigger times. If GitHub Actions starts the run late, the report can also appear later. The observed_at field in the [latest status JSON](../../docs/status/latest.json) records the observation time.
+
 ## Reading Levels
 
 | Level | What happens |
