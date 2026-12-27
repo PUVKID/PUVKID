@@ -2,6 +2,8 @@
 
 Baseline: `b1b91adccad2748eb925419724a4a722456b3c97`. This comparison file itself is excluded.
 
+비공개 저장소를 가리키던 비교 줄은 공개 열람본에서 가렸습니다. / Lines referring to a private repository are redacted in this public copy.
+
 ~~~~~diff
 diff --git a/.github/publication-calendar.json b/.github/publication-calendar.json
 index 72cdd27..12d69f7 100644
@@ -10,7 +12,7 @@ index 72cdd27..12d69f7 100644
 @@ -32,6 +32,12 @@
        "date": "2026-12-03",
        "slot": 3,
-       "repository": "PUVKID/PXE-Touch-Macro-Project"
+ [비공개 항목 가림 / Private entry redacted]
 +    },
 +    {
 +      "id": "upbit13-operations",
