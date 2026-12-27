@@ -8,7 +8,7 @@
 
 <p align="left"><img src="../../../assets/shuckle-coding-friends.png" alt="Shuckle and friends coding" width="720" /></p>
 
-[Shuckle WallPaper · Round 6 · LEVEL 5](../round6.md#user-content-reading-level-5) · [한국어 원문](../../../assets/wallpaper/6차/docs/차수설명.md#user-content-reading-level-5)
+[Shuckle WallPaper · Round 6 · LEVEL 5](../round6.md#user-content-reading-level-5) · [Read this level in Korean](../../../assets/wallpaper/6차/docs/차수설명.md#user-content-reading-level-5)
 
 # Kwak Yunsuk · 곽윤석
 
