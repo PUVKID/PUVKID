@@ -394,7 +394,7 @@
 <tbody>
 <tr>
 <td align="left"><strong>프로필</strong></td>
-<td align="left">이미지 <a href="assets">단단지 배너</a><br>소개 <a href="README.md">소개</a><br>프로젝트 <a href="docs/REVISION_INDEX.md">프로젝트 탐색</a></td>
+<td align="left">이미지 <a href="assets/shuckle-coding-friends.png">단단지 배너</a><br>소개 <a href="README.md">소개</a><br>프로젝트 <a href="docs/REVISION_INDEX.md">프로젝트 탐색</a></td>
 </tr>
 </tbody>
 </table>

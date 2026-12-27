@@ -385,7 +385,7 @@ In the [ICT-IndoorAD](https://github.com/ICT-IndoorAD) collaborative project, I 
 <tbody>
 <tr>
 <td align="left"><strong>Profile</strong></td>
-<td align="left">Image <a href="../assets">Shuckle banner</a><br>Introduction <a href="README.md">Introduction</a><br>Project <a href="docs/REVISION_INDEX.md">Project index</a></td>
+<td align="left">Image <a href="../assets/shuckle-coding-friends.png">Shuckle banner</a><br>Introduction <a href="README.md">Introduction</a><br>Project <a href="docs/REVISION_INDEX.md">Project index</a></td>
 </tr>
 </tbody>
 </table>

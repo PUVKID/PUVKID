@@ -16,7 +16,7 @@
 
 | 둘러보기 | 이미지 | 소개 | 프로젝트 |
 | :---: | :---: | :---: | :---: |
-| **프로필** | [단단지 배너](../assets) | [소개](../README.md) | [주제별 프로젝트](REVISION_INDEX.md) |
+| **프로필** | [단단지 배너](../assets/shuckle-coding-friends.png) | [소개](../README.md) | [주제별 프로젝트](REVISION_INDEX.md) |
 
 ## 컴퓨터 비전
 
