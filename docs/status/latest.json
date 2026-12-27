@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "date_kst": "2026-12-26",
-  "observed_at": "2026-12-26T05:14:49+00:00",
+  "date_kst": "2026-12-27",
+  "observed_at": "2026-12-27T04:59:37+00:00",
   "method": "GitHub REST public metadata and immutable root trees",
   "scope": "Active owned public repositories; forks, archived repositories and profile excluded",
   "limits": "Metadata observation only. No code tests, training, local-drive upload, or manuscript review.",
@@ -9,9 +9,9 @@
     {
       "repository": "PUVKID/ADHD-Play-Therapy-Project",
       "default_branch": "main",
-      "head": "6d23d2f3621188643771d450d082dad6a0a211b9",
-      "tree": "a562477267cdc9897ea16b345987baa1d9ba0330",
-      "commit_url": "https://github.com/PUVKID/ADHD-Play-Therapy-Project/commit/6d23d2f3621188643771d450d082dad6a0a211b9",
+      "head": "d7a9b5ecd5e38adf6ce33f79d0b67dd86061468d",
+      "tree": "e165dad38ef4406ff694e3efe60366c204637521",
+      "commit_url": "https://github.com/PUVKID/ADHD-Play-Therapy-Project/commit/d7a9b5ecd5e38adf6ce33f79d0b67dd86061468d",
       "root_readmes": [
         "README.md"
       ],
@@ -20,9 +20,9 @@
     {
       "repository": "PUVKID/Art-Therapy-Dialogue-Project",
       "default_branch": "main",
-      "head": "52afc778c86bd76d95fb237ea58530f3375ecf0e",
-      "tree": "2f3e73d6c0eb26f84a4e5a5766bc4b4c1aa72172",
-      "commit_url": "https://github.com/PUVKID/Art-Therapy-Dialogue-Project/commit/52afc778c86bd76d95fb237ea58530f3375ecf0e",
+      "head": "0912e704c191907c1ba19c1307b4326786495cb0",
+      "tree": "8b54057ebd72bc6919fdf64eef7bd5df79871356",
+      "commit_url": "https://github.com/PUVKID/Art-Therapy-Dialogue-Project/commit/0912e704c191907c1ba19c1307b4326786495cb0",
       "root_readmes": [
         "README.md"
       ],
@@ -33,9 +33,9 @@
     {
       "repository": "PUVKID/AstryxThemeEngine",
       "default_branch": "main",
-      "head": "1a8065426cea52e2d639ff97bf7531c11e52d073",
-      "tree": "a94098e25d993b8d56f4ae05d0b071c2726fbf61",
-      "commit_url": "https://github.com/PUVKID/AstryxThemeEngine/commit/1a8065426cea52e2d639ff97bf7531c11e52d073",
+      "head": "690d8001b40dea08d358a9b430ef6c7c6809cf3c",
+      "tree": "cd575553bd566194084f4952ce9e8c747f33626b",
+      "commit_url": "https://github.com/PUVKID/AstryxThemeEngine/commit/690d8001b40dea08d358a9b430ef6c7c6809cf3c",
       "root_readmes": [
         "README.md"
       ],
@@ -46,9 +46,9 @@
     {
       "repository": "PUVKID/Balance-Compass-Project",
       "default_branch": "main",
-      "head": "fe65a7020b30c6c2909e8be38d52df14532b5fe9",
-      "tree": "e989c80ef53a61a9a86d7806025fee69e541484d",
-      "commit_url": "https://github.com/PUVKID/Balance-Compass-Project/commit/fe65a7020b30c6c2909e8be38d52df14532b5fe9",
+      "head": "933e1f946048430a24c9d4701024656629a9911d",
+      "tree": "8f395f260c053721687cb8868df56d196f9d0069",
+      "commit_url": "https://github.com/PUVKID/Balance-Compass-Project/commit/933e1f946048430a24c9d4701024656629a9911d",
       "root_readmes": [
         "README.md"
       ],
@@ -73,9 +73,9 @@
     {
       "repository": "PUVKID/Ball-Defect-Detection-Project",
       "default_branch": "main",
-      "head": "2db1d53e08b630494214af9e596ad4fe62de388e",
-      "tree": "32db5488475a44c4d8f712545ddc2ac085baae85",
-      "commit_url": "https://github.com/PUVKID/Ball-Defect-Detection-Project/commit/2db1d53e08b630494214af9e596ad4fe62de388e",
+      "head": "988b50abf5da8691fdd29a088bc105510c47e9f6",
+      "tree": "2f004368b823867248a9b202a921a43c86297926",
+      "commit_url": "https://github.com/PUVKID/Ball-Defect-Detection-Project/commit/988b50abf5da8691fdd29a088bc105510c47e9f6",
       "root_readmes": [
         "README.md"
       ],
@@ -86,9 +86,9 @@
     {
       "repository": "PUVKID/Camera-Module-Anomaly-Project",
       "default_branch": "main",
-      "head": "d0a3b8668462bbd539ae342b909948787e9cc81a",
-      "tree": "1a28b019d42472ec905452e188295b9d2dc4da70",
-      "commit_url": "https://github.com/PUVKID/Camera-Module-Anomaly-Project/commit/d0a3b8668462bbd539ae342b909948787e9cc81a",
+      "head": "c2b0c2a89324a26885e36d5a6f18c811362aa98d",
+      "tree": "e3c45f328c4df628c8fed73c4b1c1c697f206ef2",
+      "commit_url": "https://github.com/PUVKID/Camera-Module-Anomaly-Project/commit/c2b0c2a89324a26885e36d5a6f18c811362aa98d",
       "root_readmes": [
         "README.md"
       ],
@@ -97,9 +97,9 @@
     {
       "repository": "PUVKID/Camera-Module-Gap-Detection-Project",
       "default_branch": "main",
-      "head": "0fd8e082176bad210bbcbc96ef12184456166a65",
-      "tree": "46034470c3847da3de28c53f4a908142a66e3a98",
-      "commit_url": "https://github.com/PUVKID/Camera-Module-Gap-Detection-Project/commit/0fd8e082176bad210bbcbc96ef12184456166a65",
+      "head": "265ebc6599d07fb8716fd2bae664d7c548a12316",
+      "tree": "7eb3b085f9cbdb4241a4825d2205222a3b8b4682",
+      "commit_url": "https://github.com/PUVKID/Camera-Module-Gap-Detection-Project/commit/265ebc6599d07fb8716fd2bae664d7c548a12316",
       "root_readmes": [
         "README.md"
       ],
@@ -108,9 +108,9 @@
     {
       "repository": "PUVKID/Codex-Orbit",
       "default_branch": "main",
-      "head": "aa8f16dcde34c942ab4a269347c38a1110dfff7f",
-      "tree": "76cc7027e52d1fdf7aaca36e2da2e58a407baed8",
-      "commit_url": "https://github.com/PUVKID/Codex-Orbit/commit/aa8f16dcde34c942ab4a269347c38a1110dfff7f",
+      "head": "eeee745e70cd6ad7c049774cfa886e84dbbe55cc",
+      "tree": "45d13e62f85f9c92af0df40f13b66c42c0951ecf",
+      "commit_url": "https://github.com/PUVKID/Codex-Orbit/commit/eeee745e70cd6ad7c049774cfa886e84dbbe55cc",
       "root_readmes": [
         "README.md"
       ],
@@ -119,9 +119,9 @@
     {
       "repository": "PUVKID/Consumer-Response-Transfer-Project",
       "default_branch": "main",
-      "head": "6da2a04c4bd321dc04acadf2f3c19545a09a1aa1",
-      "tree": "cd0de66466302c04ffb577ba56bf131972f421e7",
-      "commit_url": "https://github.com/PUVKID/Consumer-Response-Transfer-Project/commit/6da2a04c4bd321dc04acadf2f3c19545a09a1aa1",
+      "head": "d7872a725f545a475df1d439e262ae210f3d6b81",
+      "tree": "879da26ff15d24aca5eec087c8e9bf60bf26356d",
+      "commit_url": "https://github.com/PUVKID/Consumer-Response-Transfer-Project/commit/d7872a725f545a475df1d439e262ae210f3d6b81",
       "root_readmes": [
         "README.md"
       ],
@@ -148,9 +148,9 @@
     {
       "repository": "PUVKID/CXR-Privacy-Lab",
       "default_branch": "main",
-      "head": "3eaff037c37851902f7891e4f5a014d2994c74f8",
-      "tree": "bf26482cbb82d7683d820a62216f4e0120da389b",
-      "commit_url": "https://github.com/PUVKID/CXR-Privacy-Lab/commit/3eaff037c37851902f7891e4f5a014d2994c74f8",
+      "head": "3e1049cf08a8821c8f90f02f33f044d2d9026cbd",
+      "tree": "5168c663df29765544ac8a6f486795b8c51d0e77",
+      "commit_url": "https://github.com/PUVKID/CXR-Privacy-Lab/commit/3e1049cf08a8821c8f90f02f33f044d2d9026cbd",
       "root_readmes": [
         "README.md"
       ],
@@ -173,9 +173,9 @@
     {
       "repository": "PUVKID/Drawing-Analysis-Project",
       "default_branch": "main",
-      "head": "46711878786000c1425aa5a4a9cf6e7150a93ce3",
-      "tree": "9c5020fb2ae9471e6b1db5be98685d518c131420",
-      "commit_url": "https://github.com/PUVKID/Drawing-Analysis-Project/commit/46711878786000c1425aa5a4a9cf6e7150a93ce3",
+      "head": "0e7e25f647f9eb926ae61d9ae78a6e1806560440",
+      "tree": "7d65a2cec3761e5c4fff49db0d4ba62f12a1277a",
+      "commit_url": "https://github.com/PUVKID/Drawing-Analysis-Project/commit/0e7e25f647f9eb926ae61d9ae78a6e1806560440",
       "root_readmes": [
         "README.md"
       ],
@@ -184,9 +184,9 @@
     {
       "repository": "PUVKID/ETF-Project",
       "default_branch": "main",
-      "head": "4a7bae2a18e008189c9af3f906218b3164e27469",
-      "tree": "40585d8eb834bf07ce864b9c54015a9ff74364b2",
-      "commit_url": "https://github.com/PUVKID/ETF-Project/commit/4a7bae2a18e008189c9af3f906218b3164e27469",
+      "head": "d42f369a7a19de3051441fc8748ac171c80fbea7",
+      "tree": "f2feccbc11351772dd3a1fc917093f69faf495d1",
+      "commit_url": "https://github.com/PUVKID/ETF-Project/commit/d42f369a7a19de3051441fc8748ac171c80fbea7",
       "root_readmes": [
         "README.md"
       ],
@@ -217,9 +217,9 @@
     {
       "repository": "PUVKID/FlipRing-File-Converter-Project",
       "default_branch": "main",
-      "head": "37b0688a431c863f705c99c3c0b048053dd3d25f",
-      "tree": "da0c27f5ba6e0b4ba495ed7a0d9bee4c35973f60",
-      "commit_url": "https://github.com/PUVKID/FlipRing-File-Converter-Project/commit/37b0688a431c863f705c99c3c0b048053dd3d25f",
+      "head": "89541f2e5f2d9708e8deade8679cac96b46624ea",
+      "tree": "50c4c557dc410dcb2a64396d778c8cd75c246c86",
+      "commit_url": "https://github.com/PUVKID/FlipRing-File-Converter-Project/commit/89541f2e5f2d9708e8deade8679cac96b46624ea",
       "root_readmes": [
         "README.md"
       ],
@@ -228,9 +228,9 @@
     {
       "repository": "PUVKID/Hole-It-Game-Project",
       "default_branch": "main",
-      "head": "9f1e3e5a557d3c6de9ab7910c38a152a957aaed4",
-      "tree": "d7b1179bdcb61c8ff8384c1fccabe4a89d8706ec",
-      "commit_url": "https://github.com/PUVKID/Hole-It-Game-Project/commit/9f1e3e5a557d3c6de9ab7910c38a152a957aaed4",
+      "head": "553f665a019973f446e8b1b472dc6f07af769cb3",
+      "tree": "3fd12128d7f37d08d7681a9bb62ccdce8262f335",
+      "commit_url": "https://github.com/PUVKID/Hole-It-Game-Project/commit/553f665a019973f446e8b1b472dc6f07af769cb3",
       "root_readmes": [
         "README.md"
       ],
@@ -249,9 +249,9 @@
     {
       "repository": "PUVKID/Illegal-Dumping-Detection-Project",
       "default_branch": "main",
-      "head": "e33794849e7c0a950c25ebe3e257549f4b33045f",
-      "tree": "0623c9fe31edc98674936ae56e2975b24b1e71b4",
-      "commit_url": "https://github.com/PUVKID/Illegal-Dumping-Detection-Project/commit/e33794849e7c0a950c25ebe3e257549f4b33045f",
+      "head": "89720a7e56c835e7b57caac2612874a9bdf0742e",
+      "tree": "41f9203f9707a85973196c51bd0d612dcff8f3c8",
+      "commit_url": "https://github.com/PUVKID/Illegal-Dumping-Detection-Project/commit/89720a7e56c835e7b57caac2612874a9bdf0742e",
       "root_readmes": [
         "README.md"
       ],
@@ -274,9 +274,9 @@
     {
       "repository": "PUVKID/Indoor-Air-Monitor-Project",
       "default_branch": "main",
-      "head": "6d2e2551d521ab8c4a3acac83b3db53104e765c9",
-      "tree": "15f49fbb2a7908b8e6ebfd05d679f43c4d6a587d",
-      "commit_url": "https://github.com/PUVKID/Indoor-Air-Monitor-Project/commit/6d2e2551d521ab8c4a3acac83b3db53104e765c9",
+      "head": "da02aca6038fef7e9c0810150613cd46a55885f3",
+      "tree": "974c01a52509ad1332c77b1ca4878913b069e845",
+      "commit_url": "https://github.com/PUVKID/Indoor-Air-Monitor-Project/commit/da02aca6038fef7e9c0810150613cd46a55885f3",
       "root_readmes": [
         "README.md"
       ],
@@ -285,9 +285,9 @@
     {
       "repository": "PUVKID/Lung-CT-Privacy-Project",
       "default_branch": "main",
-      "head": "67058e7a2dcdc1605179cbf0bd1d231b5c071e39",
-      "tree": "f4db2ce6bb19113fa19ed0f7762a6b6348dde23e",
-      "commit_url": "https://github.com/PUVKID/Lung-CT-Privacy-Project/commit/67058e7a2dcdc1605179cbf0bd1d231b5c071e39",
+      "head": "0ba63ce68229595d4527addd6378911cc16347bd",
+      "tree": "f908adfd61eb191dc3c440b5710df6560a27c507",
+      "commit_url": "https://github.com/PUVKID/Lung-CT-Privacy-Project/commit/0ba63ce68229595d4527addd6378911cc16347bd",
       "root_readmes": [
         "README.md"
       ],
@@ -298,9 +298,9 @@
     {
       "repository": "PUVKID/Pokemon-Brand-Analysis-Project",
       "default_branch": "main",
-      "head": "776bd0f0729a45390f992c488d39ff8e2afabce1",
-      "tree": "06ac6e8d92d789d8645f7d5aba470b593bbd7b43",
-      "commit_url": "https://github.com/PUVKID/Pokemon-Brand-Analysis-Project/commit/776bd0f0729a45390f992c488d39ff8e2afabce1",
+      "head": "130487e61dd7442eec9c3bc188108ee9272cfcb2",
+      "tree": "ceebc46cfb05d611b3526a2692ebc99f8482dbdb",
+      "commit_url": "https://github.com/PUVKID/Pokemon-Brand-Analysis-Project/commit/130487e61dd7442eec9c3bc188108ee9272cfcb2",
       "root_readmes": [
         "README.md"
       ],
@@ -312,9 +312,9 @@
     {
       "repository": "PUVKID/Rating-Aware-Recommendation-Project",
       "default_branch": "main",
-      "head": "acfc60945e50255d71498f4393c2da6b9da9a587",
-      "tree": "e76775e3170e0cca245a2aff9d5aaac7f3032658",
-      "commit_url": "https://github.com/PUVKID/Rating-Aware-Recommendation-Project/commit/acfc60945e50255d71498f4393c2da6b9da9a587",
+      "head": "2d1608cab1c88364c5625e0336ddbb727a7e739d",
+      "tree": "ba04f6742a5e3e0ed6558d1c717f8ce93d95c55c",
+      "commit_url": "https://github.com/PUVKID/Rating-Aware-Recommendation-Project/commit/2d1608cab1c88364c5625e0336ddbb727a7e739d",
       "root_readmes": [
         "README.md"
       ],
@@ -323,9 +323,9 @@
     {
       "repository": "PUVKID/SafeWalk-Object-Detection-Project",
       "default_branch": "main",
-      "head": "f0024ec1bc720106e0e2b952f9b0757c48e71342",
-      "tree": "0f3f6ac3aa0caaf4ab8b8ed429027ce4b41e35ee",
-      "commit_url": "https://github.com/PUVKID/SafeWalk-Object-Detection-Project/commit/f0024ec1bc720106e0e2b952f9b0757c48e71342",
+      "head": "656d148d2a00ca12bd35fd9bdfa205d572e13a15",
+      "tree": "a7d2cb8b5cff12b38b73f84cb2d63b246f12a742",
+      "commit_url": "https://github.com/PUVKID/SafeWalk-Object-Detection-Project/commit/656d148d2a00ca12bd35fd9bdfa205d572e13a15",
       "root_readmes": [
         "README.md"
       ],
@@ -334,9 +334,9 @@
     {
       "repository": "PUVKID/Upbit-Paper-Trading-Project",
       "default_branch": "main",
-      "head": "b8060e79131f7a96af5c33a1e030bcbc3ea012c8",
-      "tree": "b4f831166e6c4cd1007a47a958497466f63ba172",
-      "commit_url": "https://github.com/PUVKID/Upbit-Paper-Trading-Project/commit/b8060e79131f7a96af5c33a1e030bcbc3ea012c8",
+      "head": "03cfc008b0b75f4a49dccf5f6846a265e726af4b",
+      "tree": "287dee1e5ef9319b7cce1ee670e85fd0446f8df0",
+      "commit_url": "https://github.com/PUVKID/Upbit-Paper-Trading-Project/commit/03cfc008b0b75f4a49dccf5f6846a265e726af4b",
       "root_readmes": [
         "README.md"
       ],
