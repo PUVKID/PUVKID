@@ -332,6 +332,8 @@ In the [ICT-IndoorAD](https://github.com/ICT-IndoorAD) collaborative project, I 
 
 ## Technologies and tools
 
+Python · PyTorch · TensorFlow · OpenCV · C# · PySide6 · Unity · Arduino · Git
+
 **Python · C# · Arduino · Unity**
 
 <p>
@@ -355,6 +357,8 @@ In the [ICT-IndoorAD](https://github.com/ICT-IndoorAD) collaborative project, I 
 <div align="center">
 
 ## GitHub activity
+
+[Contribution chart](https://streak-stats.demolab.com?user=PUVKID&hide_longest_streak=true) · [Repository language chart](https://github-stats-extended.vercel.app/api/top-langs/?username=PUVKID&layout=donut&theme=default)
 
 [Daily project status](docs/daily.md) · [Automation](docs/daily-automation.md)
 

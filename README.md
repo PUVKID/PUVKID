@@ -341,6 +341,8 @@
 
 ## 기술과 도구
 
+Python · PyTorch · TensorFlow · OpenCV · C# · PySide6 · Unity · Arduino · Git
+
 **Python · C# · Arduino · Unity**
 
 <p>
@@ -364,6 +366,8 @@
 <div align="center">
 
 ## GitHub 활동
+
+[기여 활동 그래프](https://streak-stats.demolab.com?user=PUVKID&hide_longest_streak=true) · [저장소 사용 언어 그래프](https://github-stats-extended.vercel.app/api/top-langs/?username=PUVKID&layout=donut&theme=default)
 
 [매일 프로젝트 현황](docs/daily.md) · [자동 게시](docs/자동게시.md)
 
