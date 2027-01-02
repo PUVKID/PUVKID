@@ -2,7 +2,7 @@
 
 [한국어](../../docs/daily.md) · **English**
 
-**Observed date: 2027-01-01 (KST)**
+**Observed date: 2027-01-02 (KST)**
 
 GitHub Actions checks public repository heads, root README files and root revision folders.
 

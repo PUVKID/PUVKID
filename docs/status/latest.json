@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "date_kst": "2027-01-01",
-  "observed_at": "2027-01-01T05:59:37+00:00",
+  "date_kst": "2027-01-02",
+  "observed_at": "2027-01-02T05:30:28+00:00",
   "method": "GitHub REST public metadata and immutable root trees",
   "scope": "Active owned public repositories; forks, archived repositories and profile excluded",
   "limits": "Metadata observation only. No code tests, training, local-drive upload, or manuscript review.",
